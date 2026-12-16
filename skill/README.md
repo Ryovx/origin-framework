@@ -9,7 +9,7 @@ The standalone system prompt is not part of this package. It lives at [`../PROMP
 | Path | Contents |
 |---|---|
 | `SKILL.md` | The protocol: six stages, principles, commands, failure-mode checks |
-| `references/` | The operational layer, including the claim ledger and the failure-mode catalogue |
+| `references/` | The operational layer, including the claim ledger, the failure-mode catalogue, and the untrusted-content rule |
 | `evals/evals.json` | Behavioural cases used to check that a host still follows the protocol |
 | `agents/openai.yaml` | Interface metadata for hosts that read an OpenAI-style manifest |
 | `LICENSE` | Apache License 2.0, identical to the repository root |

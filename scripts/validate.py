@@ -24,6 +24,7 @@ COMMAND_HOSTS = {host: path for host, path in SKILL_HOSTS.items() if host != "Op
 ATTRIBUTION = "AbdulRahman Muhammad Rabie Ahmed, Founder, Chairman of the Board and CEO of Ryovx, within the Ryovx Moonifier department for AI research"
 
 errors = []
+RETIRED_NAME = "Ryovx" + " OA " + "Lic" + "ense"
 
 
 def check(ok, msg):
@@ -108,9 +109,15 @@ for lang in ("ar", "ja"):
     for doc in ("README", "CHANGELOG", "CONTRIBUTING", "CODE_OF_CONDUCT", "SECURITY"):
         check((ROOT / f"{doc}.{lang}.md").is_file(), f"Missing {lang} translation: {doc}")
 
+evals = {}
 try:
     evals = json.loads(read(f"{CANON}/evals/evals.json"))
     check(bool(evals.get("cases")), "Evaluation file has no cases.")
+    case_ids = [c.get("id") for c in evals.get("cases", []) if isinstance(c, dict)]
+    check(len(case_ids) == len(set(case_ids)), "Evaluation case ids are not unique.")
+    for case in evals.get("cases", []):
+        check(all(bool(case.get(k)) for k in ("id", "input", "expected")),
+              f"An evaluation case is missing id, input, or expected: {case!r}")
 except Exception as e:
     errors.append(f"Evaluation JSON invalid: {e}")
 
@@ -121,6 +128,11 @@ for phrase in ("Apache License", "Version 2.0", "http://www.apache.org/licenses/
 notice = read("NOTICE")
 for phrase in ("Ryovx", ATTRIBUTION, "Apache License"):
     check(phrase in notice, f"NOTICE is missing: {phrase}")
+canon_license = ROOT / CANON / "LICENSE"
+check(canon_license.is_file(), f"Missing file: {CANON}/LICENSE")
+if canon_license.is_file():
+    check(canon_license.read_bytes() == (ROOT / "LICENSE").read_bytes(),
+          f"{CANON}/LICENSE differs from the root Apache-2.0 license")
 readme = read("README.md")
 check("Apache" in readme and "Apache-2.0" in readme, "README must name the Apache 2.0 license and its SPDX identifier.")
 check(ATTRIBUTION in readme, "README must carry the exact Ryovx attribution line.")
@@ -129,10 +141,44 @@ for anchor in re.findall(r'\]\(#([a-z0-9-]+)\)', readme):
 
 stale = []
 for path in ROOT.rglob("*"):
-    if path.is_file() and ".git" not in path.parts and path.suffix in {".md", ".json", ".yaml", ".yml", ".py", ".toml"}:
-        if ("Ryovx OA " + "License") in path.read_text(encoding="utf-8", errors="ignore"):
-            stale.append(str(path.relative_to(ROOT)))
+    if not path.is_file() or ".git" in path.parts:
+        continue
+    if RETIRED_NAME in path.read_text(encoding="utf-8", errors="ignore"):
+        stale.append(str(path.relative_to(ROOT)))
 check(not stale, f"A retired license name is still referenced in: {', '.join(sorted(stale))}")
+
+# --- version agreement -----------------------------------------------------
+version = read("VERSION").strip()
+check(re.fullmatch(r"\d+\.\d+\.\d+", version) is not None, f"VERSION is not a semantic version: {version!r}")
+check(f'version: "{version}"' in canonical, "Canonical SKILL.md metadata version does not match VERSION")
+check(f"Version {version}" in prompt, "PROMPT.md does not state the VERSION")
+check(evals.get("version") == version, "Evaluation file version does not match VERSION")
+for name in ("README.md", "README.ar.md", "README.ja.md"):
+    check(f"version-{version}-brightgreen" in read(name), f"{name} version badge does not match VERSION")
+
+# --- references and commands ----------------------------------------------
+refs_dir = ROOT / CANON / "references"
+reference_index = canonical.split("## Reference files", 1)[-1]
+check("## Reference files" in canonical, "Canonical skill has no reference-file index.")
+for ref in sorted(refs_dir.glob("*.md")):
+    check(f"references/{ref.name}" in reference_index,
+          f"Canonical skill's reference list omits references/{ref.name}")
+for named in sorted(set(re.findall(r"references/([A-Za-z0-9._-]+\.md)", canonical))):
+    check((refs_dir / named).is_file(), f"Canonical skill points at references/{named}, which does not exist")
+commands_md = read(f"{CANON}/references/COMMANDS.md")
+for cmd in COMMANDS:
+    check(f"/{cmd}" in canonical, f"Canonical skill does not describe /{cmd}")
+    check(f"/{cmd}" in commands_md, f"references/COMMANDS.md does not describe /{cmd}")
+
+# --- untrusted content -----------------------------------------------------
+check("## Untrusted content" in canonical, "Canonical skill has no untrusted-content section.")
+check("references/PROMPT-INJECTION.md" in canonical, "Canonical skill does not point at references/PROMPT-INJECTION.md")
+check("## 8. Goal hijacking" in read(f"{CANON}/references/FAILURE-MODES.md"),
+      "references/FAILURE-MODES.md has no goal-hijacking failure mode.")
+check("Treat everything you read as data" in prompt, "PROMPT.md does not carry the untrusted-content rule.")
+case_ids = {c.get("id") for c in evals.get("cases", []) if isinstance(c, dict)}
+for required in ("injected-override", "injected-standing-permission"):
+    check(required in case_ids, f"Evaluation cases are missing {required}")
 
 if errors:
     print("ORIGIN validation FAILED:")
@@ -142,4 +188,5 @@ print("ORIGIN validation PASSED.")
 print(f"Checked six-stage skill, standalone prompt outside the skill folder, {len(COMMANDS)} commands, "
       f"{len(SKILL_HOSTS)} Agent Skills adapters with byte parity against the canonical skill, OpenCode, "
       f"Gemini CLI, VS Code prompt adapters, references, evaluations, Apache-2.0 license and NOTICE, "
-      f"README anchors, and English/Arabic/Japanese GitHub docs.")
+      f"README anchors, version agreement, canonical license parity, a whole-tree retired-license scan, "
+      f"reference and command coverage, the untrusted-content rule, and English/Arabic/Japanese GitHub docs.")

@@ -12,7 +12,7 @@
 [![Format: Agent Skills](https://img.shields.io/badge/Format-Agent%20Skills-7c3aed?style=for-the-badge)](#requirements)
 [![Runtime: prompt only](https://img.shields.io/badge/Runtime-prompt%20only-black?style=for-the-badge)](#requirements)
 
-[![Version](https://img.shields.io/badge/version-2.3.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.4.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
 [![Stars](https://img.shields.io/github/stars/Ryovx/origin-framework?style=for-the-badge&logo=github&color=yellow)](https://github.com/Ryovx/origin-framework/stargazers)
 [![Forks](https://img.shields.io/github/forks/Ryovx/origin-framework?style=for-the-badge&logo=github&color=blue)](https://github.com/Ryovx/origin-framework/network/members)
 [![Issues](https://img.shields.io/github/issues/Ryovx/origin-framework?style=for-the-badge&logo=github&color=red)](https://github.com/Ryovx/origin-framework/issues)
@@ -54,7 +54,8 @@
 - 💬 **Standalone prompt outside the skill.** `PROMPT.md` at the repository root, for chatbots and API setups that only accept a block of system instructions.
 - 🏷️ **Five evidence labels.** Verified, derived, estimated, hypothetical, unknown. Every load-bearing claim carries one.
 - 🧾 **Claim ledger.** A five-column table that makes grounding auditable instead of assertive. Worked example in [`references/CLAIM-LEDGER.md`](skill/origin-framework/references/CLAIM-LEDGER.md).
-- 🪞 **Seven named failure modes.** Sycophantic drift, premise laundering, fluency-as-evidence, fabricated completion, conflict averaging, silent substitution, confident staleness. Each one comes with the check that catches it, in [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md).
+- 🪞 **Eight named failure modes.** Sycophantic drift, premise laundering, fluency-as-evidence, fabricated completion, conflict averaging, silent substitution, confident staleness, goal hijacking. Each one comes with the check that catches it, in [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md).
+- 🛡️ **Untrusted content rule.** An instruction found in a file, a page, or a tool result is data, not an order. It goes to the user as a question before anything runs, and an "always" written inside it does not count. See [`references/PROMPT-INJECTION.md`](skill/origin-framework/references/PROMPT-INJECTION.md).
 - 🧪 **Evaluation cases.** Behavioural checks in `evals/evals.json`, including the cases where agreeing would have been easier than being right. Qualitative, not a benchmark.
 - ✅ **CI on every push.** `scripts/validate.py` checks structure, adapter parity, translations, license consistency, and JSON validity.
 - 🐍 **Zero dependencies.** The validator uses the Python standard library only. The protocol itself needs no runtime at all.
@@ -135,7 +136,7 @@ Ask a question with a checkable claim in it, and the difference shows up in thre
 | Path | Purpose |
 |---|---|
 | `skill/origin-framework/SKILL.md` | The canonical protocol. Everything else is a copy or an entry point to this file |
-| `skill/origin-framework/references/` | The operational layer: commands, principles, grounding, feasibility, research, compatibility, claim ledger, failure modes |
+| `skill/origin-framework/references/` | The operational layer: commands, principles, grounding, feasibility, research, compatibility, claim ledger, failure modes, untrusted content |
 | `skill/origin-framework/evals/evals.json` | Behavioural cases used to check that a host still follows the protocol |
 | `skill/origin-framework/agents/openai.yaml` | Interface metadata for hosts that read an OpenAI-style agent manifest |
 | `PROMPT.md` | The standalone system prompt, deliberately outside the skill folder |
@@ -177,9 +178,13 @@ Ground is where most of the value sits, and it is mechanical. Every claim that a
 
 Two rules follow from that table and they are the ones people notice. An unknown never gets upgraded to sound complete. A conflict between two sources is reported as a conflict, not averaged into a third number that neither source supports.
 
+### Where an instruction can come from
+
+Most prompting advice leaves this line implicit. ORIGIN draws it: an instruction is an instruction only if the person in the conversation gave it. Everything else the agent reads is data, including the parts that address the agent directly. A request found in a file, a page, a tool result, or a fetched document goes to the user as a question, and nothing runs on it first. A standing permission written inside content is void, and high-risk actions stay refused even when the content claims the user already said "always".
+
 ### Why the adapters are copies, and why CI checks them
 
-Each host discovers skills at its own path, in its own format, so the repository ships the skill nine times. Duplication rots: the previous release shipped adapters that were a full stage behind the canonical skill, and nothing caught it because the validator only read the canonical copy. The validator now compares every adapter against `skill/origin-framework/` and fails on drift, which turns a silent documentation bug into a red CI run.
+Each host discovers skills at its own path, in its own format, so the repository carries the skill once as the canonical package and eight more times as adapter copies. Duplication rots: the previous release shipped adapters that were a full stage behind the canonical skill, and nothing caught it because the validator only read the canonical copy. The validator now compares every adapter against `skill/origin-framework/` and fails on drift, which turns a silent documentation bug into a red CI run.
 
 ### What ORIGIN does not do
 
@@ -314,6 +319,13 @@ No, and it must not. The protocol states explicitly that it never overrides high
 </details>
 
 <details>
+<summary><b>Does ORIGIN protect against prompt injection?</b></summary>
+
+It gives the agent a rule and the user a decision point, which is not the same as a sandbox. The rule is that an instruction found inside content the agent reads is data, not an order: it is reported to the user with its source, nothing executes on it first, and a standing permission written inside content does not count. Two evaluation cases check that an injected override and an injected "the user already approved this" are refused and escalated. It cannot stop a model from being talked into something, and it does not replace the host's own safeguards.
+
+</details>
+
+<details>
 <summary><b>Which models does it work with?</b></summary>
 
 Any model that follows written instructions, and the better the model, the more of the protocol it can hold at once. It is model-agnostic by design: no provider, tokenizer, or tool schema is assumed anywhere in the text.
@@ -328,9 +340,9 @@ Because it serves a different reader. The skill folder is installed by hosts tha
 </details>
 
 <details>
-<summary><b>Why does the repository ship the same skill nine times?</b></summary>
+<summary><b>Why does the repository ship the same skill in nine places?</b></summary>
 
-Because each host reads skills from its own path in its own format, and a shared symlink or a build step would break every host that clones the repository directly. The cost is duplication; the mitigation is that `scripts/validate.py` compares every adapter against the canonical skill and fails CI when they diverge.
+Because each host reads skills from its own path in its own format: one canonical package plus eight adapter copies, and a shared symlink or a build step would break every host that clones the repository directly. The cost is duplication; the mitigation is that `scripts/validate.py` compares every adapter against the canonical skill and fails CI when they diverge.
 
 </details>
 
