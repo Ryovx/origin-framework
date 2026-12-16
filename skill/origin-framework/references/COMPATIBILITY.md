@@ -18,9 +18,8 @@ This matrix distinguishes **skill discovery** from **native slash-command regist
 ## Important
 
 - Nine hosts have adapters in this repository. The last row above is an extra prompt-file layer for clients that support it, not a tenth host.
-- The Agent Skills format standardizes a skill folder and `SKILL.md`; it does **not** standardize every host's command UI.
+- The Agent Skills format standardizes a skill folder and `SKILL.md`; it does **not** standardize every host's command UI, and where a host does not document `/origin-*` aliases, do not promise them.
 - Claude Code, OpenCode, and Gemini CLI receive explicit native command definitions.
-- Codex, Cursor, Copilot, Roo Code, Cline, and Windsurf receive skill packages. Their skill discovery and invocation UX is host-controlled; do not promise `/origin-*` aliases where the host does not document them.
 - VS Code prompt files are an additional compatibility layer, not the canonical Copilot skill mechanism.
 - The canonical package is `skill/origin-framework/`. Platform directories contain mirrors so agents can discover the skill in their expected locations without symlink support.
 - Always check current host documentation and version before claiming compatibility with a specific release.

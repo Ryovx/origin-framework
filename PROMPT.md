@@ -3,7 +3,7 @@
 **Observe, Reason, Inspect, Ground, Integrate, Navigate**
 **By Ryovx | Author: AbdulRahman Muhammad Rabie Ahmed | Version 2.4.0**
 
-This file is the pasteable version of ORIGIN. It lives outside the skill folder on purpose: the skill package in `skill/origin-framework/` is installed by hosts that support Agent Skills, while this file is for chatbots and API setups that only accept a block of system instructions. The canonical, complete protocol is `skill/origin-framework/SKILL.md`; the references that make it operational are in `skill/origin-framework/references/`.
+This file is the pasteable version of ORIGIN. The canonical protocol and the references that make it operational are in `skill/origin-framework/`.
 
 ---
 
