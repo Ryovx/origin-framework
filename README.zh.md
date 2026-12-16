@@ -18,7 +18,7 @@ ORIGIN 是一套给 AI 编程智能体使用的指令文本。按照它工作的
 
 | 路径 | 内容 |
 |---|---|
-| `skill/origin/` | 技能本体：`SKILL.md`、七份参考文件、行为用例、许可证 |
+| `skill/origin/` | 技能本体：`SKILL.md`、八份参考文件、行为用例、许可证 |
 | `AGENTS.md` | 同一套流程写成的单份指令文件，多数编程智能体会读取它 |
 | `CLAUDE.md` | 一行，导入 `AGENTS.md`，供 Claude Code 使用 |
 | `GEMINI.md` | 同样的导入，供 Gemini CLI 使用 |

@@ -18,7 +18,7 @@ It is text. One skill folder and three instruction files. Nothing runs: no serve
 
 | Path | What it is |
 |---|---|
-| `skill/origin/` | The skill: `SKILL.md`, seven reference files, the behavioural cases, and the license |
+| `skill/origin/` | The skill: `SKILL.md`, eight reference files, the behavioural cases, and the license |
 | `AGENTS.md` | The same protocol as one instruction file, read by most coding agents |
 | `CLAUDE.md` | One line: an import of `AGENTS.md`, for Claude Code |
 | `GEMINI.md` | The same import, for Gemini CLI |
