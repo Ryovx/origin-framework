@@ -24,7 +24,7 @@ ORIGIN は AI コーディングエージェント向けの指示文です。こ
 | `GEMINI.md` | 同じ読み込み指定で、Gemini CLI 用です |
 | `install.sh` | 一行で入れるインストーラー |
 | `.claude-plugin/` | Claude Code のプラグイン定義とマーケットプレイス項目 |
-| `paper/` | 付属の論文（LaTeX と PDF） |
+| `paper/` | 論文と、保存の手順 |
 | `.zenodo.json` | Zenodo 用の保存メタデータ |
 
 ## 🔭 六つの段階
@@ -148,7 +148,7 @@ cp -R origin-framework/skill/origin ~/.claude/skills/origin
 
 ## 📄 論文と引用
 
-`paper/origin-framework.pdf` は、設計、ファイル構成、限界を述べています。引用のメタデータは [`CITATION.cff`](CITATION.cff) にあり、保存のメタデータは `.zenodo.json` にあります。DOI は保存が公開されたときに Zenodo が発行するもので、それ以前はこのリポジトリには含まれません。
+論文は [`paper/`](paper/README.md) にあります。設計、ファイル構成、限界を述べたもので、リリースとともに保存されます。引用のメタデータは [`CITATION.cff`](CITATION.cff) にあり、保存のメタデータは `.zenodo.json` にあります。DOI は保存が公開されたときに Zenodo が発行するもので、それ以前はこのリポジトリには含まれません。
 
 ## 📜 ライセンス
 

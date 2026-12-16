@@ -1,6 +1,8 @@
 # The paper
 
-`origin-framework.tex` is the source. `origin-framework.pdf` is the build, eight pages, A4.
+The paper is deposited with the release. It describes the protocol, the carrier, and the limits, and it reports no measurement of model behaviour: the deposit ships sixteen qualitative cases in `skill/origin/references/evals.json`, which are checks a reader can run rather than a benchmark.
+
+`origin-framework.tex` is the LaTeX source kept in this repository.
 
 ## Build
 
@@ -10,11 +12,7 @@ pdflatex -interaction=nonstopmode origin-framework.tex
 pdflatex -interaction=nonstopmode origin-framework.tex
 ```
 
-Two passes, because the first writes the table and section references. The build uses `article`, `geometry`, `lmodern`, `array`, `tabularx`, `fancyhdr`, and `url`; `booktabs`, `enumitem`, and `hyperref` are not required, because the copy of TeX Live that produced the committed PDF does not carry them.
-
-## What the paper claims, and what it does not
-
-It describes the protocol, the carrier, and the installer, and it reports no measurement of model behaviour. The deposit ships sixteen qualitative cases in `skill/origin/references/evals.json`; they are checks a reader can run, not a benchmark.
+Two passes, because the first writes the table and section references. The build uses `article`, `geometry`, `lmodern`, `array`, `tabularx`, `fancyhdr`, and `url`; `booktabs`, `enumitem`, and `hyperref` are not required, because the copy of TeX Live that produced the committed build does not carry them.
 
 ## Zenodo
 

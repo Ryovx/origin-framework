@@ -24,7 +24,7 @@ ORIGIN نصّ إرشادي لوكلاء البرمجة بالذكاء الاصط
 | `GEMINI.md` | الاستيراد نفسه، من أجل Gemini CLI |
 | `install.sh` | سكربت التثبيت بسطر واحد |
 | `.claude-plugin/` | بيان إضافة Claude Code ومدخل السوق |
-| `paper/` | الورقة المرافقة، بصيغتي LaTeX وPDF |
+| `paper/` | الورقة، وخطوات الأرشفة |
 | `.zenodo.json` | بيانات الأرشفة في Zenodo |
 
 ## 🔭 المراحل الست
@@ -148,7 +148,7 @@ cp -R origin-framework/skill/origin ~/.claude/skills/origin
 
 ## 📄 الورقة والاقتباس
 
-`paper/origin-framework.pdf` يشرح التصميم وبنية الملفات والحدود. بيانات الاقتباس في [`CITATION.cff`](CITATION.cff)، وبيانات الأرشفة في `.zenodo.json`. مُعرّف DOI يصدره Zenodo عند نشر الأرشيف، ولا يكون جزءًا من هذا المستودع قبل ذلك.
+الورقة في [`paper/`](paper/README.md): تشرح التصميم وبنية الملفات والحدود، وتُؤرشف مع الإصدار. بيانات الاقتباس في [`CITATION.cff`](CITATION.cff)، وبيانات الأرشفة في `.zenodo.json`. مُعرّف DOI يصدره Zenodo عند نشر الأرشيف، ولا يكون جزءًا من هذا المستودع قبل ذلك.
 
 ## 📜 الرخصة
 

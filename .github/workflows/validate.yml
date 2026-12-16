@@ -176,9 +176,10 @@ jobs:
               if not zenodo.get(key):
                   fail(f".zenodo.json: missing {key}")
 
-          for name in ("paper/origin-framework.tex", "paper/origin-framework.pdf", "paper/README.md"):
-              if not Path(name).is_file():
-                  fail(f"{name}: missing")
+          if not Path("paper/README.md").is_file():
+              fail("paper/README.md: missing")
+          if Path("paper/origin-framework.pdf").is_file() and not Path("paper/origin-framework.tex").is_file():
+              fail("paper: a PDF is present without its LaTeX source")
 
           evals = json.loads((REFERENCES / "evals.json").read_text(encoding="utf-8"))
           if str(evals.get("version")) != version:

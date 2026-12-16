@@ -24,7 +24,7 @@ ORIGIN 是一套给 AI 编程智能体使用的指令文本。按照它工作的
 | `GEMINI.md` | 同样的导入，供 Gemini CLI 使用 |
 | `install.sh` | 一行式安装脚本 |
 | `.claude-plugin/` | Claude Code 插件清单与市场条目 |
-| `paper/` | 随附论文，含 LaTeX 与 PDF |
+| `paper/` | 论文，以及存档步骤 |
 | `.zenodo.json` | Zenodo 存档元数据 |
 
 ## 🔭 六个阶段
@@ -148,7 +148,7 @@ cp -R origin-framework/skill/origin ~/.claude/skills/origin
 
 ## 📄 论文与引用
 
-`paper/origin-framework.pdf` 说明设计、文件构成和局限。引用元数据在 [`CITATION.cff`](CITATION.cff)，存档元数据在 `.zenodo.json`。DOI 由 Zenodo 在存档发布时生成，在此之前不属于本仓库。
+论文在 [`paper/`](paper/README.md)：说明设计、文件构成和局限，随发布一起存档。引用元数据在 [`CITATION.cff`](CITATION.cff)，存档元数据在 `.zenodo.json`。DOI 由 Zenodo 在存档发布时生成，在此之前不属于本仓库。
 
 ## 📜 许可证
 

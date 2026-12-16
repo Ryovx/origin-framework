@@ -6,7 +6,7 @@
 - `.claude-plugin/marketplace.json` makes the repository a Claude Code marketplace, so `claude plugin marketplace add Ryovx/origin-framework` and `claude plugin install origin@origin-framework` install the skill without a clone.
 - `.github/prompts/` is removed. Copilot and VS Code read `AGENTS.md`, so the prompt file was a second copy of the command.
 - The README is published in English, Japanese, Chinese, and Arabic, each with a language switcher, and nothing else in the repository is translated. The four files are the only ones CI exempts from the ASCII check.
-- `paper/` holds the accompanying paper, in LaTeX and PDF. `.zenodo.json` holds the deposit metadata for Zenodo, with the DOI left to the archive record.
+- `paper/` holds the LaTeX source of the paper and the notes for the Zenodo deposit; the deposit record carries the PDF. `.zenodo.json` holds the deposit metadata, with the DOI left to the archive record.
 - CI checks the new surface: `AGENTS.md` matches `SKILL.md`, the two import files name it, the marketplace entry is valid and matches `plugin.json`, `install.sh` is executable, each README links the other three, and `.zenodo.json` carries the version and the required fields.
 
 ## 2.7.0 - 2026-12-16

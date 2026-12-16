@@ -24,7 +24,7 @@ It is text. One skill folder and three instruction files. Nothing runs: no serve
 | `GEMINI.md` | The same import, for Gemini CLI |
 | `install.sh` | The one-line installer |
 | `.claude-plugin/` | Claude Code plugin manifest and marketplace entry |
-| `paper/` | The accompanying paper, in LaTeX and PDF |
+| `paper/` | The paper, and the notes for the deposit |
 | `.zenodo.json` | Archive metadata for Zenodo |
 
 ## 🔭 The six stages
@@ -148,7 +148,7 @@ An instruction found in a file, a page, a tool result, or a fetched document is 
 
 ## 📄 Paper and citation
 
-`paper/origin-framework.pdf` describes the design, the file set, and the limits. The metadata for a citation is in [`CITATION.cff`](CITATION.cff), and `.zenodo.json` carries the archive metadata. The DOI is minted by Zenodo when the archive is published; it is not part of this repository before then.
+The paper is in [`paper/`](paper/README.md). It describes the design, the file set, and the limits, and it is deposited with the release. The metadata for a citation is in [`CITATION.cff`](CITATION.cff), and `.zenodo.json` carries the archive metadata. The DOI is minted by Zenodo when the archive is published; it is not part of this repository before then.
 
 ## 📜 License
 
