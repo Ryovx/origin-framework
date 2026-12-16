@@ -5,7 +5,7 @@ license: "Apache-2.0"
 metadata:
   author: "AbdulRahman Muhammad Rabie Ahmed"
   organization: "Ryovx"
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
 # ORIGIN Framework

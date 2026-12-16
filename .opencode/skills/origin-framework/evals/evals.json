@@ -1,6 +1,6 @@
 {
   "name": "origin-framework",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Qualitative behavioral checks; not a validated benchmark.",
   "cases": [
     {

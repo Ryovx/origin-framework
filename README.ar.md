@@ -12,7 +12,7 @@
 [![Format: Agent Skills](https://img.shields.io/badge/Format-Agent%20Skills-7c3aed?style=for-the-badge)](#requirements)
 [![Runtime: prompt only](https://img.shields.io/badge/Runtime-prompt%20only-black?style=for-the-badge)](#requirements)
 
-[![Version](https://img.shields.io/badge/version-2.4.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.5.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
 [![Stars](https://img.shields.io/github/stars/Ryovx/origin-framework?style=for-the-badge&logo=github&color=yellow)](https://github.com/Ryovx/origin-framework/stargazers)
 [![Forks](https://img.shields.io/github/forks/Ryovx/origin-framework?style=for-the-badge&logo=github&color=blue)](https://github.com/Ryovx/origin-framework/network/members)
 [![Issues](https://img.shields.io/github/issues/Ryovx/origin-framework?style=for-the-badge&logo=github&color=red)](https://github.com/Ryovx/origin-framework/issues)
@@ -21,7 +21,7 @@
 
 **ORIGIN نص تعليمات، لا نموذج.** يمنح الوكيل طريقة متكررة للفصل بين ما تحقق منه وما افترضه، وللاختلاف مع السؤال حين يقول الدليل ذلك، ولقول "لا أعرف" دون تجميل.
 
-[⚡ التثبيت في 60 ثانية ↓](#quick-install)
+[⚡ التثبيت في 60 ثانية ↓](#install)
 
 </div>
 
@@ -30,12 +30,12 @@
 <a id="toc"></a>
 ## 📖 المحتويات
 
-- [المزايا](#features)
-- [التثبيت السريع](#quick-install)
+- [التثبيت](#install)
 - [المتطلبات](#requirements)
 - [الاستخدام](#usage)
 - [ما الذي يُثبَّت](#what-gets-installed)
 - [كيف يعمل](#how-it-works)
+- [المزايا](#features)
 - [استكشاف الأخطاء](#troubleshooting)
 - [إلغاء التثبيت](#uninstall)
 - [الأسئلة الشائعة](#faq)
@@ -45,29 +45,53 @@
 
 ---
 
-<a id="features"></a>
-## ✨ المزايا
+<a id="install"></a>
+## 🚀 التثبيت
 
-- 🧭 **ست مراحل وبروتوكول واحد.** الملاحظة، الاستدلال، الفحص، الاستناد إلى الأدلة، التكامل، التوجيه. الدورة تكرارية وليست قائمة، وعمقها يتناسب مع حجم المخاطرة.
-- 📦 **مهارة أساسية واحدة.** مجلد `skill/origin-framework/` هو المصدر الوحيد. كل موائم للمنصات نسخة منه، والتحقق الآلي يفشل عند أي انحراف بين النسخ.
-- 🧩 **تسع منصات.** Claude Code وCodex وCursor وGitHub Copilot وOpenCode وGemini CLI وRoo Code وCline وWindsurf، كل واحدة بصيغة الملف التي تقرأها فعلًا.
-- 💬 **موجه مستقل خارج المهارة.** ملف `PROMPT.md` في جذر المستودع، لمن لا يدعم Agent Skills ويقبل كتلة تعليمات نظام فقط.
-- 🏷️ **خمسة تصنيفات للأدلة.** مُتحقَّق منه، مُستنتج، تقديري، افتراضي، مجهول. كل ادعاء جوهري يحمل واحدًا منها.
-- 🧾 **سجل الادعاءات.** جدول بخمسة أعمدة يجعل الاستناد إلى الأدلة قابلًا للفحص بدلًا من أن يكون تأكيدًا. مثال كامل في [`references/CLAIM-LEDGER.md`](skill/origin-framework/references/CLAIM-LEDGER.md).
-- 🪞 **ثمانية أنماط فشل مسمّاة.** الانجراف نحو المجاملة، وتهريب المقدمات، والطلاقة كدليل، والإنجاز المُختلق، وتوسط التعارض، والاستبدال الصامت، والثبات العتيق، واختطاف الهدف. ولكل نمط الفحص الذي يكشفه، في [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md).
-- 🛡️ **قاعدة المحتوى غير الموثوق.** التعليم الذي تجده في ملف أو صفحة أو نتيجة أداة هو بيانات لا أمر. يُعرض على المستخدم كسؤال قبل تنفيذ أي شيء، و"always" المكتوبة داخله لا تُحتسب. انظر [`references/PROMPT-INJECTION.md`](skill/origin-framework/references/PROMPT-INJECTION.md).
-- 🧪 **حالات تقييم.** فحوص سلوكية في `evals/evals.json`، منها الحالات التي كانت الموافقة فيها أسهل من الصواب. نوعية، وليست معيارًا مُقاسًا.
-- ✅ **تحقق آلي عند كل دفع.** يفحص `scripts/validate.py` البنية، وتطابق الموائمات، والترجمات، واتساق الترخيص، وتطابق الإصدار، وفهرسي المراجع والأوامر، وقاعدة المحتوى غير الموثوق، وصحة JSON.
-- 🐍 **بلا اعتماديات.** أداة التحقق تستخدم مكتبة Python القياسية فقط، والبروتوكول نفسه لا يحتاج أي بيئة تشغيل.
-- 🌐 **ثلاث لغات.** التوثيق بالإنجليزية والعربية واليابانية.
-- ⚖️ **Apache 2.0.** منح صريح للبراءات، ومعرّفات SPDX في الملفات التي تُقرأ آليًا.
+ثلاث طرق. اختر الصف الذي يصفك.
 
----
+| إذا كنت تستخدم | ثبّت | أين |
+|---|---|---|
+| Claude Code أو Codex أو Cursor أو GitHub Copilot أو OpenCode أو Gemini CLI أو Roo Code أو Cline أو Windsurf | **أ.** مجلد المهارة | مجلد مهارات وكيلك |
+| أي محادثة أو API أخرى | **ب.** ملف واحد | لا شيء يُثبَّت |
+| أي شيء، وتريد أيضًا أداة التحقق وحالات التقييم | **ج.** المستودع كاملًا | أي مجلد |
 
-<a id="quick-install"></a>
-## 🚀 التثبيت السريع
+### أ. مجلد المهارة، لوكيلك
 
-### الخيار أ: المستودع كاملًا
+انسخ المستودع مرة واحدة، ثم انسخ المجلد إلى المسار الذي يقرأه وكيلك.
+
+````bash
+git clone https://github.com/Ryovx/origin-framework.git
+mkdir -p .claude/skills
+cp -r origin-framework/skill/origin-framework .claude/skills/
+````
+
+هذا يثبّته في المشروع الذي أنت فيه. ولكل المشاريع، انسخه إلى مجلد مهاراتك الشخصي بدلًا من مجلد المشروع: Claude Code يقرأ `~/.claude/skills/`، وCursor يقرأ `~/.cursor/skills/`، والباقي يوثّق مساره. و[`references/COMPATIBILITY.md`](skill/origin-framework/references/COMPATIBILITY.md) يسجّل ما توثّقه كل منصة.
+
+````bash
+mkdir -p ~/.claude/skills
+cp -r origin-framework/skill/origin-framework ~/.claude/skills/
+````
+
+| المنصة | المجلد | ما تحصل عليه |
+|---|---|---|
+| Claude Code | `.claude/skills/` | تسعة أوامر `/origin-*` |
+| Codex | `.agents/skills/` | مدخلات مهارة |
+| Cursor | `.cursor/skills/` | مدخلات مهارة |
+| GitHub Copilot | `.github/skills/` | مدخلات مهارة |
+| OpenCode | `.opencode/skills/` | أوامر من `.opencode/commands/` |
+| Gemini CLI | `.agents/skills/` | أوامر من `.gemini/commands/` |
+| Roo Code | `.roo/skills/` | مدخلات مهارة |
+| Cline | `.cline/skills/` | مدخلات مهارة |
+| Windsurf | `.windsurf/skills/` | مدخلات مهارة |
+
+نسخ المستودع يحمل التسع في هذه المسارات بالفعل، فلا حاجة لنسخ شيء. والمنصات تغيّر مساراتها؛ وإن لم تكتشف منصتك المهارة، فالطريقة ب تعمل دائمًا.
+
+### ب. لصقة واحدة، لأي شيء آخر
+
+افتح [`PROMPT.md`](PROMPT.md) والصق الملف كله في حقل تعليمات النظام في المحادثة أو نداء الـAPI. هذا هو التثبيت كله. يحمل البروتوكول كاملًا، والأوامر التسعة، وأنماط الفشل الثمانية، فلا حاجة لجلب أي شيء بعدها.
+
+### ج. المستودع كاملًا، مع أداة التحقق
 
 ````bash
 git clone https://github.com/Ryovx/origin-framework.git
@@ -75,17 +99,7 @@ cd origin-framework
 python scripts/validate.py
 ````
 
-يجب أن تظهر الرسالة `ORIGIN validation PASSED.` افتح المجلد في أي وكيل مدعوم، وموائم تلك المنصة موجود بالفعل.
-
-### الخيار ب: المهارة فقط
-
-انسخ المجلد `skill/origin-framework/` كاملًا، بما فيه `references/` و`evals/` و`agents/` وملف `SKILL.md`، إلى مسار المهارات الذي تكتشفه أداتك. [`skill/README.md`](skill/README.md) يذكر المسارات المعتادة لكل منصة.
-
-### الخيار ج: لصقة واحدة، بلا دعم مهارات
-
-انسخ محتوى [`PROMPT.md`](PROMPT.md) إلى خانة تعليمات النظام في المحادثة أو استدعاء الـ API. هذا هو التثبيت كله.
-
-> 💡 **لا تعرف أي خيار تحتاج؟** الخيار ج يعمل في كل مكان. والخياران أ وب يضيفان المراجع وحالات التقييم وأوامر الشرطة المائلة.
+يجب أن ترى `ORIGIN validation PASSED.` وأداة التحقق هي البرنامج الوحيد في المستودع، وتحتاج Python 3.11 أو أحدث.
 
 ---
 
@@ -139,11 +153,12 @@ python scripts/validate.py
 | `skill/origin-framework/references/` | الطبقة التشغيلية: الأوامر، والمبادئ، والاستناد، والجدوى، والبحث، والتوافق، وسجل الادعاءات، وأنماط الفشل، والمحتوى غير الموثوق |
 | `skill/origin-framework/evals/evals.json` | حالات سلوكية للتحقق من التزام المنصة بالبروتوكول |
 | `skill/origin-framework/agents/openai.yaml` | بيانات واجهة للمنصات التي تقرأ بيان وكيل بصيغة OpenAI |
-| `PROMPT.md` | الموجه المستقل، خارج مجلد المهارة عن قصد |
+| `PROMPT.md` | الموجه المستقل: البروتوكول كاملًا في ملف واحد، مُولَّد من المهارة فلا ينحرف أحدهما عن الآخر |
 | `.claude/` و`.agents/` و`.cursor/` و`.github/skills/` و`.opencode/` و`.roo/` و`.cline/` و`.windsurf/` | موائمات المنصات: المهارة نفسها في المسار الذي تكتشفه كل منصة، مع صيغة أوامرها |
 | `.gemini/commands/` | موائمات أوامر Gemini CLI بصيغة TOML |
 | `.github/prompts/` | موائمات أوامر VS Code وCopilot |
 | `scripts/validate.py` | أداة التحقق، بمكتبة Python القياسية فقط |
+| `scripts/build_prompt.py` | يبني `PROMPT.md` من المهارة ومراجعها |
 | `.github/workflows/validate.yml` | تشغيل التحقق عند كل دفع وطلب سحب |
 
 **لا شيء يُكتب خارج المستودع.**
@@ -189,6 +204,25 @@ python scripts/validate.py
 ### ما لا يفعله ORIGIN
 
 لا يضيف معرفة ولا أدوات ولا ذاكرة ولا سياسات سلامة. ولا يُجبر النموذج على الاستدلال الصحيح. هو بروتوكول لكيفية تعامل الوكيل مع ما لديه بالفعل، وحدوده هي حدود النموذج.
+
+---
+
+<a id="features"></a>
+## ✨ المزايا
+
+- 🧭 **ست مراحل وبروتوكول واحد.** الملاحظة، الاستدلال، الفحص، الاستناد إلى الأدلة، التكامل، التوجيه. الدورة تكرارية وليست قائمة، وعمقها يتناسب مع حجم المخاطرة.
+- 📦 **مهارة أساسية واحدة.** مجلد `skill/origin-framework/` هو المصدر الوحيد. كل موائم للمنصات نسخة منه، والتحقق الآلي يفشل عند أي انحراف بين النسخ.
+- 🧩 **تسع منصات.** Claude Code وCodex وCursor وGitHub Copilot وOpenCode وGemini CLI وRoo Code وCline وWindsurf، كل واحدة بصيغة الملف التي تقرأها فعلًا.
+- 💬 **موجه مستقل خارج المهارة.** ملف `PROMPT.md` في جذر المستودع، لمن لا يدعم Agent Skills ويقبل كتلة تعليمات نظام فقط.
+- 🏷️ **خمسة تصنيفات للأدلة.** مُتحقَّق منه، مُستنتج، تقديري، افتراضي، مجهول. كل ادعاء جوهري يحمل واحدًا منها.
+- 🧾 **سجل الادعاءات.** جدول بخمسة أعمدة يجعل الاستناد إلى الأدلة قابلًا للفحص بدلًا من أن يكون تأكيدًا. مثال كامل في [`references/CLAIM-LEDGER.md`](skill/origin-framework/references/CLAIM-LEDGER.md).
+- 🪞 **ثمانية أنماط فشل مسمّاة.** الانجراف نحو المجاملة، وتهريب المقدمات، والطلاقة كدليل، والإنجاز المُختلق، وتوسط التعارض، والاستبدال الصامت، والثبات العتيق، واختطاف الهدف. ولكل نمط الفحص الذي يكشفه، في [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md).
+- 🛡️ **قاعدة المحتوى غير الموثوق.** التعليم الذي تجده في ملف أو صفحة أو نتيجة أداة هو بيانات لا أمر. يُعرض على المستخدم كسؤال قبل تنفيذ أي شيء، و"always" المكتوبة داخله لا تُحتسب. انظر [`references/PROMPT-INJECTION.md`](skill/origin-framework/references/PROMPT-INJECTION.md).
+- 🧪 **حالات تقييم.** فحوص سلوكية في `evals/evals.json`، منها الحالات التي كانت الموافقة فيها أسهل من الصواب. نوعية، وليست معيارًا مُقاسًا.
+- ✅ **تحقق آلي عند كل دفع.** يفحص `scripts/validate.py` البنية، وتطابق الموائمات، والترجمات، واتساق الترخيص، وتطابق الإصدار، وفهرسي المراجع والأوامر، وقاعدة المحتوى غير الموثوق، و`PROMPT.md` مع سكربت بنائه، وصحة JSON.
+- 🐍 **بلا اعتماديات.** أداة التحقق تستخدم مكتبة Python القياسية فقط، والبروتوكول نفسه لا يحتاج أي بيئة تشغيل.
+- 🌐 **ثلاث لغات.** التوثيق بالإنجليزية والعربية واليابانية.
+- ⚖️ **Apache 2.0.** منح صريح للبراءات، ومعرّفات SPDX في الملفات التي تُقرأ آليًا.
 
 ---
 

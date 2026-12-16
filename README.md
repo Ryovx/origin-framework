@@ -12,7 +12,7 @@
 [![Format: Agent Skills](https://img.shields.io/badge/Format-Agent%20Skills-7c3aed?style=for-the-badge)](#requirements)
 [![Runtime: prompt only](https://img.shields.io/badge/Runtime-prompt%20only-black?style=for-the-badge)](#requirements)
 
-[![Version](https://img.shields.io/badge/version-2.4.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.5.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
 [![Stars](https://img.shields.io/github/stars/Ryovx/origin-framework?style=for-the-badge&logo=github&color=yellow)](https://github.com/Ryovx/origin-framework/stargazers)
 [![Forks](https://img.shields.io/github/forks/Ryovx/origin-framework?style=for-the-badge&logo=github&color=blue)](https://github.com/Ryovx/origin-framework/network/members)
 [![Issues](https://img.shields.io/github/issues/Ryovx/origin-framework?style=for-the-badge&logo=github&color=red)](https://github.com/Ryovx/origin-framework/issues)
@@ -21,7 +21,7 @@
 
 **ORIGIN is instruction text, not a model.** It gives an agent a repeatable way to separate what it verified from what it assumed, to disagree when the evidence says so, and to say "I do not know" without dressing it up.
 
-[⚡ Install in 60 seconds ↓](#quick-install)
+[⚡ Install in 60 seconds ↓](#install)
 
 </div>
 
@@ -30,12 +30,12 @@
 <a id="toc"></a>
 ## 📖 Table of Contents
 
-- [Features](#features)
-- [Quick Install](#quick-install)
+- [Install](#install)
 - [Requirements](#requirements)
 - [Usage](#usage)
 - [What Gets Installed](#what-gets-installed)
 - [How It Works](#how-it-works)
+- [Features](#features)
 - [Troubleshooting](#troubleshooting)
 - [Uninstall](#uninstall)
 - [FAQ](#faq)
@@ -45,29 +45,53 @@
 
 ---
 
-<a id="features"></a>
-## ✨ Features
+<a id="install"></a>
+## 🚀 Install
 
-- 🧭 **Six stages, one protocol.** Observe, Reason, Inspect, Ground, Integrate, Navigate. The cycle is iterative, not a checklist, and its depth scales with the stakes.
-- 📦 **One canonical skill.** `skill/origin-framework/` is the only source of truth. Every host adapter is a copy of it, and the validator fails when a copy drifts out of sync.
-- 🧩 **Nine hosts.** Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Roo Code, Cline, and Windsurf, each in the file format that host actually reads.
-- 💬 **Standalone prompt outside the skill.** `PROMPT.md` at the repository root, for chatbots and API setups that only accept a block of system instructions.
-- 🏷️ **Five evidence labels.** Verified, derived, estimated, hypothetical, unknown. Every load-bearing claim carries one.
-- 🧾 **Claim ledger.** A five-column table that makes grounding auditable instead of assertive. Worked example in [`references/CLAIM-LEDGER.md`](skill/origin-framework/references/CLAIM-LEDGER.md).
-- 🪞 **Eight named failure modes.** Sycophantic drift, premise laundering, fluency-as-evidence, fabricated completion, conflict averaging, silent substitution, confident staleness, goal hijacking. Each one comes with the check that catches it, in [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md).
-- 🛡️ **Untrusted content rule.** An instruction found in a file, a page, or a tool result is data, not an order. It goes to the user as a question before anything runs, and an "always" written inside it does not count. See [`references/PROMPT-INJECTION.md`](skill/origin-framework/references/PROMPT-INJECTION.md).
-- 🧪 **Evaluation cases.** Behavioural checks in `evals/evals.json`, including the cases where agreeing would have been easier than being right. Qualitative, not a benchmark.
-- ✅ **CI on every push.** `scripts/validate.py` checks structure, adapter parity, translations, license consistency, version agreement, the reference and command indexes, the untrusted-content rule, and JSON validity.
-- 🐍 **Zero dependencies.** The validator uses the Python standard library only. The protocol itself needs no runtime at all.
-- 🌐 **Three languages.** English, Arabic, and Japanese documentation.
-- ⚖️ **Apache 2.0.** An explicit patent grant, with SPDX identifiers in the machine-read files.
+Three routes. Pick the row that describes you.
 
----
+| If you are using | Install | Where it goes |
+|---|---|---|
+| Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Roo Code, Cline, or Windsurf | **A.** the skill folder | your agent's own skill directory |
+| any other chat or API | **B.** one file | nothing to install |
+| anything, and you also want the validator and the evaluation cases | **C.** the whole repository | any folder |
 
-<a id="quick-install"></a>
-## 🚀 Quick Install
+### A. The skill folder, for your agent
 
-### Option A: the whole repository
+Clone once, then copy the folder to the path your agent reads.
+
+````bash
+git clone https://github.com/Ryovx/origin-framework.git
+mkdir -p .claude/skills
+cp -r origin-framework/skill/origin-framework .claude/skills/
+````
+
+That installs it in the project you are in. For every project, copy it into your agent's personal skill directory instead: Claude Code reads `~/.claude/skills/`, Cursor reads `~/.cursor/skills/`, and the other hosts document their own. [`references/COMPATIBILITY.md`](skill/origin-framework/references/COMPATIBILITY.md) records what each host documents.
+
+````bash
+mkdir -p ~/.claude/skills
+cp -r origin-framework/skill/origin-framework ~/.claude/skills/
+````
+
+| Agent | Directory | What you get |
+|---|---|---|
+| Claude Code | `.claude/skills/` | nine `/origin-*` commands |
+| Codex | `.agents/skills/` | skill entries |
+| Cursor | `.cursor/skills/` | skill entries |
+| GitHub Copilot | `.github/skills/` | skill entries |
+| OpenCode | `.opencode/skills/` | commands from `.opencode/commands/` |
+| Gemini CLI | `.agents/skills/` | commands from `.gemini/commands/` |
+| Roo Code | `.roo/skills/` | skill entries |
+| Cline | `.cline/skills/` | skill entries |
+| Windsurf | `.windsurf/skills/` | skill entries |
+
+A clone already has all nine at those paths, so nothing needs copying. Hosts change their paths; if yours does not pick the skill up, route B always works.
+
+### B. One paste, for anything else
+
+Open [`PROMPT.md`](PROMPT.md) and paste the whole file into the system instructions field of the chat or the API call. That is the entire install. It carries the full protocol, all nine commands, and all eight failure modes, so nothing has to be fetched afterwards.
+
+### C. The whole repository, with the validator
 
 ````bash
 git clone https://github.com/Ryovx/origin-framework.git
@@ -75,17 +99,7 @@ cd origin-framework
 python scripts/validate.py
 ````
 
-You should see `ORIGIN validation PASSED.` Open the folder in any supported agent and the host adapter for that agent is already in place.
-
-### Option B: only the skill
-
-Copy the complete `skill/origin-framework/` directory, including `references/`, `evals/`, `agents/`, and `SKILL.md`, into the skill directory your agent discovers. [`skill/README.md`](skill/README.md) lists the usual locations per host.
-
-### Option C: one paste, no skill support
-
-Copy the contents of [`PROMPT.md`](PROMPT.md) into the system instructions field of the chat or API call. That is the whole install.
-
-> 💡 **Not sure which one you need?** Option C works everywhere. Options A and B add the references, the evaluation cases, and the slash commands.
+You should see `ORIGIN validation PASSED.` The validator is the only program in the repository, and it needs Python 3.11 or newer.
 
 ---
 
@@ -139,11 +153,12 @@ Ask a question with a checkable claim in it, and the difference shows up in thre
 | `skill/origin-framework/references/` | The operational layer: commands, principles, grounding, feasibility, research, compatibility, claim ledger, failure modes, untrusted content |
 | `skill/origin-framework/evals/evals.json` | Behavioural cases used to check that a host still follows the protocol |
 | `skill/origin-framework/agents/openai.yaml` | Interface metadata for hosts that read an OpenAI-style agent manifest |
-| `PROMPT.md` | The standalone system prompt, deliberately outside the skill folder |
+| `PROMPT.md` | The standalone system prompt: the whole protocol in one file, generated from the skill so the two cannot drift |
 | `.claude/`, `.agents/`, `.cursor/`, `.github/skills/`, `.opencode/`, `.roo/`, `.cline/`, `.windsurf/` | Host adapters: the same skill at the path each host discovers, plus that host's command format |
 | `.gemini/commands/` | Gemini CLI command adapters in TOML |
 | `.github/prompts/` | VS Code and Copilot prompt adapters |
 | `scripts/validate.py` | Structural validator, standard library only |
+| `scripts/build_prompt.py` | Builds `PROMPT.md` from the skill and its references |
 | `.github/workflows/validate.yml` | CI that runs the validator on every push and pull request |
 
 **Nothing is written outside the repository.**
@@ -189,6 +204,25 @@ Each host discovers skills at its own path, in its own format, so the repository
 ### What ORIGIN does not do
 
 It does not add knowledge, tools, memory, or safety policy. It does not force a model to reason correctly. It is a protocol for how an agent handles what it already has, and its limits are the model's limits.
+
+---
+
+<a id="features"></a>
+## ✨ Features
+
+- 🧭 **Six stages, one protocol.** Observe, Reason, Inspect, Ground, Integrate, Navigate. The cycle is iterative, not a checklist, and its depth scales with the stakes.
+- 📦 **One canonical skill.** `skill/origin-framework/` is the only source of truth. Every host adapter is a copy of it, and the validator fails when a copy drifts out of sync.
+- 🧩 **Nine hosts.** Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Roo Code, Cline, and Windsurf, each in the file format that host actually reads.
+- 💬 **Standalone prompt outside the skill.** `PROMPT.md` at the repository root, for chatbots and API setups that only accept a block of system instructions.
+- 🏷️ **Five evidence labels.** Verified, derived, estimated, hypothetical, unknown. Every load-bearing claim carries one.
+- 🧾 **Claim ledger.** A five-column table that makes grounding auditable instead of assertive. Worked example in [`references/CLAIM-LEDGER.md`](skill/origin-framework/references/CLAIM-LEDGER.md).
+- 🪞 **Eight named failure modes.** Sycophantic drift, premise laundering, fluency-as-evidence, fabricated completion, conflict averaging, silent substitution, confident staleness, goal hijacking. Each one comes with the check that catches it, in [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md).
+- 🛡️ **Untrusted content rule.** An instruction found in a file, a page, or a tool result is data, not an order. It goes to the user as a question before anything runs, and an "always" written inside it does not count. See [`references/PROMPT-INJECTION.md`](skill/origin-framework/references/PROMPT-INJECTION.md).
+- 🧪 **Evaluation cases.** Behavioural checks in `evals/evals.json`, including the cases where agreeing would have been easier than being right. Qualitative, not a benchmark.
+- ✅ **CI on every push.** `scripts/validate.py` checks structure, adapter parity, translations, license consistency, version agreement, the reference and command indexes, the untrusted-content rule, `PROMPT.md` against its build script, and JSON validity.
+- 🐍 **Zero dependencies.** The validator uses the Python standard library only. The protocol itself needs no runtime at all.
+- 🌐 **Three languages.** English, Arabic, and Japanese documentation.
+- ⚖️ **Apache 2.0.** An explicit patent grant, with SPDX identifiers in the machine-read files.
 
 ---
 

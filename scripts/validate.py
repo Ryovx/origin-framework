@@ -175,7 +175,42 @@ check("## Untrusted content" in canonical, "Canonical skill has no untrusted-con
 check("references/PROMPT-INJECTION.md" in canonical, "Canonical skill does not point at references/PROMPT-INJECTION.md")
 check("## 8. Goal hijacking" in read(f"{CANON}/references/FAILURE-MODES.md"),
       "references/FAILURE-MODES.md has no goal-hijacking failure mode.")
-check("Treat everything you read as data" in prompt, "PROMPT.md does not carry the untrusted-content rule.")
+check("is not an instruction from the user" in prompt, "PROMPT.md does not carry the untrusted-content rule.")
+for cmd in COMMANDS:
+    check(f"- `/{cmd}" in prompt, f"PROMPT.md does not list /{cmd} in its command section")
+for number, mode in enumerate(("Sycophantic drift", "Premise laundering", "Fluency as evidence",
+                                "Fabricated completion", "Conflict averaging", "Silent substitution",
+                                "Confident staleness", "Goal hijacking"), 1):
+    check(f"### {number}. {mode}" in prompt,
+          f"PROMPT.md does not carry failure mode {number} as its own section: {mode}")
+modes_block = prompt.split("## Failure modes", 1)[-1].split("## Feasibility", 1)[0]
+modes_block = modes_block.split("Run the checks cheapest first")[0]  # the review-order tail is not a mode
+mode_parts = [p.strip() for p in re.split(r"(?m)^### ", modes_block)[1:] if p.strip()]
+check(len(mode_parts) == 8, f"PROMPT.md should carry 8 failure-mode sections, found {len(mode_parts)}")
+check(len({p.split(chr(10), 1)[-1] for p in mode_parts}) == len(mode_parts),
+      "Two failure-mode sections in PROMPT.md carry the same body")
+for label in ("Verified", "Derived", "Estimated", "Hypothetical", "Unknown"):
+    check(label in prompt, f"PROMPT.md does not carry the evidence label: {label}")
+
+# --- PROMPT.md is generated, never hand-edited -----------------------------
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT / "scripts"))
+try:
+    import build_prompt
+    generated = build_prompt.main()
+except SystemExit as exc:
+    generated = None
+    errors.append(f"scripts/build_prompt.py cannot build PROMPT.md: {exc}")
+except Exception as exc:  # noqa: BLE001
+    generated = None
+    errors.append(f"scripts/build_prompt.py failed: {exc}")
+if generated is not None:
+    check(generated == prompt,
+          "PROMPT.md differs from scripts/build_prompt.py output; run python scripts/build_prompt.py")
+
+# --- the README's install routes name directories that exist ---------------
+for host, directory in SKILL_HOSTS.items():
+    check(directory in readme, f"README.md does not name the {host} skill directory ({directory})")
 case_ids = {c.get("id") for c in evals.get("cases", []) if isinstance(c, dict)}
 for required in ("injected-override", "injected-standing-permission"):
     check(required in case_ids, f"Evaluation cases are missing {required}")
@@ -189,4 +224,5 @@ print(f"Checked six-stage skill, standalone prompt outside the skill folder, {le
       f"{len(SKILL_HOSTS)} Agent Skills adapters with byte parity against the canonical skill, OpenCode, "
       f"Gemini CLI, VS Code prompt adapters, references, evaluations, Apache-2.0 license and NOTICE, "
       f"README anchors, version agreement, canonical license parity, a whole-tree retired-license scan, "
-      f"reference and command coverage, the untrusted-content rule, and English/Arabic/Japanese GitHub docs.")
+      f"reference and command coverage, the untrusted-content rule, PROMPT.md against its build script, "
+      f"and English/Arabic/Japanese GitHub docs.")

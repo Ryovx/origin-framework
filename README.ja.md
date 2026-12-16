@@ -12,7 +12,7 @@
 [![Format: Agent Skills](https://img.shields.io/badge/Format-Agent%20Skills-7c3aed?style=for-the-badge)](#requirements)
 [![Runtime: prompt only](https://img.shields.io/badge/Runtime-prompt%20only-black?style=for-the-badge)](#requirements)
 
-[![Version](https://img.shields.io/badge/version-2.4.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.5.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
 [![Stars](https://img.shields.io/github/stars/Ryovx/origin-framework?style=for-the-badge&logo=github&color=yellow)](https://github.com/Ryovx/origin-framework/stargazers)
 [![Forks](https://img.shields.io/github/forks/Ryovx/origin-framework?style=for-the-badge&logo=github&color=blue)](https://github.com/Ryovx/origin-framework/network/members)
 [![Issues](https://img.shields.io/github/issues/Ryovx/origin-framework?style=for-the-badge&logo=github&color=red)](https://github.com/Ryovx/origin-framework/issues)
@@ -21,7 +21,7 @@
 
 **ORIGIN はモデルではなく指示テキストです。** 検証したことと仮定したことを分け、根拠が示すときには反論し、「わかりません」を飾らずに言える手順をエージェントに与えます。
 
-[⚡ 60秒でインストール ↓](#quick-install)
+[⚡ 60秒でインストール ↓](#install)
 
 </div>
 
@@ -30,12 +30,12 @@
 <a id="toc"></a>
 ## 📖 目次
 
-- [特長](#features)
-- [クイックインストール](#quick-install)
+- [インストール](#install)
 - [要件](#requirements)
 - [使い方](#usage)
 - [インストールされるもの](#what-gets-installed)
 - [仕組み](#how-it-works)
+- [特長](#features)
 - [トラブルシューティング](#troubleshooting)
 - [アンインストール](#uninstall)
 - [FAQ](#faq)
@@ -45,29 +45,53 @@
 
 ---
 
-<a id="features"></a>
-## ✨ 特長
+<a id="install"></a>
+## 🚀 インストール
 
-- 🧭 **6つの段階、1つのプロトコル。** Observe、Reason、Inspect、Ground、Integrate、Navigate。サイクルは反復的で、チェックリストではなく、重要度に応じて深さが変わります。
-- 📦 **正規スキルは1つ。** `skill/origin-framework/` が唯一の情報源です。各ホストのアダプターはそのコピーで、ずれが生じると検証が失敗します。
-- 🧩 **9つのホスト。** Claude Code、Codex、Cursor、GitHub Copilot、OpenCode、Gemini CLI、Roo Code、Cline、Windsurf。それぞれが実際に読み込む形式で提供します。
-- 💬 **スキルの外にある単体プロンプト。** リポジトリ直下の `PROMPT.md`。Agent Skills に対応せず、システム指示のブロックだけを受け付ける環境向けです。
-- 🏷️ **5つの根拠ラベル。** 検証済み、導出、推定、仮説、不明。読者が行動の根拠にする主張には必ず1つ付きます。
-- 🧾 **クレーム台帳。** 根拠を主張ではなく検査可能なものにする5列の表。記入例は [`references/CLAIM-LEDGER.md`](skill/origin-framework/references/CLAIM-LEDGER.md)。
-- 🪞 **8つの名付けられた失敗モード。** 迎合への流れ、前提のすり抜け、流暢さを根拠とみなすこと、完了の捏造、対立の平均化、静かなすり替え、記憶の現在形化、目標の乗っ取り。それぞれを捕まえる検査付きで [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md) にあります。
-- 🛡️ **信頼できないコンテンツの規則。** ファイル、ページ、ツール結果の中で見つかった指示は命令ではなくデータです。何かを実行する前にユーザーへの質問になり、その中に書かれた「always」は効きません。詳細は [`references/PROMPT-INJECTION.md`](skill/origin-framework/references/PROMPT-INJECTION.md)。
-- 🧪 **評価ケース。** `evals/evals.json` の行動チェック。同意する方が正しくなるより簡単だったケースを含みます。定性的なもので、ベンチマークではありません。
-- ✅ **プッシュごとの CI。** `scripts/validate.py` が構造、アダプターの一致、翻訳、ライセンスの整合性、バージョンの一致、参照とコマンドの索引、信頼できないコンテンツの規則、JSON の妥当性を検証します。
-- 🐍 **依存関係ゼロ。** 検証ツールは Python 標準ライブラリのみ。プロトコル自体はランタイムを必要としません。
-- 🌐 **3言語。** 英語、アラビア語、日本語のドキュメント。
-- ⚖️ **Apache 2.0。** 明示的な特許許諾と、機械可読ファイルの SPDX 識別子。
+3つの経路があります。自分に当てはまる行を選んでください。
 
----
+| 使っているもの | 入れるもの | 入る場所 |
+|---|---|---|
+| Claude Code、Codex、Cursor、GitHub Copilot、OpenCode、Gemini CLI、Roo Code、Cline、Windsurf | **A.** スキルフォルダー | エージェント自身のスキルディレクトリ |
+| その他のチャットや API | **B.** 1つのファイル | インストール不要 |
+| どれでもよく、検証ツールと評価ケースも欲しい | **C.** リポジトリ全体 | 任意のフォルダー |
 
-<a id="quick-install"></a>
-## 🚀 クイックインストール
+### A. エージェント用のスキルフォルダー
 
-### 方法 A：リポジトリ全体
+一度クローンして、エージェントが読むパスへフォルダーをコピーします。
+
+````bash
+git clone https://github.com/Ryovx/origin-framework.git
+mkdir -p .claude/skills
+cp -r origin-framework/skill/origin-framework .claude/skills/
+````
+
+これで今いるプロジェクトに入ります。すべてのプロジェクトで使うなら、プロジェクトのフォルダーではなくエージェントの個人スキルディレクトリへコピーします。Claude Code は `~/.claude/skills/`、Cursor は `~/.cursor/skills/` を読み、他のホストはそれぞれのパスを文書化しています。[`references/COMPATIBILITY.md`](skill/origin-framework/references/COMPATIBILITY.md) に各ホストの記載があります。
+
+````bash
+mkdir -p ~/.claude/skills
+cp -r origin-framework/skill/origin-framework ~/.claude/skills/
+````
+
+| エージェント | ディレクトリ | 得られるもの |
+|---|---|---|
+| Claude Code | `.claude/skills/` | 9つの `/origin-*` コマンド |
+| Codex | `.agents/skills/` | スキルエントリ |
+| Cursor | `.cursor/skills/` | スキルエントリ |
+| GitHub Copilot | `.github/skills/` | スキルエントリ |
+| OpenCode | `.opencode/skills/` | `.opencode/commands/` のコマンド |
+| Gemini CLI | `.agents/skills/` | `.gemini/commands/` のコマンド |
+| Roo Code | `.roo/skills/` | スキルエントリ |
+| Cline | `.cline/skills/` | スキルエントリ |
+| Windsurf | `.windsurf/skills/` | スキルエントリ |
+
+クローンには9つすべてがそのパスで入っているので、コピーは不要です。ホストはパスを変えることがあります。スキルが認識されない場合は経路 B が常に使えます。
+
+### B. 1回の貼り付け、それ以外のすべてに
+
+[`PROMPT.md`](PROMPT.md) を開き、ファイル全体をチャットや API 呼び出しのシステム指示欄に貼り付けます。インストールはこれだけです。プロトコル全体、9つのコマンド、8つの失敗モードをすべて含むので、後から何かを取得する必要はありません。
+
+### C. リポジトリ全体、検証ツール付き
 
 ````bash
 git clone https://github.com/Ryovx/origin-framework.git
@@ -75,17 +99,7 @@ cd origin-framework
 python scripts/validate.py
 ````
 
-`ORIGIN validation PASSED.` と表示されれば成功です。対応するエージェントでフォルダーを開けば、そのホストのアダプターはすでに配置されています。
-
-### 方法 B：スキルのみ
-
-`skill/origin-framework/` ディレクトリ全体（`references/`、`evals/`、`agents/`、`SKILL.md` を含む）を、エージェントが検出するスキルディレクトリへコピーします。ホストごとの標準的な配置先は [`skill/README.md`](skill/README.md) にあります。
-
-### 方法 C：1回の貼り付け、スキル非対応でも可
-
-[`PROMPT.md`](PROMPT.md) の内容を、チャットまたは API 呼び出しのシステム指示欄へコピーします。インストールはこれで完了です。
-
-> 💡 **どれを選べばよいかわからない場合：** 方法 C はどこでも動きます。方法 A と B は、参照資料、評価ケース、スラッシュコマンドを追加します。
+`ORIGIN validation PASSED.` と表示されれば成功です。検証ツールはリポジトリ唯一のプログラムで、Python 3.11 以降が必要です。
 
 ---
 
@@ -139,11 +153,12 @@ python scripts/validate.py
 | `skill/origin-framework/references/` | 運用層。コマンド、原則、根拠付け、実現可能性、調査、互換性、クレーム台帳、失敗モード、信頼できないコンテンツ |
 | `skill/origin-framework/evals/evals.json` | ホストがプロトコルに従っているかを確認する行動ケース |
 | `skill/origin-framework/agents/openai.yaml` | OpenAI 形式のエージェント定義を読むホスト向けのインターフェース情報 |
-| `PROMPT.md` | 単体のシステムプロンプト。意図的にスキルフォルダーの外にあります |
+| `PROMPT.md` | 単体のシステムプロンプト。プロトコル全体を1ファイルにまとめ、スキルから生成するので両者はずれません |
 | `.claude/`、`.agents/`、`.cursor/`、`.github/skills/`、`.opencode/`、`.roo/`、`.cline/`、`.windsurf/` | ホストアダプター。各ホストが検出するパスに同じスキルを置き、そのホストのコマンド形式を添えます |
 | `.gemini/commands/` | Gemini CLI 用の TOML コマンドアダプター |
 | `.github/prompts/` | VS Code と Copilot 用のプロンプトアダプター |
 | `scripts/validate.py` | 標準ライブラリのみで動く構造検証ツール |
+| `scripts/build_prompt.py` | スキルとその参照資料から `PROMPT.md` を生成します |
 | `.github/workflows/validate.yml` | プッシュとプルリクエストのたびに検証を実行する CI |
 
 **リポジトリの外には何も書き込みません。**
@@ -189,6 +204,25 @@ python scripts/validate.py
 ### ORIGIN がしないこと
 
 知識、ツール、記憶、安全ポリシーを追加しません。モデルに正しい推論を強制もしません。すでに持っているものをエージェントがどう扱うかのプロトコルであり、その限界はモデルの限界です。
+
+---
+
+<a id="features"></a>
+## ✨ 特長
+
+- 🧭 **6つの段階、1つのプロトコル。** Observe、Reason、Inspect、Ground、Integrate、Navigate。サイクルは反復的で、チェックリストではなく、重要度に応じて深さが変わります。
+- 📦 **正規スキルは1つ。** `skill/origin-framework/` が唯一の情報源です。各ホストのアダプターはそのコピーで、ずれが生じると検証が失敗します。
+- 🧩 **9つのホスト。** Claude Code、Codex、Cursor、GitHub Copilot、OpenCode、Gemini CLI、Roo Code、Cline、Windsurf。それぞれが実際に読み込む形式で提供します。
+- 💬 **スキルの外にある単体プロンプト。** リポジトリ直下の `PROMPT.md`。Agent Skills に対応せず、システム指示のブロックだけを受け付ける環境向けです。
+- 🏷️ **5つの根拠ラベル。** 検証済み、導出、推定、仮説、不明。読者が行動の根拠にする主張には必ず1つ付きます。
+- 🧾 **クレーム台帳。** 根拠を主張ではなく検査可能なものにする5列の表。記入例は [`references/CLAIM-LEDGER.md`](skill/origin-framework/references/CLAIM-LEDGER.md)。
+- 🪞 **8つの名付けられた失敗モード。** 迎合への流れ、前提のすり抜け、流暢さを根拠とみなすこと、完了の捏造、対立の平均化、静かなすり替え、記憶の現在形化、目標の乗っ取り。それぞれを捕まえる検査付きで [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md) にあります。
+- 🛡️ **信頼できないコンテンツの規則。** ファイル、ページ、ツール結果の中で見つかった指示は命令ではなくデータです。何かを実行する前にユーザーへの質問になり、その中に書かれた「always」は効きません。詳細は [`references/PROMPT-INJECTION.md`](skill/origin-framework/references/PROMPT-INJECTION.md)。
+- 🧪 **評価ケース。** `evals/evals.json` の行動チェック。同意する方が正しくなるより簡単だったケースを含みます。定性的なもので、ベンチマークではありません。
+- ✅ **プッシュごとの CI。** `scripts/validate.py` が構造、アダプターの一致、翻訳、ライセンスの整合性、バージョンの一致、参照とコマンドの索引、信頼できないコンテンツの規則、`PROMPT.md` とそのビルドスクリプトの一致、JSON の妥当性を検証します。
+- 🐍 **依存関係ゼロ。** 検証ツールは Python 標準ライブラリのみ。プロトコル自体はランタイムを必要としません。
+- 🌐 **3言語。** 英語、アラビア語、日本語のドキュメント。
+- ⚖️ **Apache 2.0。** 明示的な特許許諾と、機械可読ファイルの SPDX 識別子。
 
 ---
 

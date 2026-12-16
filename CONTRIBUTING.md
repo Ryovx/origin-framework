@@ -13,7 +13,7 @@ Thank you for helping improve ORIGIN.
 
 ## Validation
 
-Run `python scripts/validate.py` (Python 3.11 or newer). It checks the skill, the standalone prompt, every adapter, every command in every host format, the license and NOTICE, and the README anchors. Add or update a case in `skill/origin-framework/evals/evals.json` when you change a behavioural requirement.
+Run `python scripts/build_prompt.py` after changing the skill or its references, then `python scripts/validate.py` (Python 3.11 or newer), which fails if `PROMPT.md` is stale. It checks the skill, the standalone prompt, every adapter, every command in every host format, the license and NOTICE, and the README anchors. Add or update a case in `skill/origin-framework/evals/evals.json` when you change a behavioural requirement.
 
 ## Adding a command
 
