@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.1 - 2026-12-16
+- `scripts/` moved inside `skill/`, so the repository root holds `.github`, `skill/` and the top-level documents and nothing else. The validator is `skill/scripts/validate.py` and the prompt builder is `skill/scripts/build_prompt.py`.
+- Every path that reaches them moved with them: the README install route and repository map, the CI workflow, the pull-request template, `AGENTS.md`, `CONTRIBUTING.md`, and the validator's own resolution of its sibling builder and the message it prints when `PROMPT.md` is stale.
+- `skill/scripts/sweep.py` is new and committed: the per-file sweep over the whole tree, checking encoding, line endings, ASCII only, final newline, trailing whitespace, tabs, byte-order marks, control characters, markdown fences, headings and tables, AI-tell words, placeholder markers, Python, JSON and TOML validity, adapter byte parity and duplicated content. CI runs it after the validator.
+- The validator also fails when a document names `scripts/` anywhere but inside `skill/`.
+- Both scripts read TOML through `tomllib` and fall back to `tomli`, so they also run on Python 3.10 where `tomli` is installed. CI uses 3.12.
 ## 2.6.0 - 2026-12-16
 - Removed every translation: the Arabic and Japanese README, changelog, contributing, security, code-of-conduct and GitHub template files, the language switcher, and the validator checks that only existed to require them. The repository is English only, and the validator now fails if Arabic or Japanese text reappears.
 - The skill folder is the whole skill: `skill/SKILL.md` is the canonical protocol, with its references, evals, agent manifest and license beside it, instead of nested one level down in `skill/origin-framework/`.

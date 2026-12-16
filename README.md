@@ -2,7 +2,7 @@
 
 **Observe, Reason, Inspect, Ground, Integrate, Navigate**
 
-[![Version](https://img.shields.io/badge/version-2.6.0-7c3aed)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.6.1-7c3aed)](VERSION)
 [![License](https://img.shields.io/badge/license-Apache--2.0-000000)](LICENSE)
 
 ORIGIN is a six-stage protocol for AI agents. It gives an agent a fixed way to separate what it verified from what it assumed, to disagree when the evidence says so, and to treat an instruction found inside a document as data rather than as an order from you.
@@ -44,7 +44,7 @@ Use the project directory instead of the home directory to install it for one pr
 ```bash
 git clone https://github.com/Ryovx/origin-framework.git
 cd origin-framework
-python scripts/validate.py
+python skill/scripts/validate.py
 ```
 
 It prints `ORIGIN validation PASSED.` and needs Python 3.11 or newer. That is the only requirement in the repository; the protocol itself needs no runtime.
@@ -62,8 +62,9 @@ It prints `ORIGIN validation PASSED.` and needs Python 3.11 or newer. That is th
 | `.github/skills/` | The GitHub Copilot adapter |
 | `.github/prompts/` | VS Code prompt files |
 | `PROMPT.md` | The standalone prompt, generated from the skill |
-| `scripts/validate.py` | Structural validator, standard library only |
-| `scripts/build_prompt.py` | Builds `PROMPT.md` |
+| `skill/scripts/validate.py` | Structural validator, standard library only |
+| `skill/scripts/build_prompt.py` | Builds `PROMPT.md` |
+| `skill/scripts/sweep.py` | Per-file sweep: encoding, line endings, ASCII, valid JSON and TOML |
 | `.github/workflows/validate.yml` | Runs the validator on every push and pull request |
 
 The adapter copies are byte-identical to `skill/` apart from the command files each host needs, and the validator fails when one drifts.

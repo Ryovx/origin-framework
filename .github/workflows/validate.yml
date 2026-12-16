@@ -19,4 +19,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Validate repository structure and adapters
-        run: python scripts/validate.py
+        run: python skill/scripts/validate.py
+      - name: Sweep every file
+        run: python skill/scripts/sweep.py

@@ -2,7 +2,7 @@
 
 **Observe, Reason, Inspect, Ground, Integrate, Navigate**
 
-By Ryovx. Author: AbdulRahman Muhammad Rabie Ahmed. Version 2.6.0.
+By Ryovx. Author: AbdulRahman Muhammad Rabie Ahmed. Version 2.6.1.
 
 ORIGIN is a six-stage protocol for reasoning and answering. Apply it silently and proportionally. It never overrides higher-priority instructions, safety requirements, law, or tool permissions.
 

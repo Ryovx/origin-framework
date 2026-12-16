@@ -4,9 +4,17 @@ from pathlib import Path
 import json
 import re
 import sys
-import tomllib
 
-ROOT = Path(__file__).resolve().parents[1]
+try:
+    import tomllib as toml_reader
+except ModuleNotFoundError:
+    try:
+        import tomli as toml_reader
+    except ModuleNotFoundError:
+        toml_reader = None
+
+SCRIPTS = Path(__file__).resolve().parent
+ROOT = SCRIPTS.parents[1]
 SKILL = "skill"
 STAGES = ("OBSERVE", "REASON", "INSPECT", "GROUND", "INTEGRATE", "NAVIGATE")
 COMMANDS = ["origin-plan", "origin-observe", "origin-reason", "origin-inspect", "origin-ground",
@@ -92,7 +100,7 @@ for cmd in COMMANDS:
     check(gp.is_file(), f"Gemini CLI: {cmd} missing")
     if gp.is_file():
         try:
-            d = tomllib.loads(gp.read_text(encoding="utf-8"))
+            d = toml_reader.loads(gp.read_text(encoding="utf-8"))
             check(bool(d.get("prompt", "").strip()), f"Gemini CLI: {cmd} has no prompt")
             check("{{args}}" in d.get("prompt", ""), f"Gemini CLI: {cmd} must use {{{{args}}}}")
         except Exception as e:
@@ -104,7 +112,8 @@ for rel in [f"{SKILL}/references/{n}" for n in
              "CLAIM-LEDGER.md", "FAILURE-MODES.md", "PROMPT-INJECTION.md")] + [
             "README.md", "LICENSE", "NOTICE", "PROMPT.md", "VERSION", "CHANGELOG.md",
             "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "AGENTS.md",
-            ".github/workflows/validate.yml", f"{SKILL}/COMPATIBILITY.md"]:
+            ".github/workflows/validate.yml", f"{SKILL}/COMPATIBILITY.md",
+            f"{SKILL}/scripts/build_prompt.py", f"{SKILL}/scripts/validate.py", f"{SKILL}/scripts/sweep.py"]:
     read(rel)
 
 evals = {}
@@ -163,6 +172,7 @@ for rel in DOCS:
     text = read(rel)
     for bad in STALE_PATHS:
         check(bad not in text, f"{rel} still names {bad}")
+    check(re.search(r"(?<!skill/)scripts/", text) is None, f"{rel} names scripts/ outside skill/")
 
 version = read("VERSION").strip()
 check(re.fullmatch(r"\d+\.\d+\.\d+", version) is not None, f"VERSION is not a semantic version: {version!r}")
@@ -206,19 +216,19 @@ for label in ("Verified", "Derived", "Estimated", "Hypothetical", "Unknown"):
     check(label in prompt, f"PROMPT.md does not carry the evidence label: {label}")
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(SCRIPTS))
 try:
     import build_prompt
     generated = build_prompt.main()
 except SystemExit as exc:
     generated = None
-    errors.append(f"scripts/build_prompt.py cannot build PROMPT.md: {exc}")
+    errors.append(f"skill/scripts/build_prompt.py cannot build PROMPT.md: {exc}")
 except Exception as exc:  # noqa: BLE001
     generated = None
-    errors.append(f"scripts/build_prompt.py failed: {exc}")
+    errors.append(f"skill/scripts/build_prompt.py failed: {exc}")
 if generated is not None:
     check(generated == prompt,
-          "PROMPT.md differs from scripts/build_prompt.py output; run python scripts/build_prompt.py")
+          "PROMPT.md differs from skill/scripts/build_prompt.py output; run python skill/scripts/build_prompt.py")
 
 for path in sorted(ROOT.rglob("*.md")):
     if ".git" in path.parts:
@@ -249,4 +259,4 @@ print(f"Checked the six-stage skill, the standalone prompt outside the skill fol
       f"and VS Code command files, the references, the evaluations, the Apache-2.0 license and NOTICE, the README, "
       f"version agreement, a whole-tree retired-license scan, an English-only scan, stale-path scans, reference and "
       f"command coverage, the untrusted-content rule, PROMPT.md against its build script, every markdown link and "
-      f"every repository path named in the documentation.")
+      f"every repository path named in the documentation. Run skill/scripts/sweep.py for the per-file sweep.")

@@ -11,14 +11,14 @@
 
 ## Validation
 
-Run `python scripts/build_prompt.py`, then `python scripts/validate.py` (Python 3.11 or newer). The validator fails if `PROMPT.md` is stale, if an adapter has drifted, if a path named in the documentation does not exist, or if a README link does not resolve. Add or update a case in `skill/evals/evals.json` when you change a behavioural requirement.
+Run `python skill/scripts/build_prompt.py`, then `python skill/scripts/validate.py` and `python skill/scripts/sweep.py` (Python 3.11 or newer). The validator fails if `PROMPT.md` is stale, if an adapter has drifted, if a path named in the documentation does not exist, or if a README link does not resolve. The sweep checks every file in the tree: encoding, line endings, ASCII only, final newline, trailing whitespace, tabs, byte-order marks, control characters, markdown fences, headings and tables, Python, JSON and TOML validity, adapter byte parity and duplicated content. Add or update a case in `skill/evals/evals.json` when you change a behavioural requirement.
 
 ## Adding a command
 
 A command needs five pieces, and the validator fails if any is missing:
 
 1. An entry in `skill/SKILL.md` and in `skill/references/COMMANDS.md`.
-2. A `SKILL.md` under each host's skills directory listed in `SKILL_HOSTS` in `scripts/validate.py`.
+2. A `SKILL.md` under each host's skills directory listed in `SKILL_HOSTS` in `skill/scripts/validate.py`.
 3. `skill/.opencode/commands/<name>.md`.
 4. `skill/.gemini/commands/<name>.toml`, using `{{args}}`.
 5. `.github/prompts/<name>.prompt.md`.

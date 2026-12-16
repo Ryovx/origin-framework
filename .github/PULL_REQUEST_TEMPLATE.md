@@ -4,7 +4,8 @@
 
 ## Validation
 
-- [ ] `python scripts/validate.py`
+- [ ] `python skill/scripts/validate.py`
+- [ ] `python skill/scripts/sweep.py`
 - [ ] Updated relevant evaluation cases
 - [ ] Checked platform-specific command formats
 
