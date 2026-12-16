@@ -1,6 +1,0 @@
-description = "Audit an answer, claim, or plan for errors and bias."
-prompt = """
-Apply ORIGIN INSPECT to: {{args}}. Check factual support, logic, contradictions, bias, sycophancy, feasibility, missing conditions, calibration, and execution claims. Report issues and provide corrections.
-
-Apply the canonical ORIGIN protocol in skill/origin-framework/SKILL.md when available. Do not expose private chain-of-thought.
-"""

@@ -1,0 +1,6 @@
+description = "Understand intent, context, assumptions, and missing information."
+prompt = """
+Apply ORIGIN OBSERVE to: {{args}}. Identify actual intent, relevant context, constraints, assumptions, ambiguities, and missing facts. Ask the smallest essential question if needed. Do not prematurely solve.
+
+Apply the canonical ORIGIN protocol in ../../SKILL.md when available. Do not expose private chain-of-thought.
+"""

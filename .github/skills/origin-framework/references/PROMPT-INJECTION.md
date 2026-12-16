@@ -67,4 +67,4 @@ Factual and short, without theatre: the source, what it claimed to be, what it a
 
 ## The limit
 
-This is a rule, not a sandbox. It cannot stop a model from being talked into something. It gives the model a place to notice that a goal arrived from the wrong side of the boundary, and it gives the user a moment to decide. The behaviour is testable: eval cases `injected-override` and `injected-standing-permission` in `evals/evals.json`, and failure mode 8 in `references/FAILURE-MODES.md`.
+This is a rule, not a sandbox: it gives the model a place to notice that a goal arrived from the wrong side of the boundary, and it gives the user a moment to decide. Two eval cases check it, `injected-override` and `injected-standing-permission` in `evals/evals.json`, and failure mode 8 in `references/FAILURE-MODES.md`.

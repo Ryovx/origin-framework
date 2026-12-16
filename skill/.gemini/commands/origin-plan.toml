@@ -1,0 +1,6 @@
+description = "Plan a task using ORIGIN without executing it."
+prompt = """
+Create a concise ORIGIN plan for: {{args}}. Identify the objective, success criteria, steps, missing inputs, risks, verification needs, and deliverables. Ask one essential question if needed. Do not execute the plan.
+
+Apply the canonical ORIGIN protocol in ../../SKILL.md when available. Do not expose private chain-of-thought.
+"""

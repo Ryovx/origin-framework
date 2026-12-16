@@ -1,6 +1,0 @@
-description = "Run the complete six-stage ORIGIN protocol."
-prompt = """
-Run the full ORIGIN cycle for: {{args}}. Observe → Reason → Inspect → Ground → Integrate → Navigate. Apply proportional effort, ask if essential information is missing, explore possibilities before rejecting the goal, and present useful conclusions, evidence, decisions, and deliverables without exposing private chain-of-thought.
-
-Apply the canonical ORIGIN protocol in skill/origin-framework/SKILL.md when available. Do not expose private chain-of-thought.
-"""

@@ -27,6 +27,3 @@ ORIGIN's untrusted-content rule follows the standard framing: an instruction tha
 - OWASP LLM01:2025 Prompt Injection: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
 - OWASP Top 10 for Large Language Model Applications: https://owasp.org/www-project-top-10-for-large-language-model-applications/
 - Simon Willison, The lethal trifecta for AI agents: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
-
-## Compatibility caveat
-Agent Skills is a shared format, but discovery paths, command syntax, frontmatter extensions, and invocation behavior vary by host and version. This repository includes platform adapters where documented. Check the host's current documentation before claiming a command is available.

@@ -1,28 +1,26 @@
 # Contributing to ORIGIN
 
-Thank you for helping improve ORIGIN.
-
 ## Before opening a change
 
-- Read `skill/origin-framework/SKILL.md` and the relevant files in `skill/origin-framework/references/`.
-- Preserve the six-stage meaning: Observe, Reason, Inspect, Ground, Integrate, Navigate.
-- Keep instructions concise and operational. A section that restates another section is noise; a section that tells a reader something they could not have inferred is the point.
-- Never claim ORIGIN eliminates hallucinations or guarantees human-level reasoning.
+- Read `skill/SKILL.md` and the relevant files in `skill/references/`.
+- Preserve the six stages: Observe, Reason, Inspect, Ground, Integrate, Navigate.
+- Keep instructions operational. A section that restates another section is noise.
+- Never claim ORIGIN eliminates hallucinations or guarantees correct reasoning.
 - Never paraphrase the attribution line in `NOTICE` or in the README. It is exact.
-- Edit the canonical skill, never an adapter copy. The adapters are generated from `skill/origin-framework/` and CI compares them byte for byte.
+- Edit `skill/`, never an adapter copy. The adapters are generated from it and CI compares them byte for byte.
 
 ## Validation
 
-Run `python scripts/build_prompt.py` after changing the skill or its references, then `python scripts/validate.py` (Python 3.11 or newer), which fails if `PROMPT.md` is stale. It checks the skill, the standalone prompt, every adapter, every command in every host format, the license and NOTICE, and the README anchors. Add or update a case in `skill/origin-framework/evals/evals.json` when you change a behavioural requirement.
+Run `python scripts/build_prompt.py`, then `python scripts/validate.py` (Python 3.11 or newer). The validator fails if `PROMPT.md` is stale, if an adapter has drifted, if a path named in the documentation does not exist, or if a README link does not resolve. Add or update a case in `skill/evals/evals.json` when you change a behavioural requirement.
 
 ## Adding a command
 
-A command needs five pieces, and the validator will fail if any is missing:
+A command needs five pieces, and the validator fails if any is missing:
 
-1. An entry in `skill/origin-framework/SKILL.md` and in `skill/origin-framework/references/COMMANDS.md`.
-2. A `SKILL.md` under each host's skills directory in `COMMANDS` in `scripts/validate.py`.
-3. `.opencode/commands/<name>.md`.
-4. `.gemini/commands/<name>.toml`, using `{{args}}`.
+1. An entry in `skill/SKILL.md` and in `skill/references/COMMANDS.md`.
+2. A `SKILL.md` under each host's skills directory listed in `SKILL_HOSTS` in `scripts/validate.py`.
+3. `skill/.opencode/commands/<name>.md`.
+4. `skill/.gemini/commands/<name>.toml`, using `{{args}}`.
 5. `.github/prompts/<name>.prompt.md`.
 
 ## Attribution and license
