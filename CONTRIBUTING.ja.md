@@ -14,4 +14,4 @@ ORIGIN の改善にご協力いただきありがとうございます。
 `python scripts/validate.py` を実行してください。行動要件を変更する場合は `skill/origin-framework/evals/evals.json` も更新してください。
 
 ## 帰属表示とライセンス
-貢献物は Ryovx OA License 1.0 に従います。再配布物および派生物では必要な作者表示を保持してください。
+貢献物は Apache License 2.0（`Apache-2.0`）に従います。再配布物および派生物では `LICENSE` と `NOTICE` を保持し、重要な変更を明示してください。Ryovx や作者による承認を示唆してはいけません。

@@ -6,7 +6,7 @@
 
 ORIGIN は、独立した判断、根拠に基づく回答、文脈理解、情報の統合、創造的な問題解決を支援する指示ベースのフレームワークです。不要なハルシネーションや迎合を減らすことを目指しますが、完全な排除を保証するものではありません。
 
-**作者:** AbdulRahman Muhammad Rabie Ahmed · **創設者:** Ryovx · **ライセンス:** [Ryovx OA License 1.0](LICENSE)
+**作者:** AbdulRahman Muhammad Rabie Ahmed · **創設者:** Ryovx · **ライセンス:** [Apache License 2.0](LICENSE)
 
 ## 6つの段階
 
@@ -41,10 +41,10 @@ python scripts/validate.py
 リポジトリを対応するコーディングエージェントで開いてください。Claude Code、Codex、Cursor、GitHub Copilot、OpenCode、Gemini CLI、Roo Code、Cline、Windsurf 向けのアダプターを含みます。対応状況は各ホストのバージョンと仕様に依存します。
 
 ### 基本スキルのみをインストール
-`skill/origin-framework/` ディレクトリ全体（`references/`、`evals/`、`agents/`、`SKILL.md`、`PROMPT.md` を含む）を、利用するエージェントがサポートするスキルディレクトリへコピーしてください。各ホストの配置先は `skill/README.md` を参照してください。
+`skill/origin-framework/` ディレクトリ全体（`references/`、`evals/`、`agents/`、`SKILL.md` を含む）を、利用するエージェントがサポートするスキルディレクトリへコピーしてください。各ホストの配置先は `skill/README.md` を参照してください。
 
 ### System Prompt として使用
-Agent Skills に対応しないチャットボットでは、[`skill/origin-framework/PROMPT.md`](skill/origin-framework/PROMPT.md) の内容をシステム指示欄にコピーしてください。
+Agent Skills に対応しないチャットボットでは、[`PROMPT.md`](PROMPT.md) の内容をシステム指示欄にコピーしてください。
 
 ## コマンド
 - `/origin-plan` — 実行権限を伴わない計画作成。
@@ -54,6 +54,7 @@ Agent Skills に対応しないチャットボットでは、[`skill/origin-fram
 - `/origin-ground` — 主張の分類と根拠の確認。
 - `/origin-integrate` — 証拠、文脈、制約、トレードオフの統合。
 - `/origin-navigate` — 最適な回答または許可された次の行動の選択。
+- `/origin-challenge` — 回答に対する最も強い反論を組み立て、依拠している前提と反証条件を示す。
 - `/origin-full` — 6段階すべてを状況に応じて適用。
 
 スラッシュコマンドの動作はプラットフォームごとに異なります。独自コマンドではなくスキルとして提供するホストもあります。各ホストの公式な呼び出し方法を使用してください。
@@ -75,4 +76,4 @@ python scripts/validate.py
 ORIGIN はプロンプト／スキルによる行動フレームワークであり、モデルアーキテクチャや事実性の保証ではありません。安全ポリシー、法律、ツール権限、実際の能力に取って代わるものではありません。
 
 ## ライセンスと帰属表示
-[ Ryovx OA License 1.0 ](LICENSE) の条件に従います。利用、改変、再配布、派生物の作成を許可しますが、帰属表示とライセンス文の保持が必要です。法的な正文は英語版であり、翻訳は参考用です。
+本プロジェクトは [Apache License 2.0](LICENSE)（SPDX: `Apache-2.0`）の下で提供されます。明示的な特許許諾を含み、商用利用、改変、再配布を許可します。再配布時は `LICENSE` と `NOTICE` を保持し、重要な変更を明示してください。Ryovx の名称やロゴについて、事実に基づく帰属表示以上の権利は許諾されません。再配布物とともに移動すべき帰属表示は [NOTICE](NOTICE) に記載しています。

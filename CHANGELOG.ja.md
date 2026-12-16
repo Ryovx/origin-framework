@@ -1,5 +1,14 @@
 # 変更履歴
 
+## 2.3.0 — 2026-12-16
+- プロジェクトを **Apache License 2.0** へ切り替えました。LICENSE 本文、新しい NOTICE、SPDX 識別子、README のバッジとライセンス節、各アダプターの LICENSE コピー、すべての SKILL.md の `license` フィールドが `Apache-2.0` で一致しています。従来の独自ライセンスは廃止し、参照も残していません。
+- 単体プロンプトをスキルフォルダーの外、リポジトリ直下の `PROMPT.md` へ移動しました。
+- `/origin-challenge` を追加しました。回答に対する最も強い反論を組み立て、その根拠となる前提と、反証となる証拠を示します。
+- `references/CLAIM-LEDGER.md` と `references/FAILURE-MODES.md` を追加しました。
+- すべてのホストアダプターを正規スキルと同期しました。2.2.0 のアダプターは **Integrate** を欠いたまま一段階古く、これまでは検出されていませんでした。
+- `scripts/validate.py` はアダプターのバイト一致、ライセンスと NOTICE の整合性、README のアンカー、Ryovx の正確な帰属表示を検証します。
+- 評価ケースを5件追加しました。
+
 ## 2.2.0 — 2026-12-16
 - プロジェクト名を ORIGN から **ORIGIN** に全体的に修正。
 - Ground と Navigate の間に **Integrate** を追加し、6段階プロトコルに拡張。

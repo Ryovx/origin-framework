@@ -1,96 +1,417 @@
-# ORIGIN Framework
+<div align="center">
 
-<p align="center"><strong>Observe · Reason · Inspect · Ground · Integrate · Navigate</strong><br><em>A portable six-stage cognitive protocol for AI agents and assistants</em></p>
+# 🧭 ORIGIN Framework
 
-<p align="center"><a href="README.md">English</a> · <a href="README.ar.md">العربية</a> · <a href="README.ja.md">日本語</a></p>
+**🌐 Languages:** [🇬🇧 English](README.md) · [🇸🇦 العربية](README.ar.md) · [🇯🇵 日本語](README.ja.md)
 
-<p align="center"><img alt="Version" src="https://img.shields.io/badge/version-2.2.0-2563eb"> <img alt="License" src="https://img.shields.io/badge/license-Ryovx%20OA%201.0-16a34a"> <img alt="Format" src="https://img.shields.io/badge/format-Agent%20Skills-7c3aed"></p>
+> 🔥 **Six stages that keep an AI agent honest: Observe, Reason, Inspect, Ground, Integrate, Navigate. One skill folder, nine hosts, zero dependencies.** 🚀
 
-ORIGIN is an instruction-first framework for improving independent judgment, evidence-grounded answers, context awareness, synthesis, natural communication, and creative problem-solving. It aims to reduce avoidable hallucination and sycophancy; it does not guarantee their elimination.
+<br/>
 
-**Author:** AbdulRahman Muhammad Rabie Ahmed · **Founder:** Ryovx · **License:** [Ryovx OA License 1.0](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge&logo=apache&logoColor=white)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Format: Agent Skills](https://img.shields.io/badge/Format-Agent%20Skills-7c3aed?style=for-the-badge)](#requirements)
+[![Runtime: prompt only](https://img.shields.io/badge/Runtime-prompt%20only-black?style=for-the-badge)](#requirements)
 
-## The six stages
+[![Version](https://img.shields.io/badge/version-2.3.0-brightgreen?style=for-the-badge&logo=github&label=Version)](VERSION)
+[![Stars](https://img.shields.io/github/stars/Ryovx/origin-framework?style=for-the-badge&logo=github&color=yellow)](https://github.com/Ryovx/origin-framework/stargazers)
+[![Forks](https://img.shields.io/github/forks/Ryovx/origin-framework?style=for-the-badge&logo=github&color=blue)](https://github.com/Ryovx/origin-framework/network/members)
+[![Issues](https://img.shields.io/github/issues/Ryovx/origin-framework?style=for-the-badge&logo=github&color=red)](https://github.com/Ryovx/origin-framework/issues)
 
-| Stage | Name | Responsibility |
-|---|---|---|
-| O | Observe | Understand intent, context, assumptions, constraints, and missing information. |
-| R | Reason | Test premises independently, compare approaches, and explore possibilities. |
-| I | Inspect | Audit conclusions for errors, bias, contradictions, omissions, and feasibility. |
-| G | Ground | Separate verified facts, deductions, estimates, hypotheses, and unknowns. |
-| I | Integrate | Synthesize grounded findings, context, constraints, and trade-offs into a coherent understanding; expose unresolved conflicts. |
-| N | Navigate | Choose the most useful response or permitted action and communicate naturally. |
+<br/>
 
-The stages are iterative, not rigid. Revisit earlier stages when evidence changes. Compress the cycle for simple requests and deepen it for complex or high-stakes work.
+**ORIGIN is instruction text, not a model.** It gives an agent a repeatable way to separate what it verified from what it assumed, to disagree when the evidence says so, and to say "I do not know" without dressing it up.
 
-## Core principles
+[⚡ Install in 60 seconds ↓](#quick-install)
 
-- **Show, Don't Tell:** demonstrate reliability through behavior, not self-description.
-- **Ask The User:** ask when an essential missing detail changes the result.
-- **Truth-Based Agreement:** agree because a claim is true or supported, not because the user said it.
-- **Possibility-First Thinking:** investigate before calling an idea impossible; explore safe alternatives without false promises.
-- **Evidence Before Confidence:** plausibility and fluency are not proof.
-- **Integrate, Don't Flatten:** synthesize evidence while preserving meaningful disagreements and uncertainty.
+</div>
 
-## Quick installation
+---
 
-### Use the complete repository
+<a id="toc"></a>
+## 📖 Table of Contents
 
-```bash
+- [Features](#features)
+- [Quick Install](#quick-install)
+- [Requirements](#requirements)
+- [Usage](#usage)
+- [What Gets Installed](#what-gets-installed)
+- [How It Works](#how-it-works)
+- [Troubleshooting](#troubleshooting)
+- [Uninstall](#uninstall)
+- [FAQ](#faq)
+- [Contributing](#contributing)
+- [License](#license)
+- [Author](#author)
+
+---
+
+<a id="features"></a>
+## ✨ Features
+
+- 🧭 **Six stages, one protocol.** Observe, Reason, Inspect, Ground, Integrate, Navigate. The cycle is iterative, not a checklist, and its depth scales with the stakes.
+- 📦 **One canonical skill.** `skill/origin-framework/` is the only source of truth. Every host adapter is a copy of it, and the validator fails when a copy drifts out of sync.
+- 🧩 **Nine hosts.** Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Roo Code, Cline, and Windsurf, each in the file format that host actually reads.
+- 💬 **Standalone prompt outside the skill.** `PROMPT.md` at the repository root, for chatbots and API setups that only accept a block of system instructions.
+- 🏷️ **Five evidence labels.** Verified, derived, estimated, hypothetical, unknown. Every load-bearing claim carries one.
+- 🧾 **Claim ledger.** A five-column table that makes grounding auditable instead of assertive. Worked example in [`references/CLAIM-LEDGER.md`](skill/origin-framework/references/CLAIM-LEDGER.md).
+- 🪞 **Seven named failure modes.** Sycophantic drift, premise laundering, fluency-as-evidence, fabricated completion, conflict averaging, silent substitution, confident staleness. Each one comes with the check that catches it, in [`references/FAILURE-MODES.md`](skill/origin-framework/references/FAILURE-MODES.md).
+- 🧪 **Evaluation cases.** Behavioural checks in `evals/evals.json`, including the cases where agreeing would have been easier than being right. Qualitative, not a benchmark.
+- ✅ **CI on every push.** `scripts/validate.py` checks structure, adapter parity, translations, license consistency, and JSON validity.
+- 🐍 **Zero dependencies.** The validator uses the Python standard library only. The protocol itself needs no runtime at all.
+- 🌐 **Three languages.** English, Arabic, and Japanese documentation.
+- ⚖️ **Apache 2.0.** An explicit patent grant, with SPDX identifiers in the machine-read files.
+
+---
+
+<a id="quick-install"></a>
+## 🚀 Quick Install
+
+### Option A: the whole repository
+
+````bash
 git clone https://github.com/Ryovx/origin-framework.git
 cd origin-framework
 python scripts/validate.py
-```
+````
 
-Open the repository in a supported coding agent. Project-level adapters are included for Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Gemini CLI, Roo Code, Cline, and Windsurf (support depends on each host's version and skill discovery rules).
+You should see `ORIGIN validation PASSED.` Open the folder in any supported agent and the host adapter for that agent is already in place.
 
-### Install only the canonical skill
+### Option B: only the skill
 
-Copy the complete `skill/origin-framework/` directory—including `references/`, `evals/`, `agents/`, `SKILL.md`, and `PROMPT.md`—to the skill directory supported by your agent. Consult `skill/README.md` for host-specific locations.
+Copy the complete `skill/origin-framework/` directory, including `references/`, `evals/`, `agents/`, and `SKILL.md`, into the skill directory your agent discovers. [`skill/README.md`](skill/README.md) lists the usual locations per host.
 
-### Use as a system prompt
+### Option C: one paste, no skill support
 
-For chatbots without Agent Skills support, copy the contents of [`skill/origin-framework/PROMPT.md`](skill/origin-framework/PROMPT.md) into the system-instructions field.
+Copy the contents of [`PROMPT.md`](PROMPT.md) into the system instructions field of the chat or API call. That is the whole install.
 
-## Commands
+> 💡 **Not sure which one you need?** Option C works everywhere. Options A and B add the references, the evaluation cases, and the slash commands.
 
-The repository includes host-specific command/skill adapters where supported:
+---
+
+<a id="requirements"></a>
+## 📋 Requirements
+
+| Requirement | Details |
+|---|---|
+| **Host** | Any agent or chat model that reads instructions. Nine hosts have ready adapters; anything else takes the prompt in `PROMPT.md` |
+| **Python** | 3.11 or newer, **only** to run `scripts/validate.py`. `tomllib` is imported, so 3.10 and older will fail |
+| **Runtime** | None. ORIGIN is text: no server, no daemon, no API calls, no telemetry |
+| **API key** | ❌ Not required by ORIGIN. Your host supplies its own |
+| **Network** | ❌ Not required after cloning |
+| **Root / container** | ❌ Not required |
+
+---
+
+<a id="usage"></a>
+## 💻 Usage
+
+ORIGIN applies itself silently once it is installed. You do not invoke the stages by hand for ordinary work; you invoke the commands when you want one stage isolated.
+
+### Commands
 
 | Command | Purpose |
 |---|---|
-| `/origin-plan` | Create a plan without executing it absent permission. |
-| `/origin-observe` | Clarify intent, context, constraints, and unknowns. |
-| `/origin-reason` | Compare approaches and explore feasible possibilities. |
-| `/origin-inspect` | Audit content or plans for errors and bias. |
-| `/origin-ground` | Classify claims and verify evidence. |
-| `/origin-integrate` | Synthesize grounded findings and preserve unresolved conflicts. |
-| `/origin-integrate` | Synthesize evidence, context, constraints, and trade-offs. |
-| `/origin-navigate` | Select the best response or permitted next action. |
-| `/origin-full` | Apply all six stages proportionally. |
+| `/origin-plan` | Plan a task across all six stages. Returns objective, steps, missing inputs, risks, and verification needs. Does not execute. |
+| `/origin-observe` | Identify intent, context, constraints, ambiguities, and the one question that matters. |
+| `/origin-reason` | Test premises, compare approaches, and explore feasible routes. |
+| `/origin-inspect` | Audit content or a plan for factual, logical, bias, feasibility, and completeness defects. |
+| `/origin-ground` | Classify claims as verified, derived, estimated, hypothetical, or unknown, and seek evidence. |
+| `/origin-integrate` | Synthesise grounded findings and context without flattening real disagreement. |
+| `/origin-navigate` | Choose the most useful response or permitted next action. |
+| `/origin-full` | Run the complete cycle proportionally. |
+| `/origin-challenge` | Argue the strongest case against an answer, name the assumption it rests on, and state what would falsify it. |
 
-Slash-command behavior is platform-specific. Some hosts expose skills rather than arbitrary slash commands; use the host's documented invocation method.
+Native slash-command registration is host-specific. Some hosts expose skills instead of arbitrary slash commands; use the invocation method your host documents. [`references/COMMANDS.md`](skill/origin-framework/references/COMMANDS.md) has the details.
 
-## Repository map
+### What a good answer looks like afterwards
 
-- `skill/origin-framework/` — canonical portable skill, standalone prompt, references, evaluations.
-- `.claude/`, `.agents/`, `.cursor/`, `.github/skills/`, `.opencode/`, `.gemini/`, `.roo/`, `.cline/`, `.windsurf/` — host adapters.
-- `.github/workflows/` — automated validation.
-- `scripts/validate.py` — local structural validation.
-- `README.ar.md`, `README.ja.md` — Arabic and Japanese README translations.
-- `CHANGELOG.*.md`, `CONTRIBUTING.*.md`, `CODE_OF_CONDUCT.*.md`, `SECURITY.*.md`, `LICENSE.*.md` — translated core GitHub documentation.
+Ask a question with a checkable claim in it, and the difference shows up in three places: the answer separates what it verified from what it assumed, it disagrees with the question when the evidence says so, and it names what would change its mind.
 
-## Validation
+---
 
-Requires Python 3.11+:
+<a id="what-gets-installed"></a>
+## 📦 What Gets Installed
 
-```bash
+| Path | Purpose |
+|---|---|
+| `skill/origin-framework/SKILL.md` | The canonical protocol. Everything else is a copy or an entry point to this file |
+| `skill/origin-framework/references/` | The operational layer: commands, principles, grounding, feasibility, research, compatibility, claim ledger, failure modes |
+| `skill/origin-framework/evals/evals.json` | Behavioural cases used to check that a host still follows the protocol |
+| `skill/origin-framework/agents/openai.yaml` | Interface metadata for hosts that read an OpenAI-style agent manifest |
+| `PROMPT.md` | The standalone system prompt, deliberately outside the skill folder |
+| `.claude/`, `.agents/`, `.cursor/`, `.github/skills/`, `.opencode/`, `.roo/`, `.cline/`, `.windsurf/` | Host adapters: the same skill at the path each host discovers, plus that host's command format |
+| `.gemini/commands/` | Gemini CLI command adapters in TOML |
+| `.github/prompts/` | VS Code and Copilot prompt adapters |
+| `scripts/validate.py` | Structural validator, standard library only |
+| `.github/workflows/validate.yml` | CI that runs the validator on every push and pull request |
+
+**Nothing is written outside the repository.** There is no installer and no global state to clean up.
+
+---
+
+<a id="how-it-works"></a>
+## 🔧 How It Works
+
+The protocol is six stages, applied in order but revisited as evidence arrives.
+
+| Stage | Name | Responsibility |
+|---|---|---|
+| **O** | Observe | Understand intent, context, assumptions, constraints, and missing information. |
+| **R** | Reason | Test premises independently, compare approaches, explore feasible possibilities. |
+| **I** | Inspect | Audit conclusions for errors, bias, contradictions, omissions, feasibility. |
+| **G** | Ground | Separate verified facts, deductions, estimates, hypotheses, and unknowns. |
+| **I** | Integrate | Synthesise findings, context, and trade-offs; expose unresolved conflicts. |
+| **N** | Navigate | Choose the most useful response or permitted action and communicate it naturally. |
+
+### The part that does the work: labels, not adjectives
+
+Ground is where most of the value sits, and it is mechanical. Every claim that a reader might act on gets one of five labels, and the label changes what the sentence is allowed to say.
+
+| Label | Meaning | What it may say |
+|---|---|---|
+| **Verified** | A source or tool result supports it | State it plainly, with the source |
+| **Derived** | Follows from stated inputs by valid logic or calculation | State it with the step shown |
+| **Estimated** | Approximate, assumptions stated | State it with the assumptions and the range |
+| **Hypothetical** | A proposal, not yet demonstrated | Label it as a proposal |
+| **Unknown** | Not established by available information | Say so, and say what would establish it |
+
+Two rules follow from that table and they are the ones people notice. An unknown never gets upgraded to sound complete. A conflict between two sources is reported as a conflict, not averaged into a third number that neither source supports.
+
+### Why the adapters are copies, and why CI checks them
+
+Each host discovers skills at its own path, in its own format, so the repository ships the skill nine times. Duplication rots: the previous release shipped adapters that were a full stage behind the canonical skill, and nothing caught it because the validator only read the canonical copy. The validator now compares every adapter against `skill/origin-framework/` and fails on drift, which turns a silent documentation bug into a red CI run.
+
+### What ORIGIN does not do
+
+It does not add knowledge, tools, memory, or safety policy. It does not force a model to reason correctly. It is a protocol for how an agent handles what it already has, and its limits are the model's limits.
+
+---
+
+<a id="troubleshooting"></a>
+## 🐛 Troubleshooting
+
+<details>
+<summary><b>My host does not discover the skill</b></summary>
+
+Check the path. Each host reads skills from one directory, and the adapter folders in this repository are named for those directories: `.claude/skills/`, `.cursor/skills/`, `.github/skills/`, `.agents/skills/`, `.opencode/skills/`, `.roo/skills/`, `.cline/skills/`, `.windsurf/skills/`.
+
+If your host is not on that list, it does not use the skill format. Use [`PROMPT.md`](PROMPT.md) instead.
+
+</details>
+
+<details>
+<summary><b>The slash command is not registered</b></summary>
+
+Slash commands are a host feature, not a repository feature. Some hosts register them from a command directory, some expose skills only, and some require the command to be enabled in settings. [`references/COMPATIBILITY.md`](skill/origin-framework/references/COMPATIBILITY.md) records what each host supports. The protocol works without any command: the commands exist to isolate one stage, not to enable the framework.
+
+</details>
+
+<details>
+<summary><b><code>python scripts/validate.py</code> fails with a missing file</b></summary>
+
+The validator asserts the exact repository layout, including translations and adapters. If you deleted or moved a file, either restore it or update `scripts/validate.py` in the same change. A validation failure after a deliberate restructure is the validator doing its job.
+
+</details>
+
+<details>
+<summary><b>The validator crashes on <code>tomllib</code></b></summary>
+
+You are on Python 3.10 or older. `tomllib` arrived in 3.11.
+
+````bash
+python3 --version
+````
+
+Use 3.11 or newer, or skip validation: the skill itself does not need Python.
+
+</details>
+
+<details>
+<summary><b>The validator fails on Windows with a path or encoding error</b></summary>
+
+The validator reads every file as UTF-8, and the repository contains Arabic and Japanese text. Run it from a shell that uses UTF-8, or from WSL.
+
+</details>
+
+<details>
+<summary><b>The agent says it followed the six stages, and the answer is still confidently wrong</b></summary>
+
+Stated compliance is not evidence of compliance, and ORIGIN deliberately does not expose private reasoning, so you cannot audit the stages by reading them. Audit the output instead: are the checkable claims labelled, is a disagreement with your framing stated rather than smoothed over, and does the answer say what would change its mind. If none of that is present, the protocol was not applied, whatever the answer says about itself.
+
+</details>
+
+<details>
+<summary><b>An adapter disagrees with the canonical skill</b></summary>
+
+That is the drift the validator exists to catch:
+
+````bash
 python scripts/validate.py
-```
+````
 
-## Limitations
+If it passes and you still see a difference, the difference is in the command wrappers, which are host-specific by design.
 
-ORIGIN is a behavioral prompt/skill framework, not a model architecture, factuality guarantee, or replacement for safety policies, law, tool permissions, or actual capabilities. It cannot force a model to reason correctly or access unavailable evidence.
+</details>
 
-## License and attribution
+<details>
+<summary><b>A translation is behind the English documentation</b></summary>
 
-Licensed under [Ryovx OA License 1.0](LICENSE). The license permits use, modification, redistribution, and derivative works subject to its attribution and license-retention conditions. The English license text is authoritative; translations are provided for convenience.
+Translations are maintained alongside the English files and validated for presence, not for content equality. If a translation lags, the English file is authoritative. Pull requests that bring a translation back in line are welcome.
+
+</details>
+
+---
+
+<a id="uninstall"></a>
+## 🧹 Uninstall
+
+There is nothing installed globally. Remove whichever copy you created:
+
+````bash
+# Option A: the clone
+rm -rf origin-framework
+
+# Option B: only the skill, from your host's skill directory
+rm -rf <your-host-skill-directory>/origin-framework
+
+# Option C: the prompt
+# Delete the pasted block from your system instructions.
+````
+
+If you added command adapters by hand, delete those files too. No configuration files, shell profiles, or environment variables are touched by this repository.
+
+---
+
+<a id="faq"></a>
+## ❓ FAQ
+
+<details>
+<summary><b>Does ORIGIN eliminate hallucination or sycophancy?</b></summary>
+
+No. It reduces avoidable instances by giving the agent an explicit place to separate verified from assumed, and an explicit instruction to disagree when the evidence warrants it. A model can still fail the protocol. Any project claiming elimination is overclaiming.
+
+</details>
+
+<details>
+<summary><b>Is this a model, a fine-tune, or a benchmark?</b></summary>
+
+None of the three. It is instruction text plus a validation harness. The cases in `evals/evals.json` are qualitative behavioural checks, not a scored benchmark, and the repository does not claim measured improvements from them.
+
+</details>
+
+<details>
+<summary><b>Does it need an API key, a server, or a network connection?</b></summary>
+
+No. Nothing in the protocol executes. The only program in the repository is the validator, which reads files.
+
+</details>
+
+<details>
+<summary><b>Does it override my system prompt, safety policy, or tool permissions?</b></summary>
+
+No, and it must not. The protocol states explicitly that it never overrides higher-priority instructions, safety requirements, law, or tool permissions. If an agent uses ORIGIN as a reason to ignore its own safety rules, that is a misuse of the framework.
+
+</details>
+
+<details>
+<summary><b>Which models does it work with?</b></summary>
+
+Any model that follows written instructions, and the better the model, the more of the protocol it can hold at once. It is model-agnostic by design: no provider, tokenizer, or tool schema is assumed anywhere in the text.
+
+</details>
+
+<details>
+<summary><b>Why is <code>PROMPT.md</code> outside the skill folder?</b></summary>
+
+Because it serves a different reader. The skill folder is installed by hosts that support Agent Skills and contains the full protocol with its references. `PROMPT.md` is a single pasteable block for everything else. Keeping it inside the skill would ship a second, shorter copy of the protocol inside the package that already has the longer one, and the two would drift.
+
+</details>
+
+<details>
+<summary><b>Why does the repository ship the same skill nine times?</b></summary>
+
+Because each host reads skills from its own path in its own format, and a shared symlink or a build step would break every host that clones the repository directly. The cost is duplication; the mitigation is that `scripts/validate.py` compares every adapter against the canonical skill and fails CI when they diverge.
+
+</details>
+
+<details>
+<summary><b>Can I use it commercially? Do I have to credit Ryovx?</b></summary>
+
+Yes to commercial use, under the Apache License 2.0. The license requires that you keep the license and NOTICE text and state significant changes; it does not require you to advertise the project. It also grants no rights to the Ryovx name or logo beyond factual attribution.
+
+</details>
+
+<details>
+<summary><b>Does it work in a language other than English?</b></summary>
+
+The protocol is language-neutral and applies in whatever language the conversation happens. The repository's documentation is translated into Arabic and Japanese; the protocol text itself is English.
+
+</details>
+
+---
+
+<a id="contributing"></a>
+## 🤝 Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guidelines.
+
+- 🐛 **Report a defect** [open an issue](https://github.com/Ryovx/origin-framework/issues/new)
+- 💡 **Propose a change** [open an issue](https://github.com/Ryovx/origin-framework/issues/new) before a large pull request
+- 🔧 **Submit a pull request** fork, branch, commit, open the pull request against `main`
+- 🌐 **Add or fix a translation** edit `README.<lang>.md` and the matching documents, and link the new language at the top of every README
+
+Every change runs `python scripts/validate.py` in CI. A pull request that fails it will not be merged.
+
+---
+
+<a id="license"></a>
+## 📜 License
+
+This project is licensed under the **Apache License 2.0** (SPDX: `Apache-2.0`). See [LICENSE](LICENSE) for the full text and [NOTICE](NOTICE) for the attribution that must travel with redistributed copies.
+
+Apache 2.0 was chosen for three properties that matter to a framework people paste into their own systems: an explicit patent grant, a clear statement of what happens when someone modifies the work, and a trademark clause that protects the Ryovx name without restricting use of the text.
+
+### 🤝 Open Invention Network (OIN)
+
+**Ryovx is a member of the [Open Invention Network (OIN)](https://openinventionnetwork.com/)**, the consortium that pools patents defensively for open-source software.
+
+### 🙏 How You Can Support This Project
+
+- ⭐ **Star** the repository
+- 🐛 **Report** a defect you hit in a real host
+- 💡 **Propose** a failure mode the protocol does not yet name
+- 🔧 **Submit** a pull request
+- 📣 **Share** it with someone who is tired of confident wrong answers
+
+---
+
+<a id="author"></a>
+## 👤 Author
+
+<div align="center">
+
+**Ryovx**
+
+[![GitHub](https://img.shields.io/badge/GitHub-@Ryovx-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Ryovx)
+
+*Release Your Own Vision. eXcel.*
+
+**Supervised by AbdulRahman Muhammad Rabie Ahmed, Founder, Chairman of the Board and CEO of Ryovx, within the Ryovx Moonifier department for AI research.**
+
+</div>
+
+---
+
+<div align="center">
+
+**Built for people who would rather be corrected than agreed with**
+
+⭐ **If this framework caught a claim you would have shipped unchecked, star the repository** ⭐
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Ryovx/origin-framework&type=Date)](https://star-history.com/#Ryovx/origin-framework&Date)
+
+<br/>
+
+*ORIGIN is a behavioural framework. It does not guarantee correctness, and it does not replace your host's safety policies or your own review. Host and product names are trademarks of their respective owners.*
+
+</div>

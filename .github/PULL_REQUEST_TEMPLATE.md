@@ -12,4 +12,5 @@
 
 - [ ] ORIGIN's six-stage meaning is preserved.
 - [ ] No unsupported claims or guarantees were added.
-- [ ] Attribution and license notices are preserved.
+- [ ] Attribution and license notices are preserved (LICENSE and NOTICE, Apache-2.0).
+- [ ] Host adapters are copies of the canonical skill, not hand edits.

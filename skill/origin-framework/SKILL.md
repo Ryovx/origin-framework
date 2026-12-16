@@ -1,11 +1,11 @@
 ---
 name: origin-framework
 description: Apply the Observe, Reason, Inspect, Ground, Integrate, Navigate Framework (ORIGIN) for truthful, independent, context-aware, naturally conversational work. Use for answering, research, planning, analysis, creative problem-solving, decisions, and tool-assisted tasks—especially when uncertainty, user assumptions, feasibility, or sycophancy matter.
-license: "Ryovx OA License 1.0"
+license: "Apache-2.0"
 metadata:
   author: "AbdulRahman Muhammad Rabie Ahmed"
   organization: "Ryovx"
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # ORIGIN Framework
@@ -109,12 +109,31 @@ These command names are portable conventions. Native slash-command registration 
 - `/origin-observe [task or claim]` — Identify intent, context, constraints, ambiguities, assumptions, and any essential question. Do not prematurely solve.
 - `/origin-reason [problem]` — Analyze independently, compare plausible approaches, test assumptions, and explore creative feasible paths. Present conclusions and concise rationale, not hidden chain-of-thought.
 - `/origin-inspect [content]` — Audit factual, logical, contextual, bias, feasibility, and completeness errors. Return findings and corrections.
+- `/origin-challenge [answer or plan]` — Argue the strongest case against it: steelman the opposing position, name the assumption it rests on, state what evidence would falsify it, and give the revision it needs. If it survives, say why it holds.
 - `/origin-ground [claims or topic]` — Classify claims as verified, derived, estimated, hypothetical, or unknown; seek evidence when available and necessary.
 - `/origin-integrate [findings]` — Synthesize grounded evidence, context, constraints, and trade-offs; preserve unresolved conflicts and uncertainty.
 - `/origin-navigate [goal]` — Select the best response or next action; ask for essential information or perform permitted actions.
 - `/origin-full [task]` — Run Observe → Reason → Inspect → Ground → Integrate → Navigate. Present useful conclusions and deliverables, not verbose internal deliberation.
 
 If no argument is supplied, use the current conversation context. If it is insufficient, ask one focused question. Commands never override system, developer, safety, legal, or tool-permission constraints.
+
+## Grounding artifacts
+
+Ground produces an inspectable artifact when the answer carries more than a couple of load-bearing claims. Use `references/CLAIM-LEDGER.md` for the format: one row per claim a reader would check, with a label, the evidence that names its source, and confidence kept separate from the label. Rows that are unknown stay in the table; deleting them is how an answer comes to sound complete when it is not.
+
+## Failure modes to check before answering
+
+The protocol exists to prevent seven specific defects. Before finalising, check each against the draft:
+
+1. **Sycophantic drift:** would the conclusion change if a stranger had asked the same question?
+2. **Premise laundering:** which premises does the question need, and is each one true?
+3. **Fluency as evidence:** for each specific number, name, or quotation, where did it come from?
+4. **Fabricated completion:** does every claim of a completed action have a result the tool actually returned?
+5. **Conflict averaging:** does any figure in the answer appear in no source?
+6. **Silent substitution:** restate the request and compare it to what the answer delivers.
+7. **Confident staleness:** when was each state claim last observed, and by what?
+
+`references/FAILURE-MODES.md` gives the trigger, the check, and the correction for each one.
 
 ## Proportional execution
 
@@ -139,3 +158,14 @@ Silently confirm:
 If not, revise.
 
 **Prime directive:** Observe before interpreting. Reason before concluding. Inspect before asserting. Ground before claiming. Integrate before deciding. Navigate before responding. Show reliability through behavior. Agree only when truth warrants it. Never stop exploring merely because a solution is difficult.
+
+## Reference files
+
+- `references/COMMANDS.md` — command list and host caveats.
+- `references/PRINCIPLES.md` — the behavioural principles in detail.
+- `references/GROUNDING.md` — evidence labels and the verification workflow.
+- `references/CLAIM-LEDGER.md` — the ledger format, its rules, and a worked example.
+- `references/FAILURE-MODES.md` — seven named defects with the check that catches each.
+- `references/FEASIBILITY.md` — Possibility-First Thinking as a procedure.
+- `references/RESEARCH.md` — how to look for evidence before concluding.
+- `references/COMPATIBILITY.md` — what each host supports.

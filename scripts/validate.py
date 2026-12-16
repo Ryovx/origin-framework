@@ -1,51 +1,145 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Ryovx (AbdulRahman Muhammad Rabie Ahmed)
 """Dependency-free structural validator for the ORIGIN repository."""
 from pathlib import Path
 import json, re, sys, tomllib
-ROOT=Path(__file__).resolve().parents[1]
-errors=[]
-def check(ok,msg):
-    if not ok: errors.append(msg)
+
+ROOT = Path(__file__).resolve().parents[1]
+CANON = "skill/origin-framework"
+STAGES = ("OBSERVE", "REASON", "INSPECT", "GROUND", "INTEGRATE", "NAVIGATE")
+COMMANDS = ["origin-plan", "origin-observe", "origin-reason", "origin-inspect", "origin-ground",
+            "origin-integrate", "origin-navigate", "origin-full", "origin-challenge"]
+SKILL_HOSTS = {
+    "Claude Code": ".claude/skills",
+    "Codex": ".agents/skills",
+    "Cursor": ".cursor/skills",
+    "GitHub Copilot": ".github/skills",
+    "OpenCode": ".opencode/skills",
+    "Windsurf": ".windsurf/skills",
+    "Roo Code": ".roo/skills",
+    "Cline": ".cline/skills",
+}
+COMMAND_HOSTS = {host: path for host, path in SKILL_HOSTS.items() if host != "OpenCode"}
+ATTRIBUTION = "AbdulRahman Muhammad Rabie Ahmed, Founder, Chairman of the Board and CEO of Ryovx, within the Ryovx Moonifier department for AI research"
+
+errors = []
+
+
+def check(ok, msg):
+    if not ok:
+        errors.append(msg)
+
+
 def read(rel):
-    p=ROOT/rel
-    check(p.is_file(),f"Missing file: {rel}")
+    p = ROOT / rel
+    check(p.is_file(), f"Missing file: {rel}")
     return p.read_text(encoding="utf-8") if p.is_file() else ""
-canonical=read("skill/origin-framework/SKILL.md")
-check(canonical.startswith("---\n"),"Canonical SKILL.md must start with YAML frontmatter.")
-front=canonical.split("---",2)[1] if canonical.startswith("---\n") else ""
-check(re.search(r"(?m)^name:\s*origin-framework\s*$",front) is not None,"Canonical skill name must be origin-framework.")
-check("ORIGIN" in canonical and "six-stage" in canonical,"Canonical skill must define ORIGIN as six stages.")
-for stage in ("OBSERVE","REASON","INSPECT","GROUND","INTEGRATE","NAVIGATE"):
-    check(stage in canonical,f"Missing ORIGIN stage: {stage}")
-for phrase in ("Show, Don't Tell","Truth-Based Agreement","Ask The User","Possibility-First Thinking"):
-    check(phrase in canonical,f"Missing core principle: {phrase}")
-prompt=read("skill/origin-framework/PROMPT.md")
-for stage in ("OBSERVE","REASON","INSPECT","GROUND","INTEGRATE","NAVIGATE"):
-    check(stage in prompt,f"PROMPT.md missing {stage}")
-commands=["origin-plan","origin-observe","origin-reason","origin-inspect","origin-ground","origin-integrate","origin-navigate","origin-full"]
-hosts={"Claude Code":".claude/skills","Codex":".agents/skills","Cursor":".cursor/skills","GitHub Copilot":".github/skills","Windsurf":".windsurf/skills","Roo Code":".roo/skills","Cline":".cline/skills"}
-for host,directory in hosts.items():
-    base=ROOT/directory
-    check((base/"origin-framework/SKILL.md").is_file(),f"{host}: canonical skill missing")
-    for cmd in commands: check((base/cmd/"SKILL.md").is_file(),f"{host}: {cmd} missing")
-for cmd in commands:
-    check(bool(read(f".opencode/commands/{cmd}.md").strip()),f"OpenCode: {cmd} missing")
-    gp=ROOT/".gemini/commands"/f"{cmd}.toml"
-    check(gp.is_file(),f"Gemini CLI: {cmd} missing")
+
+
+# --- canonical skill -------------------------------------------------------
+canonical = read(f"{CANON}/SKILL.md")
+check(canonical.startswith("---\n"), "Canonical SKILL.md must start with YAML frontmatter.")
+front = canonical.split("---", 2)[1] if canonical.startswith("---\n") else ""
+check(re.search(r"(?m)^name:\s*origin-framework\s*$", front) is not None,
+      "Canonical skill name must be origin-framework.")
+check(re.search(r'(?m)^license:\s*"?Apache-2\.0"?\s*$', front) is not None,
+      "Canonical SKILL.md must declare license: Apache-2.0.")
+check("ORIGIN" in canonical and "six-stage" in canonical, "Canonical skill must define ORIGIN as six stages.")
+for stage in STAGES:
+    check(stage in canonical, f"Canonical skill is missing stage: {stage}")
+for phrase in ("Show, Don't Tell", "Truth-Based Agreement", "Ask The User", "Possibility-First Thinking"):
+    check(phrase in canonical, f"Missing core principle: {phrase}")
+for reference in ("CLAIM-LEDGER.md", "FAILURE-MODES.md"):
+    check(reference in canonical, f"Canonical skill does not point at references/{reference}")
+
+# --- standalone prompt, deliberately outside the skill folder --------------
+prompt = read("PROMPT.md")
+for stage in STAGES:
+    check(stage in prompt.upper(), f"PROMPT.md is missing {stage}")
+check(not (ROOT / CANON / "PROMPT.md").exists(),
+      "PROMPT.md must live outside the skill folder, not inside skill/origin-framework/.")
+
+# --- adapters --------------------------------------------------------------
+canonical_files = ["SKILL.md", "agents/openai.yaml", "evals/evals.json"] + \
+                  [f"references/{p.name}" for p in sorted((ROOT / CANON / "references").glob("*.md"))]
+root_license = (ROOT / "LICENSE").read_bytes()
+for host, directory in SKILL_HOSTS.items():
+    base = ROOT / directory
+    adapter = base / "origin-framework/SKILL.md"
+    check(adapter.is_file(), f"{host}: canonical skill missing")
+    if adapter.is_file():
+        text = adapter.read_text(encoding="utf-8")
+        for stage in STAGES:
+            check(stage in text, f"{host}: adapter SKILL.md is out of sync with the canonical skill (missing {stage})")
+    for rel in canonical_files:
+        a, b = base / "origin-framework" / rel, ROOT / CANON / rel
+        check(a.is_file() and b.is_file() and a.read_bytes() == b.read_bytes(),
+              f"{host}: origin-framework/{rel} differs from the canonical skill")
+    lic = base / "origin-framework/LICENSE"
+    check(lic.is_file() and lic.read_bytes() == root_license,
+          f"{host}: origin-framework/LICENSE differs from the root Apache-2.0 license")
+    if host != "OpenCode":  # OpenCode registers commands from .opencode/commands/, not as skills
+        for cmd in COMMANDS:
+            check((base / cmd / "SKILL.md").is_file(), f"{host}: {cmd} missing")
+
+for cmd in COMMANDS:
+    check(bool(read(f".opencode/commands/{cmd}.md").strip()), f"OpenCode: {cmd} missing")
+    gp = ROOT / ".gemini/commands" / f"{cmd}.toml"
+    check(gp.is_file(), f"Gemini CLI: {cmd} missing")
     if gp.is_file():
         try:
-            d=tomllib.loads(gp.read_text(encoding="utf-8")); check(bool(d.get("prompt","").strip()),f"Gemini CLI: {cmd} has no prompt"); check("{{args}}" in d.get("prompt",""),f"Gemini CLI: {cmd} must use {{{{args}}}}")
-        except Exception as e: errors.append(f"Gemini CLI TOML invalid ({cmd}): {e}")
-    check((ROOT/".github/prompts"/f"{cmd}.prompt.md").is_file(),f"VS Code prompt adapter missing: {cmd}")
-for rel in ["skill/origin-framework/references/COMMANDS.md","skill/origin-framework/references/PRINCIPLES.md","skill/origin-framework/references/GROUNDING.md","skill/origin-framework/references/FEASIBILITY.md","skill/origin-framework/references/RESEARCH.md","skill/origin-framework/references/COMPATIBILITY.md","README.md","README.ar.md","README.ja.md","LICENSE","CHANGELOG.md","CONTRIBUTING.md","SECURITY.md","CODE_OF_CONDUCT.md","AGENTS.md","AGENTS.ar.md","AGENTS.ja.md",".github/workflows/validate.yml","skill/README.md"]: read(rel)
-try: json.loads(read("skill/origin-framework/evals/evals.json"))
-except Exception as e: errors.append(f"Evaluation JSON invalid: {e}")
-lic=read("LICENSE")
-for phrase in ("Ryovx OA License 1.0","AbdulRahman Muhammad Rabie Ahmed","Founder of Ryovx"): check(phrase in lic,f"Root license missing: {phrase}")
-for lang in ("ar","ja"):
-    for doc in ("README","CHANGELOG","CONTRIBUTING","CODE_OF_CONDUCT","SECURITY","LICENSE"):
-        check((ROOT/f"{doc}.{lang}.md").is_file(),f"Missing {lang} translation: {doc}")
+            d = tomllib.loads(gp.read_text(encoding="utf-8"))
+            check(bool(d.get("prompt", "").strip()), f"Gemini CLI: {cmd} has no prompt")
+            check("{{args}}" in d.get("prompt", ""), f"Gemini CLI: {cmd} must use {{{{args}}}}")
+        except Exception as e:
+            errors.append(f"Gemini CLI TOML invalid ({cmd}): {e}")
+    check((ROOT / ".github/prompts" / f"{cmd}.prompt.md").is_file(), f"VS Code prompt adapter missing: {cmd}")
+
+# --- repository documents --------------------------------------------------
+for rel in [f"{CANON}/references/{n}" for n in
+            ("COMMANDS.md", "PRINCIPLES.md", "GROUNDING.md", "FEASIBILITY.md", "RESEARCH.md",
+             "COMPATIBILITY.md", "CLAIM-LEDGER.md", "FAILURE-MODES.md")] + [
+            "README.md", "README.ar.md", "README.ja.md", "LICENSE", "NOTICE", "PROMPT.md", "VERSION",
+            "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CODE_OF_CONDUCT.md", "AGENTS.md",
+            ".github/workflows/validate.yml", "skill/README.md"]:
+    read(rel)
+for lang in ("ar", "ja"):
+    for doc in ("README", "CHANGELOG", "CONTRIBUTING", "CODE_OF_CONDUCT", "SECURITY"):
+        check((ROOT / f"{doc}.{lang}.md").is_file(), f"Missing {lang} translation: {doc}")
+
+try:
+    evals = json.loads(read(f"{CANON}/evals/evals.json"))
+    check(bool(evals.get("cases")), "Evaluation file has no cases.")
+except Exception as e:
+    errors.append(f"Evaluation JSON invalid: {e}")
+
+# --- license ---------------------------------------------------------------
+lic = read("LICENSE")
+for phrase in ("Apache License", "Version 2.0", "http://www.apache.org/licenses/LICENSE-2.0"):
+    check(phrase in lic, f"LICENSE is missing the Apache 2.0 text: {phrase}")
+notice = read("NOTICE")
+for phrase in ("Ryovx", ATTRIBUTION, "Apache License"):
+    check(phrase in notice, f"NOTICE is missing: {phrase}")
+readme = read("README.md")
+check("Apache" in readme and "Apache-2.0" in readme, "README must name the Apache 2.0 license and its SPDX identifier.")
+check(ATTRIBUTION in readme, "README must carry the exact Ryovx attribution line.")
+for anchor in re.findall(r'\]\(#([a-z0-9-]+)\)', readme):
+    check(f'id="{anchor}"' in readme, f"README links to #{anchor} but no such anchor exists")
+
+stale = []
+for path in ROOT.rglob("*"):
+    if path.is_file() and ".git" not in path.parts and path.suffix in {".md", ".json", ".yaml", ".yml", ".py", ".toml"}:
+        if ("Ryovx OA " + "License") in path.read_text(encoding="utf-8", errors="ignore"):
+            stale.append(str(path.relative_to(ROOT)))
+check(not stale, f"A retired license name is still referenced in: {', '.join(sorted(stale))}")
+
 if errors:
-    print("ORIGIN validation FAILED:"); [print(" - "+e) for e in errors]; sys.exit(1)
+    print("ORIGIN validation FAILED:")
+    [print(" - " + e) for e in errors]
+    sys.exit(1)
 print("ORIGIN validation PASSED.")
-print(f"Checked six-stage skill, standalone prompt, {len(commands)} commands, {len(hosts)} Agent Skills adapters, OpenCode, Gemini CLI, VS Code prompt adapters, references, evaluations, and English/Arabic/Japanese GitHub docs.")
+print(f"Checked six-stage skill, standalone prompt outside the skill folder, {len(COMMANDS)} commands, "
+      f"{len(SKILL_HOSTS)} Agent Skills adapters with byte parity against the canonical skill, OpenCode, "
+      f"Gemini CLI, VS Code prompt adapters, references, evaluations, Apache-2.0 license and NOTICE, "
+      f"README anchors, and English/Arabic/Japanese GitHub docs.")
