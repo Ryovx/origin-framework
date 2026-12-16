@@ -1,0 +1,2 @@
+description = "Synthesize grounded findings, context, constraints, and trade-offs"
+prompt = "Apply the ORIGIN Integrate stage to the user request. Synthesize grounded findings and relevant context into a coherent conclusion. Preserve uncertainty and identify unresolved conflicts; do not conceal or average incompatible claims.\n\nRequest: {{args}}"
