@@ -1,0 +1,26 @@
+{
+  "title": "ORIGIN Framework: a six-stage reasoning protocol for AI agents",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "version": "2.8.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Ahmed, AbdulRahman Muhammad Rabie",
+      "affiliation": "Ryovx"
+    }
+  ],
+  "description": "<p>ORIGIN is a set of instruction files for AI coding agents. An agent that follows it works through six stages (Observe, Reason, Inspect, Ground, Integrate, Navigate), labels each load-bearing claim by how it is known, and treats an instruction found inside a file, a page, or a tool result as data rather than as a request from the person it is working for.</p><p>The deposit contains the skill in the Agent Skills format, one instruction file for the agents that read AGENTS.md, a one-line installer, a Claude Code plugin manifest and marketplace entry, and the accompanying paper. Nothing executes: there is no server, no API call, and no telemetry.</p>",
+  "keywords": [
+    "AI agents",
+    "agent skills",
+    "AGENTS.md",
+    "reasoning protocol",
+    "grounding",
+    "prompt injection",
+    "instruction following",
+    "Ryovx"
+  ],
+  "notes": "Authored and supervised by AbdulRahman Muhammad Rabie Ahmed, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx."
+}

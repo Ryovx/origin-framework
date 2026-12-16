@@ -46,7 +46,9 @@ jobs:
               "navigate",
               "challenge",
           ]
-          GONE = ["AGENTS.md", "PROMPT.md", "COMPATIBILITY.md", "skill/scripts"]
+          GONE = ["PROMPT.md", "COMPATIBILITY.md", "skill/scripts", ".github/prompts"]
+          READMES = ["README.md", "README.ja.md", "README.zh.md", "README.ar.md"]
+          BINARY = {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".zip", ".gz", ".ttf", ".woff", ".woff2"}
           bad = []
 
 
@@ -56,6 +58,8 @@ jobs:
 
           files = sorted(p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts)
           for path in files:
+              if path.suffix.lower() in BINARY:
+                  continue
               raw = path.read_bytes()
               if raw.startswith(b"\xef\xbb\xbf"):
                   fail(f"{path}: byte-order mark")
@@ -68,12 +72,13 @@ jobs:
                   fail(f"{path}: carriage return")
               if not text.endswith("\n"):
                   fail(f"{path}: no final newline")
+              translated = path.name in READMES
               for number, line in enumerate(text.splitlines(), 1):
                   if line != line.rstrip():
                       fail(f"{path}:{number}: trailing whitespace")
                   if "\t" in line:
                       fail(f"{path}:{number}: tab")
-                  if any(ord(char) > 126 for char in line):
+                  if not translated and any(ord(char) > 126 for char in line):
                       fail(f"{path}:{number}: non-ASCII")
 
           version = Path("VERSION").read_text(encoding="utf-8").strip()
@@ -95,6 +100,85 @@ jobs:
           for entry in plugin.get("skills", []):
               if not Path(entry).is_dir():
                   fail(f"plugin.json: skills path {entry} does not exist")
+
+          marketplace = json.loads(Path(".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+          if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", str(marketplace.get("name", ""))):
+              fail("marketplace.json: name is not a valid marketplace identifier")
+          if ".." in str(marketplace.get("name", "")):
+              fail("marketplace.json: name contains ..")
+          if not isinstance(marketplace.get("owner"), dict) or not marketplace["owner"].get("name"):
+              fail("marketplace.json: owner.name is missing")
+          plugins = marketplace.get("plugins")
+          if not isinstance(plugins, list) or not plugins:
+              fail("marketplace.json: plugins is missing or empty")
+          else:
+              names = []
+              for entry in plugins:
+                  if not isinstance(entry, dict):
+                      fail("marketplace.json: a plugin entry is not an object")
+                      continue
+                  name = entry.get("name")
+                  names.append(name)
+                  if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", str(name)):
+                      fail(f"marketplace.json: plugin name {name!r} is not valid")
+                  source = entry.get("source")
+                  if isinstance(source, str):
+                      if source != "." and not source.startswith("./"):
+                          fail(f"marketplace.json: source {source!r} must start with ./")
+                      target = ROOT if source == "." else ROOT / source[2:]
+                      if not target.is_dir():
+                          fail(f"marketplace.json: source {source!r} is not a directory")
+                  elif isinstance(source, dict):
+                      if source.get("source") not in ("github", "url", "git-subdir", "npm", "archive", "command"):
+                          fail("marketplace.json: plugin source object has no known source type")
+                  else:
+                      fail("marketplace.json: a plugin entry has no source")
+                  if "version" in entry:
+                      fail("marketplace.json: entry sets version, which plugin.json already sets")
+              if plugin.get("name") not in names:
+                  fail("marketplace.json: no entry matches the plugin.json name")
+
+          agents = Path("AGENTS.md")
+          if not agents.is_file():
+              fail("AGENTS.md: missing")
+          else:
+              body = skill_text.split("---\n", 2)[2].lstrip("\n")
+              if not agents.read_text(encoding="utf-8").startswith(body):
+                  fail("AGENTS.md: the protocol block differs from skill/origin/SKILL.md")
+
+          for name in ("CLAUDE.md", "GEMINI.md"):
+              path = Path(name)
+              if not path.is_file():
+                  fail(f"{name}: missing")
+              elif not any(token in path.read_text(encoding="utf-8") for token in ("@AGENTS.md", "@./AGENTS.md")):
+                  fail(f"{name}: does not import AGENTS.md")
+
+          installer = Path("install.sh")
+          if not installer.is_file():
+              fail("install.sh: missing")
+          elif not installer.stat().st_mode & 0o111:
+              fail("install.sh: not executable")
+
+          for name in READMES:
+              path = Path(name)
+              if not path.is_file():
+                  fail(f"{name}: missing")
+                  continue
+              text = path.read_text(encoding="utf-8")
+              for other in READMES:
+                  if other != name and f"]({other})" not in text:
+                      fail(f"{name}: no link to {other}")
+
+          zenodo = json.loads(Path(".zenodo.json").read_text(encoding="utf-8"))
+          if str(zenodo.get("version")) != version:
+              fail(".zenodo.json: version differs from VERSION")
+          for key in ("title", "upload_type", "license", "creators", "description"):
+              if not zenodo.get(key):
+                  fail(f".zenodo.json: missing {key}")
+
+          for name in ("paper/origin-framework.tex", "paper/origin-framework.pdf", "paper/README.md"):
+              if not Path(name).is_file():
+                  fail(f"{name}: missing")
 
           evals = json.loads((REFERENCES / "evals.json").read_text(encoding="utf-8"))
           if str(evals.get("version")) != version:
@@ -128,13 +212,7 @@ jobs:
           for name in GONE:
               if Path(name).exists():
                   fail(f"{name} should not exist")
-          pointers = [
-              path
-              for path in files
-              if str(path).startswith("skill/")
-              or path.name == "README.md"
-              or str(path).startswith(".github/prompts/")
-          ]
+          pointers = [path for path in files if str(path).startswith("skill/") or path.name in READMES or path.name == "AGENTS.md"]
           for path in pointers:
               text = path.read_text(encoding="utf-8")
               for name in GONE:

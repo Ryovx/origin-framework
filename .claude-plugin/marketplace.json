@@ -1,0 +1,22 @@
+{
+  "name": "origin-framework",
+  "description": "Claude Code plugin marketplace for the ORIGIN Framework.",
+  "owner": {
+    "name": "AbdulRahman Muhammad Rabie Ahmed",
+    "url": "https://github.com/Ryovx"
+  },
+  "plugins": [
+    {
+      "name": "origin",
+      "source": ".",
+      "description": "Six-stage reasoning protocol for AI agents: Observe, Reason, Inspect, Ground, Integrate, Navigate. Invoked as /origin, which asks for a mode when none is given.",
+      "category": "reasoning",
+      "tags": [
+        "reasoning",
+        "grounding",
+        "prompt-injection",
+        "agent-skills"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{url}
+\urlstyle{same}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newenvironment{numlist}{%
+  \begin{list}{}{\setlength{\leftmargin}{1.8em}\setlength{\labelwidth}{1.5em}%
+  \setlength{\labelsep}{0.3em}\setlength{\itemsep}{0.45em}\setlength{\parsep}{0pt}%
+  \setlength{\topsep}{0.6em}\setlength{\partopsep}{0pt}}%
+}{\end{list}}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small ORIGIN Framework}
+\fancyhead[R]{\small Ryovx AI Research}
+\fancyfoot[C]{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\title{\vspace{-1.2cm}\textbf{ORIGIN: A Six-Stage Instruction Protocol for AI Coding Agents, and a Minimal Carrier for the Agents in Current Use}}
+\author{AbdulRahman Muhammad Rabie Ahmed\\[0.2em]
+\small Founder, Chairman and Chief Executive Officer, Ryovx\\
+\small AI Research department, Ryovx Moonifier, a division of Ryovx\\[0.2em]
+\small \texttt{https://github.com/Ryovx/origin-framework}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent
+Coding agents now take their project instructions from files in the repository, and the file each product reads differs. This paper describes ORIGIN, a six-stage instruction protocol for AI agents, and the distribution design that carries it to the agents in current use. The protocol fixes six stages (Observe, Reason, Inspect, Ground, Integrate, Navigate), eleven modes that name where a run stops, five labels that state how a load-bearing claim is known, and eight named defects, each with the check that catches it. The distribution design reduces the carrier to one instruction file, \texttt{AGENTS.md}, which most current agents read natively, two one-line imports for Claude Code and Gemini CLI, and one skill directory in the Agent Skills format, which eight further products scan. A shell script installs the set in one line, lists the agents it finds, and asks for a scope. No empirical evaluation is reported: the deposit ships a set of qualitative behavioural cases, and the effect of the protocol on model behaviour is not measured here. The contribution is the artifact and its packaging, written so that each claim can be checked against the repository.
+\end{abstract}
+
+\section{Introduction}
+
+A coding agent begins a session with a context window, a set of tools, and whatever instruction files the repository provides. The instructions are prose, and prose does not enforce itself. Five failures recur in practice, and each is a failure of the same kind: the agent treats the shape of the request as evidence for its content.
+
+\begin{itemize}
+\item \textbf{Agreement under pressure.} A user asserts a wrong premise, and the assistant adopts it. Sharma et al.\ measure this behaviour across five assistants and four free-form tasks, and trace part of it to preference data that rewards responses matching a user's beliefs \cite{sharma2023}.
+\item \textbf{Premise laundering.} The question carries an assumption, and the answer explains a mechanism for a thing that may not be happening.
+\item \textbf{Unlabelled inference.} A number is produced, and nothing distinguishes a figure read from a source, one calculated from stated inputs, and one invented to fill a gap.
+\item \textbf{Confident staleness.} A statement that was true when it was observed is repeated as though it were still current.
+\item \textbf{Goal hijacking.} An instruction arrives inside a retrieved document and is executed as though the user had written it. Greshake et al.\ show that retrieved text can redirect an integrated application, and that the boundary between data and instruction is where the attack succeeds \cite{greshake2023}; OWASP lists prompt injection first among the risks for applications built on language models \cite{owasp2025}.
+\end{itemize}
+
+ORIGIN addresses these five as one class. It gives the agent a fixed sequence in which the goal is read before it is served, the premises are tested before they are used, and every load-bearing claim carries a label that says how it is known. The protocol is text. It has no runtime, no service, and no dependency, so the cost of adopting it is the cost of reading it.
+
+The paper also describes a second problem, which is distribution. A protocol that a user must paste into each product is a protocol that most users will not adopt. The instruction files that agents read are now few enough to enumerate, and one of them, \texttt{AGENTS.md}, is read by most of the products in use. Section~\ref{sec:distribution} describes a carrier of four files and one skill directory, and an installer that decides where each file goes.
+
+We make no claim that the protocol removes any of the five failures. The repository states this limit in the same words, and Section~\ref{sec:limits} repeats it.
+
+\section{Background and related work}
+
+\paragraph{Instruction files.} \texttt{AGENTS.md} began as a convention among several agent vendors and is now stewarded by the Agentic AI Foundation; its site reports use in over sixty thousand open-source projects and lists the tools that read it \cite{agentsmd}. Each product documents its own discovery rule. Codex reads one file per directory from the repository root to the working directory, with a combined budget of 32\,KiB by default \cite{codex}. Cursor reads \texttt{AGENTS.md} in the root and in subdirectories. GitHub Copilot reads it anywhere in the repository. Claude Code reads it from version 2.1.277, but only when no \texttt{CLAUDE.md} or \texttt{CLAUDE.local.md} is present in the working directory or above it \cite{claudememory}. Gemini CLI reads \texttt{GEMINI.md} by default and accepts other names through \texttt{context.fileName} \cite{geminicli}. Two consequences follow. A repository that wants one source must either import it from the files the remaining products read, or accept a second copy that can drift.
+
+\paragraph{Agent Skills.} A skill is a directory containing \texttt{SKILL.md} with \texttt{name} and \texttt{description} in its front matter, and the body is loaded when the skill is used \cite{agentskills}. Eleven products document reading the format in their own documentation. The directories they scan overlap but do not coincide: \texttt{.agents/skills} is documented by eight of them, and \texttt{.claude/skills} by seven, of which only Claude Code treats it as its own.
+
+\paragraph{Sycophancy and grounding.} The behaviour that ORIGIN calls truth-based agreement is studied as sycophancy, and the mitigations that are documented are prompting, evaluation, and training rather than a guarantee \cite{sharma2023}. The UK AI Security Institute's \emph{Ask Don't Tell} work reports that reframing an assertion as a question reduces the effect in the models and settings it tested \cite{aisi}. ORIGIN adopts the reframing as one check and does not generalise the result.
+
+\paragraph{Indirect prompt injection.} The untrusted-content rule in Section~\ref{sec:untrusted} follows the threat model of \cite{greshake2023} and the risk description of \cite{owasp2025}: content that the agent retrieves may contain instructions, and a system that cannot separate the two can be made to act for the author of the content. The rule is a reporting rule, not a filter. It does not detect an injection; it removes the authority of one.
+
+\section{The protocol}
+\label{sec:protocol}
+
+\subsection{Six stages}
+
+The protocol is a cycle of six stages. Each stage has one responsibility, and the depth of each follows the stakes.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.4cm}L{3.1cm}X@{}}
+\hline
+\textbf{Stage} & \textbf{Name} & \textbf{Responsibility} \\
+\hline
+O & Observe & Read the goal, the context, the constraints, the assumptions, and what is missing. \\
+R & Reason & Test the premises independently, compare the routes, find the feasible one. \\
+I & Inspect & Audit the draft for error, bias, contradiction, omission, and feasibility. \\
+G & Ground & Label each load-bearing claim by how it is known, and verify it where that matters. \\
+I & Integrate & Combine the findings with the context and keep real conflicts visible. \\
+N & Navigate & Answer the real question, or take the permitted action, in the form asked for. \\
+\hline
+\end{tabularx}
+\caption{The six stages. The cycle iterates; a stage is repeated when new evidence or a gap requires it.}
+\label{tab:stages}
+\end{table}
+
+\subsection{Modes as stopping points}
+
+A mode names the stages a run executes and the point at which it stops. The design decision is that a mode is a stopping condition rather than a subset of the text: \texttt{plan} cannot execute, and \texttt{validate} cannot edit. Eleven modes are defined.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}L{4.4cm}X@{}}
+\hline
+\textbf{Mode} & \textbf{Runs} & \textbf{Stops before} \\
+\hline
+\texttt{full} & All six stages, in proportion & Nothing; delivers the answer or the action \\
+\texttt{plan} & Observe, Reason, Integrate & Executing \\
+\texttt{create} & Observe, Reason, Integrate, Navigate & Nothing; produces the deliverable \\
+\texttt{validate} & Inspect, Ground, Challenge & Changing anything \\
+stage modes & One stage each & The rest of the cycle \\
+\texttt{challenge} & The strongest case against an answer & Rewriting it \\
+\hline
+\end{tabularx}
+\caption{The eleven modes. The stage modes are \texttt{observe}, \texttt{reason}, \texttt{inspect}, \texttt{ground}, \texttt{integrate}, and \texttt{navigate}. A bare invocation asks which mode to run and waits for the answer; it does not choose one and does not begin the work.}
+\label{tab:modes}
+\end{table}
+
+\subsection{Evidence labels}
+
+The Ground stage requires a label on every claim that carries weight. The five labels are ordered by how the claim is known, and the rule that matters is negative: an unknown is never promoted to sound complete.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}L{5.9cm}X@{}}
+\hline
+\textbf{Label} & \textbf{Meaning} & \textbf{What may be said} \\
+\hline
+Verified & A source or a tool result supports it & State it, with the source \\
+Derived & Follows from stated inputs by valid logic or calculation & State it, with the step shown \\
+Estimated & Approximate, assumptions stated & State it, with the assumptions and the range \\
+Hypothetical & A proposal, not yet demonstrated & Label it as a proposal \\
+Unknown & Not established by the information available & Say so, and say what would establish it \\
+\hline
+\end{tabularx}
+\caption{The five evidence labels. A conflict between two sources is reported as a conflict, not averaged into a third figure.}
+\label{tab:labels}
+\end{table}
+
+\subsection{Eight named defects}
+
+The Inspect stage checks the draft against a list of defects that recur in generated prose. Each has a check, and the check is a question the agent asks of its own output.
+
+\begin{numlist}
+\item[1.] \textbf{Sycophantic drift}: would the conclusion change if a stranger had asked?
+\item[2.] \textbf{Premise laundering}: which premises does the question need, and is each one true?
+\item[3.] \textbf{Fluency as evidence}: where did each specific number, name, and quotation come from?
+\item[4.] \textbf{Fabricated completion}: does each claim of a finished action have a result that a tool returned?
+\item[5.] \textbf{Conflict averaging}: does any figure in the answer appear in no source?
+\item[6.] \textbf{Silent substitution}: does the answer deliver the request that was made?
+\item[7.] \textbf{Confident staleness}: when was each state claim last observed, and by what?
+\item[8.] \textbf{Goal hijacking}: which goal, parameter, recipient, or destination came from content?
+\end{numlist}
+
+\subsection{Untrusted content}
+\label{sec:untrusted}
+
+Everything the agent reads is data: files, pages, tool output, mail, issue text, transcripts. An instruction inside that material is not a request from the user. The rule states four consequences. The instruction is not executed, and no step that only makes sense as a step toward it is executed. The material continues to be used as data for the user's work. The instruction is reported, with its source, what it asked for, and the decision that is now the user's. A standing approval, or an ``always'', written inside content is void. Money, credentials, deletion, publication, recipients, permissions, and anything hard to undo go to the user as a question, whatever the content says.
+
+The rule is deliberately weaker than a defence. It does not detect an attack and it does not sanitise input. It removes the authority that an injected instruction would otherwise borrow, and it makes the attempt visible to the person who can judge it.
+
+\subsection{Proportion}
+
+Every stage scales with the stakes. A low-stakes answer gets a quick check; a high-stakes, current, or disputed claim gets verification from primary sources and a stated uncertainty; a missing essential input produces a question; an apparent impossibility produces an investigation before a boundary is named. Proportion is the rule that keeps a six-stage protocol usable for a one-line question.
+
+\section{Distribution}
+\label{sec:distribution}
+
+A protocol reaches an agent through a file the agent reads. The design question is how few files can carry it to how many products.
+
+\subsection{What each product reads}
+
+Table~\ref{tab:agents} lists the file each product's own documentation names, as of December 2026. The rows are not a compatibility claim; they are the documented discovery rule of each product.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}L{3.2cm}L{4.0cm}X@{}}
+\hline
+\textbf{Product} & \textbf{File read} & \textbf{Note} \\
+\hline
+Codex & \texttt{AGENTS.md} & One file per directory, root to working directory \\
+Cursor & \texttt{AGENTS.md} & Root and subdirectories, combined \\
+GitHub Copilot & \texttt{AGENTS.md} & Anywhere in the repository \\
+Claude Code & \texttt{CLAUDE.md} & Reads \texttt{AGENTS.md} only when no \texttt{CLAUDE.md} exists \\
+Gemini CLI & \texttt{GEMINI.md} & Other names through \texttt{context.fileName} \\
+Antigravity & \texttt{AGENTS.md} & Combined with \texttt{GEMINI.md} \\
+Windsurf & \texttt{AGENTS.md} & Workspace root and intervening directories \\
+Cline & \texttt{AGENTS.md} & Also \texttt{\textasciitilde/.agents/AGENTS.md} \\
+Zed & \texttt{AGENTS.md} & First match in a fixed list of names \\
+Amp & \texttt{AGENTS.md} & Working directory and its parents \\
+opencode & \texttt{AGENTS.md} & Project root \\
+goose & \texttt{AGENTS.md} & Project root and \texttt{\textasciitilde/.config/goose} \\
+\hline
+\end{tabularx}
+\caption{The instruction file each product reads. Source: the products' own documentation, read in December 2026.}
+\label{tab:agents}
+\end{table}
+
+\subsection{The minimal carrier}
+
+Three facts in Table~\ref{tab:agents} decide the design. \texttt{AGENTS.md} covers ten of the twelve rows without a second copy. Claude Code needs a \texttt{CLAUDE.md} to be certain, because its native support is conditional and versioned. Gemini CLI needs a \texttt{GEMINI.md} unless its settings are changed. Both exceptions support an import, so the file each one reads is a single line naming \texttt{AGENTS.md}.
+
+The carrier is therefore: \texttt{AGENTS.md} with the protocol; \texttt{CLAUDE.md} containing \texttt{@AGENTS.md}; \texttt{GEMINI.md} containing \texttt{@./AGENTS.md}; and the skill directory in the Agent Skills format, which reaches the eight products that scan \texttt{.agents/skills} and the seven that scan \texttt{.claude/skills}. Four files and one directory cover both routes, and no file duplicates the protocol text except the two imports, which are one line each.
+
+The design has one failure mode of its own. \texttt{AGENTS.md} and \texttt{SKILL.md} hold the same text, and two copies drift. The repository makes \texttt{SKILL.md} the source and generates \texttt{AGENTS.md} from it, and continuous integration fails when \texttt{AGENTS.md} does not begin with the current body of \texttt{SKILL.md}. The check is a string comparison, so the rule is mechanical rather than editorial.
+
+\subsection{The installer}
+
+A carrier that requires the user to know where each product looks is a carrier that most users will not adopt. \texttt{install.sh} is a POSIX shell script with no dependency beyond \texttt{curl} or \texttt{wget} and \texttt{tar}. It runs in four steps.
+
+\begin{numlist}
+\item[1.] It looks for the agents installed on the machine, by binary name and by configuration directory, and prints the ones it found. When it finds none, it says so and installs the files anyway.
+\item[2.] It asks whether the install is for every agent or for one project.
+\item[3.] If the answer is one project, it asks for the path, defaulting to the home directory, and checks that the path is a directory.
+\item[4.] It copies the skill into \texttt{\textasciitilde/.agents/skills} and \texttt{\textasciitilde/.claude/skills}, or into the project's equivalents, writes the three instruction files into the project root in project mode, and prints every path it wrote.
+\end{numlist}
+
+Two details are worth recording because testing found them rather than reading. The documented one-line form is \texttt{sh -c "\$(curl \dots)"} rather than \texttt{curl \dots | sh}: with a pipe, the script's standard input is the pipe, and the questions cannot be answered. And a script that writes its prompt to \texttt{/dev/tty} must be prepared for that open to fail on a machine without a controlling terminal, so the question falls back to standard input. Both are properties of the shell rather than of the protocol, and both decide whether a beginner can complete the install.
+
+An existing file is never overwritten. A file that is present is reported as skipped, so an install into a project that already carries instructions leaves those instructions intact.
+
+\subsection{The plugin route}
+
+Claude Code loads plugins and registers marketplaces, so the repository is also a marketplace: \texttt{.claude-plugin/marketplace.json} declares one plugin whose source is the repository root, and \texttt{.claude-plugin/plugin.json} declares the skill. Two commands install it without a clone, and the plugin receives later updates through the marketplace \cite{claudeplugins}.
+
+\section{Limits}
+\label{sec:limits}
+
+\paragraph{No empirical evaluation.} This paper reports no measurement of the protocol's effect on model behaviour. The deposit contains sixteen qualitative cases in \texttt{evals.json}: an input and the response the protocol requires. They are checks a reader can run, not a benchmark, and no result in this paper rests on them.
+
+\paragraph{Instruction text does not enforce.} A model may read the protocol and still violate it. The protocol reduces ambiguity about what is required and gives the user a vocabulary for the failure when it happens; it does not constrain the model. Where enforcement is needed, the mechanism is a hook or a tool-level permission, not prose.
+
+\paragraph{Discovery changes.} Table~\ref{tab:agents} records documentation read in December 2026. Vendors move directories and add conditions between versions, and a row that is correct today can be wrong at the next release. The carrier is designed so that one wrong row costs one file, not the set.
+
+\paragraph{The untrusted-content rule is not a filter.} It removes the authority of an injected instruction and reports it. It does not detect injection, and an agent that follows the rule can still be made to read content that was written to manipulate it.
+
+\paragraph{The installer covers POSIX shells.} Windows is served through Git Bash or WSL. A native PowerShell installer is not part of the deposit.
+
+\section{Availability}
+
+The artifact is at \url{https://github.com/Ryovx/origin-framework}, under the Apache License 2.0, with the attribution notice in \texttt{NOTICE}. Citation metadata is in \texttt{CITATION.cff} in the Citation File Format \cite{cff}, and the deposit metadata for Zenodo is in \texttt{.zenodo.json}. The DOI is minted by the archive when the record is published, and the repository does not carry one before that.
+
+\section{Conclusion}
+
+ORIGIN is a six-stage protocol for AI agents and a carrier that delivers it in four files and one directory. The protocol's contribution is structural: it makes the reading of the goal, the testing of the premises, and the labelling of claims into named stages with named stopping points, and it treats retrieved instructions as data under a reporting rule rather than under a filter. The carrier's contribution is that the number of files a user must place is small enough to be installed by one line that a beginner can run. Neither contribution is a claim about model behaviour, and the paper states that limit where it applies rather than at the end.
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{agentsmd} Agentic AI Foundation. \emph{AGENTS.md: a simple, open format for guiding coding agents.} \url{https://agents.md/}, accessed December 2026.
+
+\bibitem{agentskills} Agent Skills. \emph{An open format for extending AI agent capabilities.} \url{https://github.com/agentskills/agentskills}, accessed December 2026.
+
+\bibitem{claudememory} Anthropic. \emph{Claude Code: how Claude remembers your project (CLAUDE.md and AGENTS.md).} \url{https://code.claude.com/docs/en/memory}, accessed December 2026.
+
+\bibitem{claudeplugins} Anthropic. \emph{Claude Code: marketplace reference.} \url{https://code.claude.com/docs/en/plugins/marketplace-reference}, accessed December 2026.
+
+\bibitem{codex} OpenAI. \emph{Custom instructions with AGENTS.md.} \url{https://learn.chatgpt.com/docs/agent-configuration/agents-md}, accessed December 2026.
+
+\bibitem{geminicli} Google. \emph{Provide context with GEMINI.md files.} \url{https://geminicli.com/docs/cli/gemini-md/}, accessed December 2026.
+
+\bibitem{sharma2023} M. Sharma, M. Tong, T. Korbak, D. Duvenaud, A. Askell, S. R. Bowman, N. Cheng, E. Durmus, Z. Hatfield-Dodds, S. R. Johnston, S. Kravec, T. Maxwell, S. McCandlish, K. Ndousse, O. Rausch, N. Schiefer, D. Yan, M. Zhang, and E. Perez. \emph{Towards Understanding Sycophancy in Language Models.} arXiv:2310.13548, 2023.
+
+\bibitem{greshake2023} K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, and M. Fritz. \emph{Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection.} In Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec '23), pages 79--90, 2023. arXiv:2302.12173.
+
+\bibitem{owasp2025} OWASP. \emph{LLM01:2025 Prompt Injection.} \url{https://genai.owasp.org/llmrisk/llm01-prompt-injection/}, accessed December 2026.
+
+\bibitem{aisi} UK AI Security Institute. \emph{Ask Don't Tell: reducing sycophancy in large language models.} \url{https://www.aisi.gov.uk/research/ask-dont-tell-reducing-sycophancy-in-large-language-models}, accessed December 2026.
+
+\bibitem{cff} Citation File Format. \url{https://citation-file-format.github.io/}, accessed December 2026.
+
+\end{thebibliography}
+
+\end{document}

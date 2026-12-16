@@ -2,21 +2,17 @@
 
 Six stages for AI agents: Observe, Reason, Inspect, Ground, Integrate, Navigate.
 
-Copy this folder into the directory your host reads for skills, and keep the folder name `origin`, because the folder name is the command name.
+This folder is the skill. Keep its name, `origin`: the folder name is the command name.
 
-| Host | Directory |
-|---|---|
-| Claude Code | `~/.claude/skills/` |
-| Codex | `~/.agents/skills/` |
-| Cursor | `~/.cursor/skills/` |
-| GitHub Copilot | `.github/skills/` |
-| OpenCode | `~/.opencode/skills/` |
-| Gemini CLI | `~/.agents/skills/` |
-| Roo Code | `~/.roo/skills/` |
-| Cline | `~/.cline/skills/` |
-| Windsurf | `~/.windsurf/skills/` |
+## Install it
 
-Use the project directory instead of your home directory to install it for one project.
+From the repository root, the installer copies this folder to the directories the agents on the machine read:
+
+```bash
+sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/main/install.sh)"
+```
+
+By hand, copy it to `~/.agents/skills/origin` and `~/.claude/skills/origin`, or to the same paths inside one project. `~/.agents/skills` is documented by Codex, Cursor, Gemini CLI, GitHub Copilot, VS Code, opencode, goose, and Amp. `~/.claude/skills` is read by Claude Code, and by the others for compatibility.
 
 ## What is here
 

@@ -15,3 +15,9 @@ venv/
 .env
 .env.*
 !.env.example
+
+# LaTeX build products
+*.aux
+*.log
+*.out
+*.toc

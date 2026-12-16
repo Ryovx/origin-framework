@@ -7,7 +7,7 @@ authors:
   - family-names: Ahmed
     given-names: "AbdulRahman Muhammad Rabie"
     affiliation: "Ryovx"
-version: "2.7.0"
+version: "2.8.0"
 date-released: "2026-12-16"
 license: Apache-2.0
 repository-code: "https://github.com/Ryovx/origin-framework"

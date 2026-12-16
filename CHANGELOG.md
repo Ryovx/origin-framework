@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.8.0 - 2026-12-17
+- One instruction file for most agents. `AGENTS.md` at the root carries the protocol, copied from `skill/origin/SKILL.md`, and CI fails when the two differ. `CLAUDE.md` and `GEMINI.md` are one-line imports of it, so Claude Code and Gemini CLI read the same text without a second copy to keep in step.
+- `install.sh` is the one-line install: `sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/main/install.sh)"`. It lists the agents it finds, asks whether the install is for every agent or for one project, asks for the project path when that is the answer, copies the skill into `~/.agents/skills` and `~/.claude/skills` or into the project's equivalents, writes the three instruction files in project mode, and prints every path it wrote. `--all`, `--project DIR`, and `-y` run it unattended.
+- `.claude-plugin/marketplace.json` makes the repository a Claude Code marketplace, so `claude plugin marketplace add Ryovx/origin-framework` and `claude plugin install origin@origin-framework` install the skill without a clone.
+- `.github/prompts/` is removed. Copilot and VS Code read `AGENTS.md`, so the prompt file was a second copy of the command.
+- The README is published in English, Japanese, Chinese, and Arabic, each with a language switcher, and nothing else in the repository is translated. The four files are the only ones CI exempts from the ASCII check.
+- `paper/` holds the accompanying paper, in LaTeX and PDF. `.zenodo.json` holds the deposit metadata for Zenodo, with the DOI left to the archive record.
+- CI checks the new surface: `AGENTS.md` matches `SKILL.md`, the two import files name it, the marketplace entry is valid and matches `plugin.json`, `install.sh` is executable, each README links the other three, and `.zenodo.json` carries the version and the required fields.
+
 ## 2.7.0 - 2026-12-16
 - One skill folder. `skill/origin/` is the only copy of the skill; the eight host adapter copies, the Copilot adapter under `.github/skills/`, and the nine per-stage prompt files are gone, so there is no second copy to drift and nothing to compare byte for byte.
 - The command is `/origin`, with a mode: `full`, `plan`, `create`, `validate`, the six stages, or `challenge`. With no mode it asks which one and waits for the answer. `create` and `validate` are new: `create` builds the deliverable, `validate` audits material and changes nothing.
