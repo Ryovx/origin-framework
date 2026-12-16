@@ -116,7 +116,7 @@ cp -R origin-framework/skill/origin ~/.claude/skills/origin
 
 | 目录 | 文档中点明它的智能体 |
 |---|---|
-| `.agents/skills/` 与 `~/.agents/skills/` | Codex、Cursor、Gemini CLI、GitHub Copilot、VS Code、opencode、goose、Amp |
+| `.agents/skills/` 与 `~/.agents/skills/` | Codex、Cursor、Gemini CLI、Antigravity、GitHub Copilot、VS Code、opencode、goose、Amp |
 | `.claude/skills/` 与 `~/.claude/skills/` | Claude Code，以及为兼容而读取它的上述智能体 |
 
 ## 🗂 仓库结构

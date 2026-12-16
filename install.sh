@@ -150,7 +150,7 @@ detect() {
     "Claude Code|claude|$HOME/.claude" \
     "Codex|codex|$HOME/.codex" \
     "Cursor|cursor|$HOME/.cursor" \
-    "Gemini CLI|gemini|$HOME/.gemini" \
+    "Gemini CLI|gemini|$HOME/.gemini/settings.json" \
     "GitHub Copilot|copilot|$HOME/.copilot" \
     "Windsurf|windsurf|$HOME/.windsurf" \
     "Cline|cline|$HOME/.cline" \
@@ -158,7 +158,7 @@ detect() {
     "Amp|amp|$HOME/.config/amp" \
     "opencode|opencode|$HOME/.config/opencode" \
     "goose|goose|$HOME/.config/goose" \
-    "Aider|aider|$HOME/.aider.conf.yml"
+    "Antigravity|agy|$HOME/.gemini/antigravity-cli"
   do
     _label=${_row%%|*}
     _rest=${_row#*|}
@@ -264,8 +264,8 @@ say ""
 step "Done"
 if [ "$MODE" = "all" ]; then
   say "  The skill is installed for every agent that reads a skills directory:"
-  say "  Codex, Cursor, Gemini CLI, GitHub Copilot, opencode, goose and Amp read"
-  say "  ~/.agents/skills, and Claude Code reads ~/.claude/skills."
+  say "  Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, opencode, goose and"
+  say "  Amp read ~/.agents/skills, and Claude Code reads ~/.claude/skills."
 else
   say "  The skill and the instruction files are installed in $PROJECT."
   say "  Commit AGENTS.md, CLAUDE.md and GEMINI.md so everyone on the project"

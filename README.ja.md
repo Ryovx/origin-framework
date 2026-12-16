@@ -116,7 +116,7 @@ cp -R origin-framework/skill/origin ~/.claude/skills/origin
 
 | ディレクトリ | 文書が示しているエージェント |
 |---|---|
-| `.agents/skills/` と `~/.agents/skills/` | Codex、Cursor、Gemini CLI、GitHub Copilot、VS Code、opencode、goose、Amp |
+| `.agents/skills/` と `~/.agents/skills/` | Codex、Cursor、Gemini CLI、Antigravity、GitHub Copilot、VS Code、opencode、goose、Amp |
 | `.claude/skills/` と `~/.claude/skills/` | Claude Code、および互換のために上のエージェント |
 
 ## 🗂 リポジトリの構成

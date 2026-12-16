@@ -116,7 +116,7 @@ The same skill folder also works through the skills directories, which need no i
 
 | Directory | Documented by |
 |---|---|
-| `.agents/skills/` and `~/.agents/skills/` | Codex, Cursor, Gemini CLI, GitHub Copilot, VS Code, opencode, goose, Amp |
+| `.agents/skills/` and `~/.agents/skills/` | Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, VS Code, opencode, goose, Amp |
 | `.claude/skills/` and `~/.claude/skills/` | Claude Code, and the agents above for compatibility |
 
 ## 🗂 Repository layout

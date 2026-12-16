@@ -8,11 +8,11 @@ The paper is deposited with the release. It describes the protocol, the carrier,
 
 ```bash
 cd paper
-pdflatex -interaction=nonstopmode origin-framework.tex
-pdflatex -interaction=nonstopmode origin-framework.tex
+pdflatex origin-framework.tex
+pdflatex origin-framework.tex
 ```
 
-Two passes, because the first writes the table and section references. The build uses `article`, `geometry`, `lmodern`, `array`, `tabularx`, `fancyhdr`, and `url`; `booktabs`, `enumitem`, and `hyperref` are not required, because the copy of TeX Live that produced the committed build does not carry them.
+Two passes: the first writes the citation labels, the second resolves them. No BibTeX run is needed, because the bibliography is a manual `thebibliography` block and `natbib` reads the labels from it. [`BUILD.md`](BUILD.md) has the same command, the tested TeX version, and the package list.
 
 ## Zenodo
 

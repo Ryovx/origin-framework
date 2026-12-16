@@ -116,7 +116,7 @@ cp -R origin-framework/skill/origin ~/.claude/skills/origin
 
 | المجلد | الوكلاء الذين تنصّ وثائقهم عليه |
 |---|---|
-| `.agents/skills/` و`~/.agents/skills/` | Codex وCursor وGemini CLI وGitHub Copilot وVS Code وopencode وgoose وAmp |
+| `.agents/skills/` و`~/.agents/skills/` | Codex وCursor وGemini CLI وAntigravity وGitHub Copilot وVS Code وopencode وgoose وAmp |
 | `.claude/skills/` و`~/.claude/skills/` | Claude Code، والوكلاء أعلاه للتوافق |
 
 ## 🗂 بنية المستودع
