@@ -18,7 +18,142 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate repository structure and adapters
-        run: python skill/scripts/validate.py
-      - name: Sweep every file
-        run: python skill/scripts/sweep.py
+      - name: Install the YAML parser
+        run: python -m pip install --quiet pyyaml
+      - name: Check the tree
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          import yaml
+
+          ROOT = Path(".")
+          SKILL = Path("skill/origin/SKILL.md")
+          REFERENCES = Path("skill/origin/references")
+          MODES = [
+              "full",
+              "plan",
+              "create",
+              "validate",
+              "observe",
+              "reason",
+              "inspect",
+              "ground",
+              "integrate",
+              "navigate",
+              "challenge",
+          ]
+          GONE = ["AGENTS.md", "PROMPT.md", "COMPATIBILITY.md", "skill/scripts"]
+          bad = []
+
+
+          def fail(message):
+              bad.append(message)
+
+
+          files = sorted(p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts)
+          for path in files:
+              raw = path.read_bytes()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  fail(f"{path}: byte-order mark")
+              try:
+                  text = raw.decode("utf-8")
+              except UnicodeDecodeError:
+                  fail(f"{path}: not UTF-8")
+                  continue
+              if "\r" in text:
+                  fail(f"{path}: carriage return")
+              if not text.endswith("\n"):
+                  fail(f"{path}: no final newline")
+              for number, line in enumerate(text.splitlines(), 1):
+                  if line != line.rstrip():
+                      fail(f"{path}:{number}: trailing whitespace")
+                  if "\t" in line:
+                      fail(f"{path}:{number}: tab")
+                  if any(ord(char) > 126 for char in line):
+                      fail(f"{path}:{number}: non-ASCII")
+
+          version = Path("VERSION").read_text(encoding="utf-8").strip()
+          skill_text = SKILL.read_text(encoding="utf-8")
+
+          if not skill_text.startswith("---\n"):
+              fail("SKILL.md: no front matter")
+              meta = {}
+          else:
+              meta = yaml.safe_load(skill_text.split("---\n", 2)[1]) or {}
+          if meta.get("name") != SKILL.parent.name:
+              fail(f"SKILL.md: name does not match the folder {SKILL.parent.name}")
+          if str((meta.get("metadata") or {}).get("version")) != version:
+              fail("SKILL.md: version differs from VERSION")
+
+          plugin = json.loads(Path(".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+          if str(plugin.get("version")) != version:
+              fail("plugin.json: version differs from VERSION")
+          for entry in plugin.get("skills", []):
+              if not Path(entry).is_dir():
+                  fail(f"plugin.json: skills path {entry} does not exist")
+
+          evals = json.loads((REFERENCES / "evals.json").read_text(encoding="utf-8"))
+          if str(evals.get("version")) != version:
+              fail("evals.json: version differs from VERSION")
+
+          citation = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8")) or {}
+          if str(citation.get("version")) != version:
+              fail("CITATION.cff: version differs from VERSION")
+          for key in ("cff-version", "message", "title", "authors", "type", "license"):
+              if key not in citation:
+                  fail(f"CITATION.cff: missing {key}")
+
+          if f"## {version} " not in Path("CHANGELOG.md").read_text(encoding="utf-8"):
+              fail("CHANGELOG.md: no entry for the current version")
+
+          skills = list(ROOT.rglob("SKILL.md"))
+          if len(skills) != 1:
+              fail(f"the tree holds {len(skills)} SKILL.md files, expected one")
+
+          for path in sorted(REFERENCES.iterdir()):
+              if path.name not in skill_text:
+                  fail(f"SKILL.md does not name references/{path.name}")
+
+          commands = (REFERENCES / "COMMANDS.md").read_text(encoding="utf-8")
+          for mode in MODES:
+              if f"`{mode}`" not in commands:
+                  fail(f"COMMANDS.md: mode {mode} is missing")
+              if f"`{mode}`" not in skill_text:
+                  fail(f"SKILL.md: mode {mode} is missing")
+
+          for name in GONE:
+              if Path(name).exists():
+                  fail(f"{name} should not exist")
+          pointers = [
+              path
+              for path in files
+              if str(path).startswith("skill/")
+              or path.name == "README.md"
+              or str(path).startswith(".github/prompts/")
+          ]
+          for path in pointers:
+              text = path.read_text(encoding="utf-8")
+              for name in GONE:
+                  if name in text:
+                      fail(f"{path}: points at {name}, which is gone")
+
+          for path in files:
+              if path.suffix != ".md":
+                  continue
+              text = path.read_text(encoding="utf-8")
+              for target in re.findall(r"\]\(([^)]+)\)", text):
+                  if target.startswith(("http://", "https://", "#", "mailto:")):
+                      continue
+                  if not (path.parent / target.split("#")[0]).resolve().exists():
+                      fail(f"{path}: link {target} does not resolve")
+
+          if bad:
+              for message in bad:
+                  print(f"FAIL {message}")
+              sys.exit(1)
+          print(f"ORIGIN validation PASSED over {len(files)} files.")
+          PY

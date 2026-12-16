@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use the ORIGIN Framework, cite it using these metadata."
+title: "ORIGIN Framework"
+abstract: "A six-stage reasoning protocol for AI agents: Observe, Reason, Inspect, Ground, Integrate, Navigate. Instruction text distributed as a portable agent skill, with the mode router, evidence labels, failure-mode checks, and untrusted-content rule it rests on. Authored and supervised by AbdulRahman Muhammad Rabie Ahmed, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx."
+type: software
+authors:
+  - family-names: Ahmed
+    given-names: "AbdulRahman Muhammad Rabie"
+    affiliation: "Ryovx"
+version: "2.7.0"
+date-released: "2026-12-16"
+license: Apache-2.0
+repository-code: "https://github.com/Ryovx/origin-framework"
+url: "https://github.com/Ryovx/origin-framework"
+keywords:
+  - "agent skills"
+  - "AI agents"
+  - "reasoning protocol"
+  - grounding
+  - "prompt injection"
+  - Ryovx

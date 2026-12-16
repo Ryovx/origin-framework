@@ -1,0 +1,23 @@
+{
+  "name": "origin",
+  "displayName": "ORIGIN Framework",
+  "version": "2.7.0",
+  "description": "Six-stage reasoning protocol for AI agents: Observe, Reason, Inspect, Ground, Integrate, Navigate. Invoked as /origin, which asks for a mode when none is given.",
+  "author": {
+    "name": "AbdulRahman Muhammad Rabie Ahmed",
+    "url": "https://github.com/Ryovx"
+  },
+  "homepage": "https://github.com/Ryovx/origin-framework",
+  "repository": "https://github.com/Ryovx/origin-framework",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "reasoning",
+    "grounding",
+    "prompt-injection",
+    "ai-agents"
+  ],
+  "skills": [
+    "./skill/"
+  ]
+}

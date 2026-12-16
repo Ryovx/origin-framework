@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a defect in ORIGIN instructions, packaging, or adapters
+about: Report a defect in ORIGIN instructions or packaging
 title: "[Bug]: "
 labels: bug
 assignees: ""

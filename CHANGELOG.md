@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.7.0 - 2026-12-16
+- One skill folder. `skill/origin/` is the only copy of the skill; the eight host adapter copies, the Copilot adapter under `.github/skills/`, and the nine per-stage prompt files are gone, so there is no second copy to drift and nothing to compare byte for byte.
+- The command is `/origin`, with a mode: `full`, `plan`, `create`, `validate`, the six stages, or `challenge`. With no mode it asks which one and waits for the answer. `create` and `validate` are new: `create` builds the deliverable, `validate` audits material and changes nothing.
+- `PROMPT.md`, `AGENTS.md`, `COMPATIBILITY.md`, and `skill/scripts/` are removed. The protocol is `SKILL.md` and its references, the host table is in the README, and the repository keeps no scripts folder.
+- The reference files are instructions now: short, imperative, and silent about themselves. Every file under `skill/` is written for the agent that reads it, with no explanation of the protocol to a reader.
+- The prose is stripped of the writing tells: the essayistic closers, the "X, not Y" cadences, the announcements about what a section is doing, and the notes about how the document works.
+- `evals.json` moves into `references/`, with a case for a bare `/origin` and a case for a mode that must not execute.
+- New `CITATION.cff`, and `.claude-plugin/plugin.json`, so the repository is citable and loads as a Claude Code plugin.
+- CI keeps the structural checks inline in the workflow, since there is no scripts folder: encoding, line endings, ASCII, trailing whitespace, front matter, one version across `VERSION`, `SKILL.md`, `CITATION.cff`, `plugin.json`, `evals.json`, and this changelog, one `SKILL.md` in the tree, every reference named, every mode present, and every relative link resolving.
+- The attribution is one formal sentence, used in `NOTICE`, `CITATION.cff`, both READMEs, and the skill metadata: the author is AbdulRahman Muhammad Rabie Ahmed, Founder, Chairman and Chief Executive Officer of Ryovx, and the work was developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
+
 ## 2.6.1 - 2026-12-16
 - `scripts/` moved inside `skill/`, so the repository root holds `.github`, `skill/` and the top-level documents and nothing else. The validator is `skill/scripts/validate.py` and the prompt builder is `skill/scripts/build_prompt.py`.
 - Every path that reaches them moved with them: the README install route and repository map, the CI workflow, the pull-request template, `AGENTS.md`, `CONTRIBUTING.md`, and the validator's own resolution of its sibling builder and the message it prints when `PROMPT.md` is stale.

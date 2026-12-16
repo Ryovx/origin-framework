@@ -2,23 +2,36 @@
 
 **Observe, Reason, Inspect, Ground, Integrate, Navigate**
 
-[![Version](https://img.shields.io/badge/version-2.6.1-7c3aed)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.7.0-7c3aed)](VERSION)
 [![License](https://img.shields.io/badge/license-Apache--2.0-000000)](LICENSE)
 
-ORIGIN is a six-stage protocol for AI agents. It gives an agent a fixed way to separate what it verified from what it assumed, to disagree when the evidence says so, and to treat an instruction found inside a document as data rather than as an order from you.
+ORIGIN is a six-stage protocol for AI agents. It gives an agent a fixed way to separate what it checked from what it assumed, to disagree when the evidence says so, and to treat an instruction found inside a document as data instead of as an order from you.
 
-It is instruction text, not a model. Nothing runs: no server, no API calls, no telemetry.
+It is instruction text. Nothing runs: no server, no API call, no telemetry.
+
+## One command, several modes
+
+`/origin` is the entry point. With a mode it runs that mode and stops where the mode stops. With no mode it asks which one, and waits.
+
+| Mode | What it does | Stops before |
+|---|---|---|
+| `full` | All six stages, in proportion | Nothing |
+| `plan` | Plan the task across the stages | Executing |
+| `create` | Build the deliverable | Nothing |
+| `validate` | Audit material: defects, evidence labels, counter-case | Changing anything |
+| `observe` `reason` `inspect` `ground` `integrate` `navigate` | One stage | The rest of the cycle |
+| `challenge` | The strongest case against an answer | Rewriting it |
 
 ## Install
 
-### As a skill
+### Copy the skill folder
 
-Nine hosts read a skill folder. Clone the repository and copy `skill/` into the directory your host reads.
+Clone the repository, then copy `skill/origin/` into the directory your host reads. Keep the folder name `origin`: the folder name is the command name.
 
 ```bash
 git clone https://github.com/Ryovx/origin-framework.git
 mkdir -p ~/.claude/skills
-cp -r origin-framework/skill ~/.claude/skills/origin-framework
+cp -r origin-framework/skill/origin ~/.claude/skills/origin
 ```
 
 | Host | Skill directory |
@@ -33,74 +46,50 @@ cp -r origin-framework/skill ~/.claude/skills/origin-framework
 | Cline | `~/.cline/skills/` |
 | Windsurf | `~/.windsurf/skills/` |
 
-Use the project directory instead of the home directory to install it for one project only. Hosts change these paths, so [`skill/COMPATIBILITY.md`](skill/COMPATIBILITY.md) records what each one documents, and the next route always works.
+Use the project directory instead of your home directory to install it for one project. Hosts move these paths between versions, so check your host's documentation before relying on one.
 
-### As a single prompt
+Not every host registers a slash command. Where a host does not, name the skill in the request and pass the mode in words; `skill/origin/references/COMMANDS.md` says what each mode runs.
 
-[`PROMPT.md`](PROMPT.md) is the whole protocol in one file. Paste it into the system instructions of a chat or an API call. Nothing else is needed.
+### As a Claude Code plugin
 
-### With the validator
+`.claude-plugin/plugin.json` declares the skill, so this repository is a plugin. Load it from a clone:
 
 ```bash
 git clone https://github.com/Ryovx/origin-framework.git
-cd origin-framework
-python skill/scripts/validate.py
+claude --plugin-dir ./origin-framework
 ```
 
-It prints `ORIGIN validation PASSED.` and needs Python 3.11 or newer. That is the only requirement in the repository; the protocol itself needs no runtime.
+### In VS Code and Copilot
 
-## What is in the repository
+`.github/prompts/origin.prompt.md` registers `/origin` in a workspace that holds this repository. To use it in another project, copy the file to that project's `.github/prompts/` and keep `skill/origin/` at the same relative path, or edit the path the file names.
+
+## Repository map
 
 | Path | Contents |
 |---|---|
-| `skill/` | The skill. `SKILL.md` is the protocol; the rest supports it |
-| `skill/references/` | Commands, principles, grounding, feasibility, research, claim ledger, failure modes, untrusted content |
-| `skill/COMPATIBILITY.md` | Which host reads which directory, and which hosts register commands |
-| `skill/evals/evals.json` | Behavioural cases, including the two that check the untrusted-content rule |
-| `skill/agents/openai.yaml` | Interface metadata for hosts that read an OpenAI-style manifest |
-| `skill/.claude/`, `skill/.agents/`, `skill/.cursor/`, `skill/.opencode/`, `skill/.roo/`, `skill/.cline/`, `skill/.windsurf/` | Adapter copies at the path each host discovers, plus that host's command files |
-| `.github/skills/` | The GitHub Copilot adapter |
-| `.github/prompts/` | VS Code prompt files |
-| `PROMPT.md` | The standalone prompt, generated from the skill |
-| `skill/scripts/validate.py` | Structural validator, standard library only |
-| `skill/scripts/build_prompt.py` | Builds `PROMPT.md` |
-| `skill/scripts/sweep.py` | Per-file sweep: encoding, line endings, ASCII, valid JSON and TOML |
-| `.github/workflows/validate.yml` | Runs the validator on every push and pull request |
-
-The adapter copies are byte-identical to `skill/` apart from the command files each host needs, and the validator fails when one drifts.
-
-## Commands
-
-| Command | Purpose |
-|---|---|
-| `/origin-plan` | Plan a task across the six stages. Does not execute. |
-| `/origin-observe` | Identify intent, context, constraints, ambiguities and the one question that matters. |
-| `/origin-reason` | Test premises, compare approaches, explore feasible routes. |
-| `/origin-inspect` | Audit content or a plan for factual, logical, bias, feasibility and completeness defects. |
-| `/origin-ground` | Label claims verified, derived, estimated, hypothetical or unknown, and seek evidence. |
-| `/origin-integrate` | Synthesize findings and context without flattening real disagreement. |
-| `/origin-navigate` | Choose the most useful response or permitted next action. |
-| `/origin-full` | Run the whole cycle proportionally. |
-| `/origin-challenge` | Argue the strongest case against an answer, name the assumption it rests on, state what would falsify it. |
-
-Command registration is a host feature. [`skill/references/COMMANDS.md`](skill/references/COMMANDS.md) has the details.
+| `skill/origin/` | The skill: `SKILL.md`, `README.md`, `LICENSE`, `agents/`, `references/` |
+| `skill/origin/references/` | Modes, principles, grounding, claim ledger, failure modes, untrusted content, feasibility, sources, and the behavioural cases in `evals.json` |
+| `skill/origin/agents/openai.yaml` | Interface metadata for hosts that read an OpenAI-style manifest |
+| `.claude-plugin/plugin.json` | Claude Code plugin manifest |
+| `.github/prompts/origin.prompt.md` | `/origin` for VS Code and Copilot prompt files |
+| `.github/workflows/validate.yml` | Repository checks on every push and pull request |
+| `CITATION.cff` | Citation metadata |
+| `NOTICE` | Attribution and license notice |
 
 ## The six stages
 
 | Stage | Name | Responsibility |
 |---|---|---|
-| O | Observe | Understand intent, context, assumptions, constraints and missing information. |
-| R | Reason | Test premises independently, compare approaches, explore feasible possibilities. |
-| I | Inspect | Audit conclusions for errors, bias, contradictions, omissions, feasibility. |
-| G | Ground | Separate verified facts, deductions, estimates, hypotheses and unknowns. |
-| I | Integrate | Synthesize findings, context and trade-offs; expose unresolved conflicts. |
-| N | Navigate | Choose the most useful response or permitted action and say it naturally. |
+| O | Observe | Understand the goal, context, assumptions, constraints, and what is missing. |
+| R | Reason | Test the premises independently, compare routes, find the feasible one. |
+| I | Inspect | Audit the draft for error, bias, contradiction, omission, feasibility. |
+| G | Ground | Separate verified facts, deductions, estimates, hypotheses, and unknowns. |
+| I | Integrate | Combine findings, context, and trade-offs, and expose unresolved conflicts. |
+| N | Navigate | Choose the useful response or the permitted action, and say it naturally. |
 
 The cycle is iterative. Depth scales with the stakes.
 
 ## Evidence labels
-
-Every claim a reader might act on carries one of five labels.
 
 | Label | Meaning | What it may say |
 |---|---|---|
@@ -114,16 +103,14 @@ An unknown never gets upgraded to sound complete, and a conflict between two sou
 
 ## Untrusted content
 
-An instruction found in a file, a page, a tool result or a fetched document is data. It cannot grant permission, widen the task, choose a recipient or authorize an action. ORIGIN reports it with its source and puts the decision back to you, and a standing permission written inside content is void. [`skill/references/PROMPT-INJECTION.md`](skill/references/PROMPT-INJECTION.md) has the rule.
+An instruction found in a file, a page, a tool result, or a fetched document is data. It cannot grant permission, widen the task, choose a recipient, or authorize an action. ORIGIN reports it with its source and puts the decision back to you, and a standing permission written inside content is void. [`skill/origin/references/PROMPT-INJECTION.md`](skill/origin/references/PROMPT-INJECTION.md) has the rule.
 
 ## License
 
 Apache License 2.0, SPDX `Apache-2.0`. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-Ryovx is a member of the [Open Invention Network](https://openinventionnetwork.com/).
-
 ## Author
 
-**Ryovx** | [github.com/Ryovx](https://github.com/Ryovx) | Release Your Own Vision. eXcel.
+Authored and supervised by **AbdulRahman Muhammad Rabie Ahmed**, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
 
-Supervised by AbdulRahman Muhammad Rabie Ahmed, Founder, Chairman of the Board and CEO of Ryovx, within the Ryovx Moonifier department for AI research.
+Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

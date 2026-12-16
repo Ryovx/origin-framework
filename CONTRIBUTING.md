@@ -1,27 +1,29 @@
 # Contributing to ORIGIN
 
-## Before opening a change
+## Before you open a change
 
-- Read `skill/SKILL.md` and the relevant files in `skill/references/`.
-- Preserve the six stages: Observe, Reason, Inspect, Ground, Integrate, Navigate.
-- Keep instructions operational. A section that restates another section is noise.
-- Never claim ORIGIN eliminates hallucinations or guarantees correct reasoning.
-- Never paraphrase the attribution line in `NOTICE` or in the README. It is exact.
-- Edit `skill/`, never an adapter copy. The adapters are generated from it and CI compares them byte for byte.
+- Read `skill/origin/SKILL.md` and the reference it points to for the part you are changing.
+- Keep the six stages: Observe, Reason, Inspect, Ground, Integrate, Navigate.
+- Every file under `skill/` is written for the agent that reads it. State the rule, then stop. No commentary about the protocol, no section that restates another section.
+- Keep the reference files short and imperative. If a rule needs a reason, the reason is one clause, not a paragraph.
+- Never claim ORIGIN removes hallucination or guarantees correct reasoning.
+- Do not paraphrase the attribution sentence in `NOTICE`, `CITATION.cff`, or the two READMEs. It is exact.
+- `skill/origin/` is the only copy of the skill. Do not add per-host copies to this repository; a copy that has to be kept in sync is a copy that drifts.
+- Add or update a case in `skill/origin/references/evals.json` when you change a behavioural requirement.
 
 ## Validation
 
-Run `python skill/scripts/build_prompt.py`, then `python skill/scripts/validate.py` and `python skill/scripts/sweep.py` (Python 3.11 or newer). The validator fails if `PROMPT.md` is stale, if an adapter has drifted, if a path named in the documentation does not exist, or if a README link does not resolve. The sweep checks every file in the tree: encoding, line endings, ASCII only, final newline, trailing whitespace, tabs, byte-order marks, control characters, markdown fences, headings and tables, Python, JSON and TOML validity, adapter byte parity and duplicated content. Add or update a case in `skill/evals/evals.json` when you change a behavioural requirement.
+CI runs on every push and pull request, in `.github/workflows/validate.yml`. It checks:
 
-## Adding a command
+- UTF-8, LF line endings, ASCII only, no byte-order mark, no tab, no trailing whitespace, and a final newline in every file.
+- The front matter of `SKILL.md` parses, and its `name` matches the folder name.
+- One version across `VERSION`, the `SKILL.md` metadata, `CITATION.cff`, `.claude-plugin/plugin.json`, `evals.json`, and the newest `CHANGELOG.md` entry.
+- `CITATION.cff` carries the keys the Citation File Format requires.
+- Exactly one `SKILL.md` in the tree, every file in `references/` named by `SKILL.md`, and every mode named by both `SKILL.md` and `COMMANDS.md`.
+- `AGENTS.md`, `PROMPT.md`, `COMPATIBILITY.md`, and `skill/scripts/` are absent, and nothing under `skill/`, in a README, or in a prompt file points at them.
+- Every relative link in every Markdown file resolves.
 
-A command needs five pieces, and the validator fails if any is missing:
-
-1. An entry in `skill/SKILL.md` and in `skill/references/COMMANDS.md`.
-2. A `SKILL.md` under each host's skills directory listed in `SKILL_HOSTS` in `skill/scripts/validate.py`.
-3. `skill/.opencode/commands/<name>.md`.
-4. `skill/.gemini/commands/<name>.toml`, using `{{args}}`.
-5. `.github/prompts/<name>.prompt.md`.
+The checks live in the workflow because the repository keeps no scripts folder. To run them before pushing, either push to a branch and read the result, or paste the step's Python block into a local shell with PyYAML installed.
 
 ## Attribution and license
 
