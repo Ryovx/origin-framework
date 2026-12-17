@@ -138,5 +138,6 @@ Apache License 2.0، وبصمة SPDX هي `Apache-2.0`. انظر [LICENSE](LICEN
 
 ## ✍️ المؤلف
 
+تأليف وإشراف **AbdulRahman Muhammad Rabie Ahmed Hussain Muhammad**، مؤسس Ryovx ورئيس مجلس إدارتها والرئيس التنفيذي لها، وتطوير داخل قسم أبحاث الذكاء الاصطناعي في Ryovx Moonifier، وهي شعبة من Ryovx.
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

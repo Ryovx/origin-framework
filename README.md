@@ -138,5 +138,6 @@ Apache License 2.0, SPDX `Apache-2.0`. See [LICENSE](LICENSE) and [NOTICE](NOTIC
 
 ## ✍️ Author
 
+Authored and supervised by **AbdulRahman Muhammad Rabie Ahmed Hussain Muhammad**, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

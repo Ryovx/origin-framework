@@ -138,5 +138,6 @@ Apache License 2.0、SPDX は `Apache-2.0`。[LICENSE](LICENSE) と [NOTICE](NOT
 
 ## ✍️ 著者
 
+執筆および統括: **AbdulRahman Muhammad Rabie Ahmed Hussain Muhammad**（Ryovx 創業者・会長兼最高経営責任者）。Ryovx の部門である Ryovx Moonifier の AI Research 部門で開発。
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)
