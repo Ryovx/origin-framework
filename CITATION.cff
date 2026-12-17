@@ -12,7 +12,7 @@ version: "2.9.0"
 date-released: "2026-12-17"
 license: Apache-2.0
 repository-code: "https://github.com/Ryovx/origin-framework"
-doi: 10.5281/zenodo.25322746
+doi: 10.5281/zenodo.25326181
 url: "https://github.com/Ryovx/origin-framework"
 keywords:
   - "agent skills"
@@ -22,7 +22,8 @@ keywords:
   - "prompt injection"
   - Ryovx
 preferred-citation:
-  type: preprint
+  type: article
+  status: preprint
   title: "ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents"
   authors:
     - family-names: Muhammad
