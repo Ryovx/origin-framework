@@ -1,6 +1,6 @@
 {
-  "title": "ORIGIN Framework: a six-stage reasoning protocol for AI agents",
-  "upload_type": "software",
+  "title": "ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents",
+  "upload_type": "publication",
   "access_right": "open",
   "license": "Apache-2.0",
   "version": "2.9.0",
@@ -13,7 +13,7 @@
       "orcid": "0009-0000-5099-4072"
     }
   ],
-  "description": "<p>ORIGIN is a single skill folder of instruction text for AI coding agents. An agent that follows it works through six stages (Observe, Reason, Inspect, Ground, Integrate, Navigate), labels each load-bearing claim by how it is known, and treats an instruction found inside a file, a page, or a tool result as data rather than as a request from the person it is working for.</p><p>The deposit contains the skill in the open Agent Skills format, an installer that verifies every file against a published SHA-256 manifest and replaces each skill directory by rename, the paper as LaTeX source and as a built PDF, and the citation metadata. Nothing executes at run time: there is no server, no API call, and no telemetry.</p><p>The paper describes the protocol, the packaging, and the limits. It reports no measurement of model behaviour, and it does not present the behavioural cases shipped with the skill as a benchmark.</p>",
+  "description": "<p>The paper for ORIGIN, a six-stage reasoning protocol for AI coding agents, as a PDF. The paper describes the protocol, the packaging, and the limits, and it reports no measurement of model behaviour.</p><p>The skill, the installer and the manifest the installer verifies are in the repository: https://github.com/Ryovx/origin-framework</p>",
   "keywords": [
     "AI agents",
     "agent skills",
@@ -30,5 +30,5 @@
       "resource_type": "publication-preprint"
     }
   ],
-  "notes": "Authored and supervised by the founder of Ryovx, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx."
+  "publication_type": "preprint"
 }

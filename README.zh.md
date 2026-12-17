@@ -138,6 +138,5 @@ Apache License 2.0，SPDX 标识为 `Apache-2.0`。见 [LICENSE](LICENSE) 与 [N
 
 ## ✍️ 作者
 
-撰写与指导：**Ryovx**，Ryovx 创始人、董事长兼首席执行官；在 Ryovx 旗下 Ryovx Moonifier 的 AI Research 部门开发。
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)
