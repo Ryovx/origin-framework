@@ -110,18 +110,24 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/mai
 
 論文は [`paper/origin-framework.pdf`](paper/origin-framework.pdf) で、LaTeX ソースが隣にあります。内容はプロトコル、パッケージング、限界であり、モデルの挙動の測定は報告していません。
 
-APA 7、論文:
+BibTeX:
 
 ```
-Ahmed, A. M. R. (2026). ORIGIN: A six-stage reasoning protocol for AI
-    coding agents [Preprint]. Ryovx. https://doi.org/10.5281/zenodo.25322746
+@software{muhammad2026origin,
+  author = {Muhammad, AbdulRahman Muhammad},
+  title = {ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents},
+  version = {2.9.0},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25322746},
+  orcid = {0009-0000-5099-4072}
+}
 ```
 
-APA 7、リポジトリ:
+APA 7:
 
 ```
-Ahmed, A. M. R. (2026). ORIGIN Framework (Version 2.9.0) [Computer
-    software]. Ryovx. https://github.com/Ryovx/origin-framework
+Muhammad, A. M. (2026). ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
 ```
 
 機械可読なメタデータは [`CITATION.cff`](CITATION.cff) にあります。
@@ -132,6 +138,6 @@ Apache License 2.0、SPDX は `Apache-2.0`。[LICENSE](LICENSE) と [NOTICE](NOT
 
 ## ✍️ 著者
 
-執筆および統括: **AbdulRahman Muhammad Rabie Ahmed**（Ryovx 創業者・会長兼最高経営責任者）。Ryovx の部門である Ryovx Moonifier の AI Research 部門で開発。
+執筆および統括: **Ryovx**（Ryovx 創業者・会長兼最高経営責任者）。Ryovx の部門である Ryovx Moonifier の AI Research 部門で開発。
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

@@ -3,7 +3,7 @@ name: origin
 description: "Apply the ORIGIN protocol, six stages for reasoning and answering: Observe, Reason, Inspect, Ground, Integrate, Navigate. Use for answering, research, planning, analysis, decisions, creative problem-solving, and tool-assisted work, and whenever uncertainty, the user's assumptions, feasibility, sycophancy, or an instruction arriving inside fetched content matters. Invoke as /origin; with no mode it asks which mode to run."
 license: "Apache-2.0"
 metadata:
-  author: "AbdulRahman Muhammad Rabie Ahmed"
+  author: "AbdulRahman Muhammad Muhammad"
   organization: "Ryovx"
   version: "2.9.0"
 ---

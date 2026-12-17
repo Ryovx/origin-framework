@@ -110,18 +110,24 @@ An instruction found in a file, a page, a tool result, or a fetched document is 
 
 The paper is [`paper/origin-framework.pdf`](paper/origin-framework.pdf), with its LaTeX source beside it. It describes the protocol, the packaging, and the limits, and it reports no measurement of model behaviour.
 
-APA 7, the paper:
+BibTeX:
 
 ```
-Ahmed, A. M. R. (2026). ORIGIN: A six-stage reasoning protocol for AI
-    coding agents [Preprint]. Ryovx. https://doi.org/10.5281/zenodo.25322746
+@software{muhammad2026origin,
+  author = {Muhammad, AbdulRahman Muhammad},
+  title = {ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents},
+  version = {2.9.0},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25322746},
+  orcid = {0009-0000-5099-4072}
+}
 ```
 
-APA 7, the repository:
+APA 7:
 
 ```
-Ahmed, A. M. R. (2026). ORIGIN Framework (Version 2.9.0) [Computer
-    software]. Ryovx. https://github.com/Ryovx/origin-framework
+Muhammad, A. M. (2026). ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
 ```
 
 Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
@@ -132,6 +138,6 @@ Apache License 2.0, SPDX `Apache-2.0`. See [LICENSE](LICENSE) and [NOTICE](NOTIC
 
 ## ✍️ Author
 
-Authored and supervised by **AbdulRahman Muhammad Rabie Ahmed**, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
+Authored and supervised by **Ryovx**, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

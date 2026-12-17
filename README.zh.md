@@ -110,18 +110,24 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/mai
 
 论文在 [`paper/origin-framework.pdf`](paper/origin-framework.pdf)，LaTeX 源码就在旁边。论文描述协议、打包方式和局限，不报告任何对模型行为的测量。
 
-APA 7，论文：
+BibTeX:
 
 ```
-Ahmed, A. M. R. (2026). ORIGIN: A six-stage reasoning protocol for AI
-    coding agents [Preprint]. Ryovx. https://doi.org/10.5281/zenodo.25322746
+@software{muhammad2026origin,
+  author = {Muhammad, AbdulRahman Muhammad},
+  title = {ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents},
+  version = {2.9.0},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25322746},
+  orcid = {0009-0000-5099-4072}
+}
 ```
 
-APA 7，仓库：
+APA 7:
 
 ```
-Ahmed, A. M. R. (2026). ORIGIN Framework (Version 2.9.0) [Computer
-    software]. Ryovx. https://github.com/Ryovx/origin-framework
+Muhammad, A. M. (2026). ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
 ```
 
 机器可读的元数据在 [`CITATION.cff`](CITATION.cff)。
@@ -132,6 +138,6 @@ Apache License 2.0，SPDX 标识为 `Apache-2.0`。见 [LICENSE](LICENSE) 与 [N
 
 ## ✍️ 作者
 
-撰写与指导：**AbdulRahman Muhammad Rabie Ahmed**，Ryovx 创始人、董事长兼首席执行官；在 Ryovx 旗下 Ryovx Moonifier 的 AI Research 部门开发。
+撰写与指导：**Ryovx**，Ryovx 创始人、董事长兼首席执行官；在 Ryovx 旗下 Ryovx Moonifier 的 AI Research 部门开发。
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

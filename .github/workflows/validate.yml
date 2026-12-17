@@ -231,6 +231,45 @@ jobs:
           if not (ROOT / "paper/origin-framework.pdf").is_file():
               fail("paper: the PDF is missing")
 
+          cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+
+          def cff_field(name):
+              m = re.search(rf"(?m)^\s*{re.escape(name)}:\s*\"?([^\"\n]+?)\"?\s*$", cff)
+              return m.group(1).strip() if m else None
+
+          cff_title = cff_field("title")
+          cff_version = cff_field("version")
+          cff_doi = cff_field("doi")
+          cff_year = (cff_field("date-released") or "")[:4]
+          cff_orcid = (cff_field("orcid") or "").rstrip("/").rsplit("/", 1)[-1] or None
+          family_match = re.search(r"(?m)^\s+- family-names:\s*\"?([^\"\n]+?)\"?\s*$", cff)
+          given_match = re.search(r"(?m)^\s+given-names:\s*\"?([^\"\n]+?)\"?\s*$", cff)
+          if not all((cff_title, cff_version, cff_doi, cff_year, cff_orcid, family_match, given_match)):
+              fail("CITATION.cff: a field the README citation is checked against is missing")
+          else:
+              family = family_match.group(1).strip()
+              given = given_match.group(1).strip()
+              initials = " ".join(part[0].upper() + "." for part in given.split())
+              expected_bib = [
+                  f"author = {{{family}, {given}}}",
+                  f"title = {{{cff_title}}}",
+                  f"version = {{{cff_version}}}",
+                  f"year = {{{cff_year}}}",
+                  f"doi = {{{cff_doi}}}",
+                  f"orcid = {{{cff_orcid}}}",
+              ]
+              expected_apa = (
+                  f"{family}, {initials} ({cff_year}). {cff_title} "
+                  f"(Version {cff_version}). Zenodo. https://doi.org/{cff_doi}"
+              )
+              for name in ("README.md", "README.ja.md", "README.zh.md", "README.ar.md"):
+                  text = (ROOT / name).read_text(encoding="utf-8")
+                  if expected_apa not in text:
+                      fail(f"{name}: the APA citation does not match CITATION.cff")
+                  for expected in expected_bib:
+                      if expected not in text:
+                          fail(f"{name}: BibTeX does not match CITATION.cff: {expected}")
+
           for path in files:
               if path.suffix != ".md":
                   continue
