@@ -115,7 +115,7 @@ BibTeX:
 ```
 @software{muhammad2026origin,
   author = {Muhammad, AbdulRahman Muhammad},
-  title = {ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents},
+  title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
   version = {2.9.0},
   year = {2026},
   publisher = {Zenodo},
@@ -127,7 +127,7 @@ BibTeX:
 APA 7:
 
 ```
-Muhammad, A. M. (2026). ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
+Muhammad, A. M. (2026). ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
 ```
 
 البيانات المقروءة آليًا في [`CITATION.cff`](CITATION.cff).
