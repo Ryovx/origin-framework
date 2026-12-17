@@ -112,6 +112,8 @@ detect() {
     "Cursor|cursor|$HOME/.cursor" \
     "GitHub Copilot|copilot|$HOME/.copilot" \
     "Gemini CLI|gemini|$HOME/.gemini" \
+    "Google Antigravity|antigravity|$HOME/.gemini/antigravity" \
+    "JetBrains AI Assistant|idea|$HOME/.config/JetBrains" \
     "DeepSeek Harness|dsh|$HOME/.dsh" \
     "opencode|opencode|$HOME/.config/opencode" \
     "Cline|cline|$HOME/.cline" \
@@ -122,6 +124,7 @@ detect() {
     "Zed|zed|$HOME/.config/zed" \
     "Qwen Code|qwen|$HOME/.qwen" \
     "Kilo Code|kilo|$HOME/.kilo" \
+    "Warp|warp|$HOME/.warp" \
     "Amp|amp|$HOME/.config/amp"
   do
     _label=${_row%%|*}

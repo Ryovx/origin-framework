@@ -32,11 +32,11 @@
 \newcommand{\ver}{2.9.0}
 \newcommand{\nummodes}{eleven}
 \newcommand{\numcases}{sixteen}
-\newcommand{\numhosts}{fifteen}
+\newcommand{\numhosts}{nineteen}
 \newcommand{\numfailures}{eight}
 \newcommand{\Numfailures}{Eight}
 \newcommand{\Numcases}{Sixteen}
-\newcommand{\Numhosts}{Fifteen}
+\newcommand{\Numhosts}{Nineteen}
 
 \makeatletter
 \renewcommand\section{\@startsection{section}{1}{\z@}%
@@ -83,7 +83,8 @@
 {\large AbdulRahman Muhammad Rabie Ahmed}\\[3pt]
 {\small Founder, Chairman and Chief Executive Officer of Ryovx}\\[1pt]
 {\small Developed within the AI Research department of Ryovx Moonifier, a division of Ryovx}\\[10pt]
-{\small 17 December 2026 \textperiodcentered\ Version \ver}
+{\small 17 December 2026 \textperiodcentered\ Version \ver}\\[2pt]
+{\small ORCID iD 0009-0000-5099-4072}
 \end{center}
 
 \vspace{6pt}
@@ -233,7 +234,7 @@ The protocol exists once, as \code{skill/origin/SKILL.md} with YAML front matter
 
 That choice removes a class of defect rather than a file. While the repository carried a copy for each host, two copies could disagree, and the validation had to compare them as strings to notice. With one copy there is nothing to compare, and the repository check that used to assert that \code{AGENTS.md} began with the body of \code{SKILL.md} no longer exists because the condition it protected cannot arise.
 
-Table~\ref{tab:hosts} lists the \numhosts{} agents named in the README, with the directories each vendor documents. Two observations about the list. The first is that \code{.agents/skills} appears in twelve of the fifteen, which is what makes a two-directory install sufficient: writing \code{\textasciitilde/.agents/skills} and \code{\textasciitilde/.claude/skills} reaches every agent in the table. The second is that the list is a claim about documentation, not about behaviour: it states where each vendor says its agent looks, and no agent was run to confirm that it loads what it finds there.
+Table~\ref{tab:hosts} lists the \numhosts{} agents named in the README, with the directories each vendor documents. Two observations about the list. The first is that \code{.agents/skills} appears in seventeen of the nineteen, which is what makes a two-directory install sufficient: writing \code{\textasciitilde/.agents/skills} and \code{\textasciitilde/.claude/skills} reaches every agent in the table. The second is that the list is a claim about documentation, not about behaviour: it states where each vendor says its agent looks, and no agent was run to confirm that it loads what it finds there.
 
 \begin{table}[htbp]
 \centering
@@ -241,21 +242,25 @@ Table~\ref{tab:hosts} lists the \numhosts{} agents named in the README, with the
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
 \rowcolor{headgray}\tabhead{Agent} & \tabhead{Skill directories its documentation gives} \\
 \hline
+Amp & \path{~/.agents/skills/}, \path{.agents/skills/}, \path{~/.config/amp/skills/}, \path{.claude/skills/} \\
 Claude Code & \path{~/.claude/skills/}, \path{.claude/skills/} \\
+Cline & \path{.cline/skills/}, \path{.clinerules/skills/}, \path{~/.cline/skills/}, \path{.claude/skills/} \\
 Codex & \path{~/.agents/skills/}, \path{.agents/skills/}, \path{/etc/codex/skills/} \\
 Cursor & \path{~/.cursor/skills/}, \path{.cursor/skills/}, \path{~/.agents/skills/}, \path{.agents/skills/} \\
-GitHub Copilot & \path{.github/skills/}, \path{.copilot/skills/}, \path{.agents/skills/}, \path{.claude/skills/}, \path{~/.copilot/skills/}, \path{~/.agents/skills/} \\
-Gemini CLI & \path{.gemini/skills/}, \path{~/.gemini/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
 DeepSeek Harness & \path{~/.dsh/skills/}, \path{~/.agents/skills/}, \path{.agents/skills/} \\
-opencode & \path{.opencode/skills/}, \path{~/.config/opencode/skills/}, \path{.agents/skills/}, \path{.claude/skills/} \\
-Cline & \path{.cline/skills/}, \path{.clinerules/skills/}, \path{~/.cline/skills/}, \path{.claude/skills/} \\
-Windsurf & \path{.windsurf/skills/}, \path{.devin/skills/}, \path{.agents/skills/}, \path{~/.config/devin/skills/} \\
-Kiro & \path{.kiro/skills/}, \path{~/.kiro/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
-Roo Code & \path{.roo/skills/}, \path{~/.roo/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
-Zed & \path{.agents/skills/}, \path{~/.agents/skills/} \\
-Qwen Code & \path{.qwen/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+Gemini CLI & \path{.gemini/skills/}, \path{~/.gemini/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+GitHub Copilot & \path{.github/skills/}, \path{.copilot/skills/}, \path{.agents/skills/}, \path{.claude/skills/}, \path{~/.copilot/skills/}, \path{~/.agents/skills/} \\
+Google Antigravity & \path{.agents/skills/}, \path{~/.gemini/antigravity/skills/}, \path{~/.gemini/antigravity-cli/skills/}, \path{~/.gemini/skills/} \\
+JetBrains AI Assistant & \path{.agents/skills}, \path{.claude/skills}, \path{.codex/skills}, \path{~/.claude/skills}, \path{~/.codex/skills} \\
 Kilo Code & \path{.kilo/skills/}, \path{~/.kilo/skills/}, \path{.agents/skills/}, \path{.claude/skills/}, \path{.github/skills/} \\
-Amp & \path{.agents/skills/}, \path{~/.agents/skills/}, \path{~/.config/amp/skills/}, \path{.claude/skills/} \\
+Kiro & \path{.kiro/skills/}, \path{~/.kiro/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+opencode & \path{.opencode/skills/}, \path{~/.config/opencode/skills/}, \path{.agents/skills/}, \path{.claude/skills/} \\
+Qwen Code & \path{.qwen/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+Replit Agent & \path{.agents/skills/} \\
+Roo Code & \path{.roo/skills/}, \path{~/.roo/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+Warp & \path{.warp/skills/}, \path{.agents/skills/}, \path{.claude/skills/}, \path{.codex/skills/} \\
+Windsurf & \path{.windsurf/skills/}, \path{.devin/skills/}, \path{.agents/skills/}, \path{~/.config/devin/skills/} \\
+Zed & \path{.agents/skills/}, \path{~/.agents/skills/} \\
 \hline
 \end{tabular}
 \tabcap{tab:hosts}{The \numhosts{} agents named in the README and the skill directories each vendor documents, read on 17 December 2026.}

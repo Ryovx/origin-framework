@@ -7,10 +7,12 @@ authors:
   - family-names: Ahmed
     given-names: "AbdulRahman Muhammad Rabie"
     affiliation: "Ryovx"
+    orcid: "https://orcid.org/0009-0000-5099-4072"
 version: "2.9.0"
 date-released: "2026-12-17"
 license: Apache-2.0
 repository-code: "https://github.com/Ryovx/origin-framework"
+doi: 10.5281/zenodo.25322746
 url: "https://github.com/Ryovx/origin-framework"
 keywords:
   - "agent skills"

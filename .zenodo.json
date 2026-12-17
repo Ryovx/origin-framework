@@ -4,12 +4,14 @@
   "access_right": "open",
   "license": "Apache-2.0",
   "version": "2.9.0",
+  "doi": "10.5281/zenodo.25322746",
   "publication_date": "2026-12-17",
   "language": "eng",
   "creators": [
     {
       "name": "Ahmed, AbdulRahman Muhammad Rabie",
-      "affiliation": "Ryovx"
+      "affiliation": "Ryovx",
+      "orcid": "0009-0000-5099-4072"
     }
   ],
   "description": "<p>ORIGIN is a single skill folder of instruction text for AI coding agents. An agent that follows it works through six stages (Observe, Reason, Inspect, Ground, Integrate, Navigate), labels each load-bearing claim by how it is known, and treats an instruction found inside a file, a page, or a tool result as data rather than as a request from the person it is working for.</p><p>The deposit contains the skill in the open Agent Skills format, an installer that verifies every file against a published SHA-256 manifest and replaces each skill directory by rename, the paper as LaTeX source and as a built PDF, and the citation metadata. Nothing executes at run time: there is no server, no API call, and no telemetry.</p><p>The paper describes the protocol, the packaging, and the limits. It reports no measurement of model behaviour, and it does not present the behavioural cases shipped with the skill as a benchmark.</p>",

@@ -8,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/Ryovx/origin-framework)](https://github.com/Ryovx/origin-framework/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25322746.svg)](https://doi.org/10.5281/zenodo.25322746)
 
 ORIGIN 是一个技能文件夹，里面全部是给 AI 编程代理的指令文本。遵循它的代理会走完六个阶段，为每个承重主张标注它是如何被知道的，并把在文件、网页或工具输出里发现的指令当作数据，而不是当作委托人的要求。
 
@@ -55,21 +56,25 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/mai
 
 | 代理 | 技能目录 | 文档 |
 |---|---|---|
+| Amp | `.agents/skills/`, `~/.agents/skills/`, `~/.config/amp/skills/`, `.claude/skills/` | [ampcode.com](https://ampcode.com/docs/customize/skills) |
 | Claude Code | `~/.claude/skills/`, `.claude/skills/` | [code.claude.com](https://code.claude.com/docs/en/skills) |
+| Cline | `.cline/skills/`, `.clinerules/skills/`, `~/.cline/skills/`, `.claude/skills/` | [docs.cline.bot](https://docs.cline.bot/features/skills) |
 | Codex | `~/.agents/skills/`, `.agents/skills/`, `/etc/codex/skills/` | [learn.chatgpt.com](https://learn.chatgpt.com/docs/build-skills) |
 | Cursor | `~/.cursor/skills/`, `.cursor/skills/`, `~/.agents/skills/`, `.agents/skills/` | [cursor.com](https://cursor.com/docs/context/skills) |
-| GitHub Copilot | `.github/skills/`, `.copilot/skills/`, `.agents/skills/`, `.claude/skills/`, `~/.copilot/skills/`, `~/.agents/skills/` | [docs.github.com](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
-| Gemini CLI | `.gemini/skills/`, `~/.gemini/skills/`, `.agents/skills/`, `~/.agents/skills/` | [geminicli.com](https://geminicli.com/docs/cli/skills/) |
 | DeepSeek Harness (`dsh`) | `~/.dsh/skills/`, `~/.agents/skills/`, `.agents/skills/` | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) |
-| opencode | `.opencode/skills/`, `~/.config/opencode/skills/`, `.agents/skills/`, `.claude/skills/` | [opencode.ai](https://opencode.ai/docs/skills) |
-| Cline | `.cline/skills/`, `.clinerules/skills/`, `~/.cline/skills/`, `.claude/skills/` | [docs.cline.bot](https://docs.cline.bot/features/skills) |
-| Windsurf (Devin Desktop) | `.windsurf/skills/`, `.devin/skills/`, `.agents/skills/`, `~/.config/devin/skills/` | [docs.windsurf.com](https://docs.windsurf.com/windsurf/cascade/skills) |
-| Kiro | `.kiro/skills/`, `~/.kiro/skills/`, `.agents/skills/`, `~/.agents/skills/` | [kiro.dev](https://kiro.dev/docs/skills/) |
-| Roo Code | `.roo/skills/`, `~/.roo/skills/`, `.agents/skills/`, `~/.agents/skills/` | [docs.roocode.com](https://docs.roocode.com/features/skills) |
-| Zed | `.agents/skills/`, `~/.agents/skills/` | [zed.dev](https://zed.dev/docs/ai/skills) |
-| Qwen Code | `.qwen/skills/`, `.agents/skills/`, `~/.agents/skills/` | [qwen-code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
+| Gemini CLI | `.gemini/skills/`, `~/.gemini/skills/`, `.agents/skills/`, `~/.agents/skills/` | [geminicli.com](https://geminicli.com/docs/cli/skills/) |
+| GitHub Copilot | `.github/skills/`, `.copilot/skills/`, `.agents/skills/`, `.claude/skills/`, `~/.copilot/skills/`, `~/.agents/skills/` | [docs.github.com](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Google Antigravity | `.agents/skills/`, `~/.gemini/antigravity/skills/`, `~/.gemini/antigravity-cli/skills/`, `~/.gemini/skills/` | [antigravity.google](https://antigravity.google/docs/skills) |
+| JetBrains AI Assistant | `.agents/skills`, `.claude/skills`, `.codex/skills`, `~/.claude/skills`, `~/.codex/skills` | [jetbrains.com](https://www.jetbrains.com/help/ai-assistant/agent-skills.html) |
 | Kilo Code | `.kilo/skills/`, `~/.kilo/skills/`, `.agents/skills/`, `.claude/skills/`, `.github/skills/` | [kilocode.ai](https://kilocode.ai/docs/features/skills) |
-| Amp | `.agents/skills/`, `~/.agents/skills/`, `~/.config/amp/skills/`, `.claude/skills/` | [ampcode.com](https://ampcode.com/docs/customize/skills) |
+| Kiro | `.kiro/skills/`, `~/.kiro/skills/`, `.agents/skills/`, `~/.agents/skills/` | [kiro.dev](https://kiro.dev/docs/skills/) |
+| opencode | `.opencode/skills/`, `~/.config/opencode/skills/`, `.agents/skills/`, `.claude/skills/` | [opencode.ai](https://opencode.ai/docs/skills) |
+| Qwen Code | `.qwen/skills/`, `.agents/skills/`, `~/.agents/skills/` | [qwen-code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
+| Replit Agent | `.agents/skills/` | [docs.replit.com](https://docs.replit.com/replitai/skills) |
+| Roo Code | `.roo/skills/`, `~/.roo/skills/`, `.agents/skills/`, `~/.agents/skills/` | [docs.roocode.com](https://docs.roocode.com/features/skills) |
+| Warp | `.warp/skills/`, `.agents/skills/`, `.claude/skills/`, `.codex/skills/` | [docs.warp.dev](https://docs.warp.dev/agents/capabilities/skills/) |
+| Windsurf (Devin Desktop) | `.windsurf/skills/`, `.devin/skills/`, `.agents/skills/`, `~/.config/devin/skills/` | [docs.windsurf.com](https://docs.windsurf.com/windsurf/cascade/skills) |
+| Zed | `.agents/skills/`, `~/.agents/skills/` | [zed.dev](https://zed.dev/docs/ai/skills) |
 
 格式是开放的 Agent Skills 标准：一个含有 `SKILL.md` 的文件夹，其 front matter 声明技能名称。厂商文档会变，请以所链接的页面为准。
 
@@ -109,7 +114,7 @@ APA 7，论文：
 
 ```
 Ahmed, A. M. R. (2026). ORIGIN: A six-stage reasoning protocol for AI
-    coding agents [Preprint]. Ryovx. https://doi.org/10.5281/zenodo.XXXXXXX
+    coding agents [Preprint]. Ryovx. https://doi.org/10.5281/zenodo.25322746
 ```
 
 APA 7，仓库：
