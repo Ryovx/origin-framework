@@ -239,7 +239,18 @@ jobs:
 
           cff_title = cff_field("title")
           cff_version = cff_field("version")
-          cff_doi = cff_field("doi")
+          # The READMEs cite the paper, so the DOI they are checked against is the
+          # preferred-citation doi, not the top-level doi, which names the archive
+          # this software is deposited in. Two different claims, two different lines.
+          paper_block = re.search(r"(?m)^preferred-citation:[ \t]*\n((?:[ \t]+\S.*\n?)+)", cff)
+          if not paper_block:
+              fail("CITATION.cff: no preferred-citation block, so the README citation cannot be checked")
+              cff_doi = None
+          else:
+              paper_doi = re.search(r"(?m)^[ \t]+doi:[ \t]*\"?([^\"\n]+?)\"?[ \t]*$", paper_block.group(1))
+              cff_doi = paper_doi.group(1).strip() if paper_doi else None
+              if not cff_doi:
+                  fail("CITATION.cff: preferred-citation has no doi, so the README citation cannot be checked")
           cff_year = (cff_field("date-released") or "")[:4]
           cff_orcid = (cff_field("orcid") or "").rstrip("/").rsplit("/", 1)[-1] or None
           family_match = re.search(r"(?m)^\s+- family-names:\s*\"?([^\"\n]+?)\"?\s*$", cff)
