@@ -1,18 +1,29 @@
 # Sources
 
-ORIGIN is an original synthesis. It is not a validated benchmark and not an official standard, and no source below shows that it removes hallucination or sycophancy. These are the documents the design and the packaging rest on.
+ORIGIN is an original synthesis. It is not a validated benchmark and not an official standard, and no source below shows that it removes hallucination or sycophancy. These are the documents the design and the packaging rest on, read on 17 December 2026.
 
-## Agent Skills format
+## The skill format and where each agent reads it
 
-- Codex skills: https://learn.chatgpt.com/docs/build-skills
-- Agent Skills: https://github.com/agentskills/agentskills
-- GitHub Copilot agent skills: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
-- Claude Code skills: https://code.claude.com/docs/en/skills
-- Claude Code plugin manifest: https://code.claude.com/docs/en/plugins-reference
-- Cursor agent skills: https://cursor.com/docs/context/skills
-- OpenCode commands and skills: https://opencode.ai/docs/commands and https://opencode.ai/docs/skills
-- Gemini CLI custom commands: https://geminicli.com/docs/cli/custom-commands/
-- VS Code prompt files: https://code.visualstudio.com/docs/agent-customization/prompt-files
+The format is the open Agent Skills standard: a folder holding a `SKILL.md` whose front matter names the skill and describes when it applies.
+
+- Agent Skills: https://agentskills.io/
+- Agent Skills specification: https://github.com/agentskills/agentskills
+- Claude Code: https://code.claude.com/docs/en/skills
+- Codex: https://learn.chatgpt.com/docs/build-skills
+- Cursor: https://cursor.com/docs/context/skills
+- GitHub Copilot: https://docs.github.com/en/copilot/concepts/agents/about-agent-skills
+- VS Code: https://code.visualstudio.com/docs/copilot/customization/agent-skills
+- Gemini CLI: https://geminicli.com/docs/cli/skills/
+- DeepSeek Harness: https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem
+- opencode: https://opencode.ai/docs/skills
+- Cline: https://docs.cline.bot/features/skills
+- Windsurf: https://docs.windsurf.com/windsurf/cascade/skills
+- Kiro: https://kiro.dev/docs/skills/
+- Roo Code: https://docs.roocode.com/features/skills
+- Zed: https://zed.dev/docs/ai/skills
+- Qwen Code: https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/
+- Kilo Code: https://kilocode.ai/docs/features/skills
+- Amp: https://ampcode.com/docs/customize/skills
 - Citation File Format: https://citation-file-format.github.io/
 
 ## Sycophancy

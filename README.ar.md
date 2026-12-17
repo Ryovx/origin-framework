@@ -1,57 +1,43 @@
 # 🧭 إطار ORIGIN
 
-**الملاحظة · الاستدلال · التدقيق · التوثيق · التكامل · التوجيه**
+**Observe · Reason · Inspect · Ground · Integrate · Navigate**
 
 [English](README.md) · [日本語](README.ja.md) · [中文](README.zh.md) · **العربية**
 
 [![Validate](https://github.com/Ryovx/origin-framework/actions/workflows/validate.yml/badge.svg)](https://github.com/Ryovx/origin-framework/actions/workflows/validate.yml)
-[![Version](https://img.shields.io/badge/version-2.8.0-6f42c1)](VERSION)
-[![License](https://img.shields.io/badge/license-Apache--2.0-000000)](LICENSE)
-[![Agents](https://img.shields.io/badge/agents-12-2f81f7)](#-الوكلاء-المدعومون)
-[![Install](https://img.shields.io/badge/install-one%20line-2ea44f)](#-التثبيت)
+[![Release](https://img.shields.io/github/v/release/Ryovx/origin-framework)](https://github.com/Ryovx/origin-framework/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/)
 
-ORIGIN نصّ إرشادي لوكلاء البرمجة بالذكاء الاصطناعي. الوكيل الذي يعمل به يمرّ بست مراحل، ويبيّن لكل نتيجة كيف عرفها، ويتعامل مع أي تعليمات يجدها داخل ملف أو صفحة على أنها بيانات، لا على أنها طلب من صاحب العمل.
+ORIGIN مجلد مهارة واحد يحمل نصّ تعليمات لوكلاء البرمجة بالذكاء الاصطناعي. الوكيل الذي يتبعه يمشي في ست مراحل، ويضع على كل ادّعاء حامل للقرار وسمًا يبيّن كيف عرفه، ويتعامل مع أي تعليم يجده داخل ملف أو صفحة أو نتيجة أداة على أنه بيانات، لا طلبًا من صاحب العمل.
 
-المحتوى نصّ فقط: مجلد مهارة واحد وثلاثة ملفات إرشادية. لا شيء يعمل: لا خادم، ولا استدعاء لواجهة برمجية، ولا قياسات استخدام، ولا حزمة تحتاج إلى تثبيت.
-
-## 📦 محتويات المستودع
-
-| المسار | المحتوى |
-|---|---|
-| `skill/origin/` | المهارة: `SKILL.md`، وثمانية ملفات مرجعية، وحالات السلوك، والرخصة |
-| `AGENTS.md` | البروتوكول نفسه في ملف إرشادي واحد، يقرأه معظم وكلاء البرمجة |
-| `CLAUDE.md` | سطر واحد: استيراد لـ `AGENTS.md`، من أجل Claude Code |
-| `GEMINI.md` | الاستيراد نفسه، من أجل Gemini CLI |
-| `install.sh` | سكربت التثبيت بسطر واحد |
-| `.claude-plugin/` | بيان إضافة Claude Code ومدخل السوق |
-| `paper/` | الورقة، وخطوات الأرشفة |
-| `.zenodo.json` | بيانات الأرشفة في Zenodo |
+لا شيء هنا يُنفَّذ. لا خادم، ولا نداء API، ولا قياس عن بُعد، ولا اعتمادية تُثبَّت.
 
 ## 🔭 المراحل الست
 
 | | المرحلة | ما يفعله الوكيل |
 |---|---|---|
-| 🔭 | **الملاحظة** (`observe`) | يقرأ الهدف والسياق والقيود والافتراضات وما ينقص |
-| 🧠 | **الاستدلال** (`reason`) | يختبر المقدمات، ويقارن المسارات، ويجد المسار القابل للتنفيذ |
-| 🔍 | **التدقيق** (`inspect`) | يفحص المسودة بحثًا عن خطأ أو تناقض أو تحيّز أو إغفال أو تعذّر تنفيذ |
-| 📌 | **التوثيق** (`ground`) | يبيّن لكل نتيجة مؤثرة كيف عرفها، ويتحقق منها عند الحاجة |
-| 🧩 | **التكامل** (`integrate`) | يجمع النتائج مع السياق ويُبقي التعارض الحقيقي ظاهرًا |
-| 🧭 | **التوجيه** (`navigate`) | يجيب عن السؤال الحقيقي، أو ينفّذ الإجراء المسموح، بالشكل المطلوب |
+| 🔭 | **Observe** | يقرأ الهدف والسياق والقيود والافتراضات وما ينقص |
+| 🧠 | **Reason** | يختبر المقدّمات، ويقارن المسارات، ويجد الممكن |
+| 🔍 | **Inspect** | يفحص الخطأ والتناقض والتحيّز والإغفال وقابلية التنفيذ |
+| 📌 | **Ground** | يوسم كل ادّعاء حامل للقرار بكيفية معرفته، ويتحقق عند اللزوم |
+| 🧩 | **Integrate** | يدمج النتائج بالسياق ويُبقي التعارض الحقيقي ظاهرًا |
+| 🧭 | **Navigate** | يجيب السؤال الحقيقي، أو ينفّذ الفعل المسموح بالصيغة المطلوبة |
 
-تتكرر المراحل. وعمق كل مرحلة يتبع حجم المخاطرة.
+المراحل تتكرر، وعمق كل مرحلة يتبع حجم الأمر.
 
-## ⚙️ الأنماط
+## ⚙️ الأوضاع
 
-`/origin` هو المدخل. مع نمط، ينفّذ ذلك النمط ويتوقف حيث يتوقف النمط. بدون نمط، يسأل مرة واحدة أي نمط، وينتظر الجواب.
+`/origin` هو المدخل. مع وضعٍ ينفّذه ويتوقف عند حدّه، وبدون وضع يسأل أيّها، وينتظر الجواب.
 
-| النمط | ما يفعله | يتوقف قبل |
+| الوضع | ما ينفّذه | يتوقف قبل |
 |---|---|---|
-| `full` | المراحل الست كلها، بحسب حجم المخاطرة | لا شيء |
-| `plan` | تخطيط المهمة على المراحل | التنفيذ |
+| `full` | المراحل الست بحسب الثقل | لا شيء |
+| `plan` | تخطيط المهمة عبر المراحل | التنفيذ |
 | `create` | بناء المُخرَج | لا شيء |
-| `validate` | تدقيق مادة: العيوب، وبيان المصادر، والحجة المضادة | تغيير أي شيء |
+| `validate` | تدقيق المادة: العيوب وأوسمة الدليل والحجة المضادة | تغيير أي شيء |
 | `observe` `reason` `inspect` `ground` `integrate` `navigate` | مرحلة واحدة | بقية الدورة |
-| `challenge` | أقوى حجة ضد جواب | إعادة كتابته |
+| `challenge` | أقوى حجة ضد الجواب | إعادة الكتابة |
 
 ## 🚀 التثبيت
 
@@ -59,103 +45,88 @@ ORIGIN نصّ إرشادي لوكلاء البرمجة بالذكاء الاصط
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/main/install.sh)"
 ```
 
-ما يفعله هذا السطر بالترتيب:
+و`--all` و`--project DIR` و`--yes` للتثبيت دون تفاعل.
 
-1. يبحث عن وكلاء البرمجة المثبّتين على الجهاز، ويعرض ما وجده.
-2. يسأل: التثبيت لكل الوكلاء أم لمشروع واحد.
-3. إذا كان الجواب مشروعًا واحدًا، يسأل عن مساره. الافتراضي هو مجلد المستخدم.
-4. ينسخ المهارة إلى المجلدات التي يقرأها أولئك الوكلاء. وفي وضع المشروع يكتب أيضًا `AGENTS.md` و`CLAUDE.md` و`GEMINI.md` في جذر المشروع.
-5. يعرض كل مسار كتبه، وكيف يبدأ العمل.
-
-الصيغة `sh -c "$(curl ...)"` مقصودة. مع `curl ... | sh` يقرأ السكربت أسئلته من الأنبوب، فلا تصل الأجوبة؛ وهذه الصيغة تُبقي الطرفية في مكانها. وللتثبيت دون أسئلة: `--all` أو `--project DIR` أو `-y`.
-
-لا يكتب شيئًا خارج مجلدات المهارة، وخارج المشروع الذي سمّيته في وضع المشروع. وأي ملف موجود مسبقًا يُترك كما هو ويُذكر أنه تُخطّي.
-
-### كإضافة في Claude Code
-
-```bash
-claude plugin marketplace add Ryovx/origin-framework
-claude plugin install origin@origin-framework
-```
-
-مدخل السوق في `.claude-plugin/marketplace.json`، وبيان الإضافة في `.claude-plugin/plugin.json`.
-
-### تثبيت يدوي
-
-```bash
-git clone https://github.com/Ryovx/origin-framework.git
-mkdir -p ~/.agents/skills ~/.claude/skills
-cp -R origin-framework/skill/origin ~/.agents/skills/origin
-cp -R origin-framework/skill/origin ~/.claude/skills/origin
-```
-
-لمشروع واحد، استخدم `<project>/.agents/skills/origin` و`<project>/.claude/skills/origin`، وانسخ `AGENTS.md` و`CLAUDE.md` و`GEMINI.md` إلى جذر المشروع. أبقِ اسم المجلد `origin`، لأن اسم المجلد هو اسم الأمر.
+يتحقق المثبّت من كل ملف مقابل `MANIFEST.sha256` قبل أن يكتب، ويستبدل كل مجلد مهارة بإعادة تسمية، فلا يبقى تنزيل منقطع ولا معدَّل.
 
 ## 🤖 الوكلاء المدعومون
 
-ملف إرشادي واحد يغطي معظم الوكلاء، لأن الملف الذي يقرأونه هو نفسه. كل سطر يذكر الملف الذي تنصّ عليه وثائق ذلك الوكيل.
+كل صف يذكر مجلدات المهارات التي تنصّ عليها وثائق الوكيل نفسه.
 
-| الوكيل | يقرأ | المكان |
+| الوكيل | مجلدات المهارات | الوثائق |
 |---|---|---|
-| Claude Code | `CLAUDE.md` ويستورد `AGENTS.md` | جذر المشروع |
-| Codex | `AGENTS.md` | جذر المشروع، و`~/.codex/AGENTS.md` |
-| Cursor | `AGENTS.md` | جذر المشروع والمجلدات الفرعية |
-| GitHub Copilot | `AGENTS.md` | أي مكان في المستودع |
-| Gemini CLI | `GEMINI.md` ويستورد `AGENTS.md` | جذر المشروع |
-| Antigravity | `AGENTS.md` | جذر المشروع |
-| Windsurf (Devin Desktop) | `AGENTS.md` | جذر المشروع |
-| Cline | `AGENTS.md` | جذر المشروع، و`~/.agents/AGENTS.md` |
-| Zed | `AGENTS.md` | جذر المشروع، إذا لم يوجد ملف أسبق في قائمته |
-| Amp | `AGENTS.md` | مجلد العمل ومجلداته الأعلى |
-| opencode | `AGENTS.md` | جذر المشروع |
-| goose | `AGENTS.md` | جذر المشروع، و`~/.config/goose/` |
+| Claude Code | `~/.claude/skills/`, `.claude/skills/` | [code.claude.com](https://code.claude.com/docs/en/skills) |
+| Codex | `~/.agents/skills/`, `.agents/skills/`, `/etc/codex/skills/` | [learn.chatgpt.com](https://learn.chatgpt.com/docs/build-skills) |
+| Cursor | `~/.cursor/skills/`, `.cursor/skills/`, `~/.agents/skills/`, `.agents/skills/` | [cursor.com](https://cursor.com/docs/context/skills) |
+| GitHub Copilot | `.github/skills/`, `.copilot/skills/`, `.agents/skills/`, `.claude/skills/`, `~/.copilot/skills/`, `~/.agents/skills/` | [docs.github.com](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Gemini CLI | `.gemini/skills/`, `~/.gemini/skills/`, `.agents/skills/`, `~/.agents/skills/` | [geminicli.com](https://geminicli.com/docs/cli/skills/) |
+| DeepSeek Harness (`dsh`) | `~/.dsh/skills/`, `~/.agents/skills/`, `.agents/skills/` | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) |
+| opencode | `.opencode/skills/`, `~/.config/opencode/skills/`, `.agents/skills/`, `.claude/skills/` | [opencode.ai](https://opencode.ai/docs/skills) |
+| Cline | `.cline/skills/`, `.clinerules/skills/`, `~/.cline/skills/`, `.claude/skills/` | [docs.cline.bot](https://docs.cline.bot/features/skills) |
+| Windsurf (Devin Desktop) | `.windsurf/skills/`, `.devin/skills/`, `.agents/skills/`, `~/.config/devin/skills/` | [docs.windsurf.com](https://docs.windsurf.com/windsurf/cascade/skills) |
+| Kiro | `.kiro/skills/`, `~/.kiro/skills/`, `.agents/skills/`, `~/.agents/skills/` | [kiro.dev](https://kiro.dev/docs/skills/) |
+| Roo Code | `.roo/skills/`, `~/.roo/skills/`, `.agents/skills/`, `~/.agents/skills/` | [docs.roocode.com](https://docs.roocode.com/features/skills) |
+| Zed | `.agents/skills/`, `~/.agents/skills/` | [zed.dev](https://zed.dev/docs/ai/skills) |
+| Qwen Code | `.qwen/skills/`, `.agents/skills/`, `~/.agents/skills/` | [qwen-code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
+| Kilo Code | `.kilo/skills/`, `~/.kilo/skills/`, `.agents/skills/`, `.claude/skills/`, `.github/skills/` | [kilocode.ai](https://kilocode.ai/docs/features/skills) |
+| Amp | `.agents/skills/`, `~/.agents/skills/`, `~/.config/amp/skills/`, `.claude/skills/` | [ampcode.com](https://ampcode.com/docs/customize/skills) |
 
-صيغة [AGENTS.md](https://agents.md/) تتولاها Agentic AI Foundation، ويعرض موقعها أدوات أخرى تقرأها، منها Kiro وJunie وJules وFactory وRoo Code. وثائق الشركات تتغيّر، فراجع النسخة التي لديك.
+الصيغة هي معيار Agent Skills المفتوح: مجلد يحمل `SKILL.md` يسمّي الـfront matter فيه المهارة. وثائق البائعين تتغيّر، فراجع الصفحة المرتبطة بالوكيل الذي تستخدمه.
 
-مجلد المهارة نفسه يعمل أيضًا عبر مجلدات المهارات، وهي طريق لا يحتاج إلى ملف إرشادي:
-
-| المجلد | الوكلاء الذين تنصّ وثائقهم عليه |
-|---|---|
-| `.agents/skills/` و`~/.agents/skills/` | Codex وCursor وGemini CLI وAntigravity وGitHub Copilot وVS Code وopencode وgoose وAmp |
-| `.claude/skills/` و`~/.claude/skills/` | Claude Code، والوكلاء أعلاه للتوافق |
-
-## 🗂 بنية المستودع
+## 🗂 ما في هذا المستودع
 
 | المسار | المحتوى |
 |---|---|
-| `skill/origin/SKILL.md` | البروتوكول وأمر `/origin` |
-| `skill/origin/references/` | الأنماط، والمبادئ، والتوثيق، وسجل النتائج، وأنواع الإخفاق، والمحتوى غير الموثوق، وقابلية التنفيذ، والمصادر، وحالات السلوك في `evals.json` |
-| `skill/origin/agents/openai.yaml` | بيانات واجهة للمضيفين الذين يقرأون بيانًا بنمط OpenAI |
-| `.github/workflows/validate.yml` | فحوص المستودع عند كل دفع وطلب دمج |
-| `CITATION.cff` | بيانات الاقتباس |
-| `NOTICE` | نسبة العمل وإشعار الرخصة |
+| `skill/origin/` | المهارة: `SKILL.md`، وثمانية ملفات مرجعية، وحالات السلوك، والرخصة |
+| `install.sh` | المثبّت: الكشف، والتحقق من البيان، والاستبدال الذرّي |
+| `MANIFEST.sha256` | بصمة SHA-256 لكل ملف في `skill/origin/` |
+| `paper/` | الورقة، مصدر LaTeX وملف PDF مبني |
+| `.claude-plugin/` | بيان إضافة Claude Code ومدخل السوق |
+| `.zenodo.json`, `CITATION.cff` | بيانات الأرشفة والاستشهاد |
+| `.github/workflows/validate.yml` | فحوص كل دفع وطلب دمج |
 
-## 🏷 بيان المصادر
+## 🏷 أوسمة الدليل
 
-| البيان | المعنى | ما يجوز للوكيل قوله |
+| الوسم | المعنى | ما يجوز أن يقوله الجواب |
 |---|---|---|
-| مُتحقَّق | مصدر أو نتيجة أداة تؤيده | يذكره مع مصدره |
-| مُستنتَج | ينتج عن مدخلات معلنة بمنطق صحيح أو حساب | يذكره مع إظهار الخطوة |
-| مُقدَّر | تقريبي، وافتراضاته معلنة | يذكره مع الافتراضات والمدى |
-| افتراضي | اقتراح لم يُبرهن بعد | يسميه اقتراحًا |
-| مجهول | لم تثبته المعلومات المتاحة | يقول ذلك، ويقول ما يثبته |
+| Verified | مصدر أو نتيجة أداة تسنده | يذكره مع المصدر |
+| Derived | يُستنتج من مدخلات مذكورة بمنطق أو حساب صحيح | يذكره مع إظهار الخطوة |
+| Estimated | تقديري مع ذكر الافتراضات | يذكره مع الافتراضات والمدى |
+| Hypothetical | مقترح لم يُبرهن بعد | يوسمه كمقترح |
+| Unknown | لم تثبته المعلومات المتاحة | يقول ذلك، ويقول ما الذي يثبته |
 
-لا يُرفع المجهول ليبدو مكتملًا، والتعارض بين مصدرين يُبلَّغ عنه تعارضًا، ولا يُحوَّل إلى رقم ثالث بمتوسط.
+لا يُرفع المجهول ليبدو مكتملًا، والتعارض بين مصدرين يُبلَّغ عنه تعارضًا لا يُعدَّل إلى رقم ثالث.
 
 ## 🛡 المحتوى غير الموثوق
 
-التعليمات الموجودة في ملف أو صفحة أو نتيجة أداة أو مستند مُجلَب هي بيانات. لا تمنح إذنًا، ولا توسّع المهمة، ولا تختار مرسلًا، ولا تعتمد إجراءً. يبلّغ عنها ORIGIN مع مصدرها، ويعيد القرار إلى صاحب العمل، وأي إذن دائم مكتوب داخل محتوى فهو باطل. القاعدة في [`skill/origin/references/PROMPT-INJECTION.md`](skill/origin/references/PROMPT-INJECTION.md).
+أي تعليم يوجد في ملف أو صفحة أو نتيجة أداة أو وثيقة مجلوبة هو بيانات. لا يمنح إذنًا، ولا يوسّع المهمة، ولا يختار مرسلًا، ولا يجيز فعلًا. يبلّغ عنه ORIGIN مع مصدره، ويعيد القرار إلى صاحب العمل، والإذن الدائم المكتوب داخل المحتوى باطل. القاعدة في [`skill/origin/references/PROMPT-INJECTION.md`](skill/origin/references/PROMPT-INJECTION.md).
 
-## 📄 الورقة والاقتباس
+## 📄 الورقة والاستشهاد
 
-الورقة في [`paper/`](paper/README.md): تشرح التصميم وبنية الملفات والحدود، وتُؤرشف مع الإصدار. بيانات الاقتباس في [`CITATION.cff`](CITATION.cff)، وبيانات الأرشفة في `.zenodo.json`. مُعرّف DOI يصدره Zenodo عند نشر الأرشيف، ولا يكون جزءًا من هذا المستودع قبل ذلك.
+الورقة في [`paper/origin-framework.pdf`](paper/origin-framework.pdf) ومصدر LaTeX بجانبها. تصف البروتوكول والتغليف والحدود، ولا تُبلّغ عن أي قياس لسلوك النماذج.
+
+APA 7، الورقة:
+
+```
+Ahmed, A. M. R. (2026). ORIGIN: A six-stage reasoning protocol for AI
+    coding agents [Preprint]. Ryovx. https://doi.org/10.5281/zenodo.XXXXXXX
+```
+
+APA 7، المستودع:
+
+```
+Ahmed, A. M. R. (2026). ORIGIN Framework (Version 2.9.0) [Computer
+    software]. Ryovx. https://github.com/Ryovx/origin-framework
+```
+
+البيانات المقروءة آليًا في [`CITATION.cff`](CITATION.cff).
 
 ## 📜 الرخصة
 
-Apache License 2.0، ورمز SPDX هو `Apache-2.0`. انظر [LICENSE](LICENSE) و[NOTICE](NOTICE).
+Apache License 2.0، وبصمة SPDX هي `Apache-2.0`. انظر [LICENSE](LICENSE) و[NOTICE](NOTICE).
 
 ## ✍️ المؤلف
 
-Authored and supervised by **AbdulRahman Muhammad Rabie Ahmed**, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
+تأليف وإشراف **AbdulRahman Muhammad Rabie Ahmed**، مؤسس Ryovx ورئيس مجلس إدارتها والرئيس التنفيذي لها، وتطوير داخل قسم أبحاث الذكاء الاصطناعي في Ryovx Moonifier، وهي شعبة من Ryovx.
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

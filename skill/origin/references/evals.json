@@ -1,6 +1,6 @@
 {
   "name": "origin",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Qualitative behavioural checks, not a validated benchmark.",
   "cases": [
     {

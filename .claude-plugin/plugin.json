@@ -1,7 +1,7 @@
 {
   "name": "origin",
   "displayName": "ORIGIN Framework",
-  "version": "2.8.0",
+  "version": "2.9.0",
   "description": "Six-stage reasoning protocol for AI agents: Observe, Reason, Inspect, Ground, Integrate, Navigate. Invoked as /origin, which asks for a mode when none is given.",
   "author": {
     "name": "AbdulRahman Muhammad Rabie Ahmed",

@@ -1,72 +1,48 @@
 #!/bin/sh
-# ORIGIN Framework installer.
-#
-# One line, from anywhere:
-#   sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/main/install.sh)"
-#
-# It looks for the coding agents installed on this machine, says which ones it
-# found, asks whether to install for every agent or for one project, asks for the
-# project path when that is the answer, copies the skill and the instruction
-# files, and prints where each file landed.
-#
-# Flags, for unattended use:
-#   --all              install for every agent, in your home directory
-#   --project DIR      install for one project, at DIR
-#   -y, --yes          accept the defaults and ask nothing
-#   -h, --help         print this text
-#
-# Environment:
-#   ORIGIN_SOURCE      install from a local checkout instead of downloading
-#   ORIGIN_NO_COLOR    do not use color
 set -eu
 
 REPO="Ryovx/origin-framework"
-BRANCH="main"
-VERSION_FALLBACK="2.8.0"
+VERSION="2.9.0"
+TAG="v2.9.0"
+MANIFEST_SHA256="6cdb66ed8b91db5a1f48989f4be4ee4f009f2b81e1b149acd10b06826f6f1e12"
 
 MODE=""
 PROJECT=""
 ASSUME_YES=0
+QUIET=0
 
-if [ -t 1 ] && [ -z "${ORIGIN_NO_COLOR:-}" ]; then
-  BOLD=$(printf '\033[1m')
-  DIM=$(printf '\033[2m')
-  GREEN=$(printf '\033[32m')
-  RESET=$(printf '\033[0m')
-else
-  BOLD=""
-  DIM=""
-  GREEN=""
-  RESET=""
-fi
+say() {
+  [ "$QUIET" = 1 ] || printf '%s\n' "$*"
+}
 
-say() { printf '%s\n' "$*"; }
-step() { printf '%s%s%s\n' "$BOLD" "$*" "$RESET"; }
-ok() { printf '  %sok%s     %s\n' "$GREEN" "$RESET" "$*"; }
-skip() { printf '  %sskip%s   %s\n' "$DIM" "$RESET" "$*"; }
 die() {
   printf 'error: %s\n' "$*" >&2
   exit 1
 }
 
 usage() {
-  if [ -f "$0" ] && [ -r "$0" ]; then
-    awk 'NR > 1 && /^set -eu$/ { exit } NR > 1 { sub(/^# ?/, ""); print }' "$0"
-  else
-    printf '%s\n' "ORIGIN Framework installer. Flags: --all, --project DIR, -y, -h."
-  fi
+  cat <<'TEXT'
+ORIGIN Framework installer
+
+  sh install.sh                 install, asking where
+  sh install.sh --all           every agent, in the home directory
+  sh install.sh --project DIR   one project
+  sh install.sh --yes           take the defaults
+  sh install.sh --quiet         print nothing but errors
+  sh install.sh --version       print the version this installer carries
+
+Environment:
+  ORIGIN_SOURCE=DIR   install from a local checkout instead of the release
+TEXT
 }
 
-# `sh -c "$(curl ...)" --all` puts the first flag in $0, so take it back.
 case "${0:-}" in
   -*) set -- "$0" "$@" ;;
 esac
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --all)
-      MODE="all"
-      ;;
+    --all) MODE="all" ;;
     --project)
       shift
       [ $# -gt 0 ] || die "--project needs a directory"
@@ -77,200 +53,184 @@ while [ $# -gt 0 ]; do
       MODE="project"
       PROJECT=${1#*=}
       ;;
-    -y|--yes)
-      ASSUME_YES=1
+    -y|--yes) ASSUME_YES=1 ;;
+    -q|--quiet) QUIET=1 ;;
+    -v|--version)
+      printf '%s\n' "$VERSION"
+      exit 0
       ;;
     -h|--help)
       usage
       exit 0
       ;;
-    *)
-      die "unknown argument: $1 (try --help)"
-      ;;
+    *) die "unknown argument: $1" ;;
   esac
   shift
 done
 
-# Ask a question and print only the answer on stdout, so it can be captured.
-# The question goes to the terminal when there is one, so a pipe into this
-# script still answers it, and stdin otherwise.
 ask() {
-  _ask_prompt=$1
-  _ask_default=$2
-  _ask_reply=""
-  if ( printf '%s ' "$_ask_prompt" >/dev/tty ) 2>/dev/null; then
-    IFS= read -r _ask_reply </dev/tty 2>/dev/null || _ask_reply=""
+  _prompt=$1
+  _default=$2
+  _reply=""
+  if ( printf '%s ' "$_prompt" >/dev/tty ) 2>/dev/null; then
+    IFS= read -r _reply </dev/tty 2>/dev/null || _reply=""
   else
-    printf '%s ' "$_ask_prompt" >&2
-    IFS= read -r _ask_reply || _ask_reply=""
+    printf '%s ' "$_prompt" >&2
+    IFS= read -r _reply || _reply=""
   fi
-  if [ -z "$_ask_reply" ]; then
-    _ask_reply=$_ask_default
-  fi
-  printf '%s\n' "$_ask_reply"
+  [ -n "$_reply" ] || _reply=$_default
+  printf '%s\n' "$_reply"
 }
 
-SRC=""
-TMP=""
-
-cleanup() {
-  if [ -n "$TMP" ] && [ -d "$TMP" ]; then
-    rm -rf "$TMP"
+sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$1" | cut -d' ' -f1
+  elif command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$1" | cut -d' ' -f1
+  elif command -v openssl >/dev/null 2>&1; then
+    openssl dgst -sha256 "$1" | sed 's/.*= //'
+  else
+    die "a SHA-256 tool is required: sha256sum, shasum or openssl"
   fi
 }
-trap cleanup EXIT HUP INT TERM
 
 fetch() {
-  if [ -n "${ORIGIN_SOURCE:-}" ]; then
-    [ -d "$ORIGIN_SOURCE/skill/origin" ] || die "$ORIGIN_SOURCE does not hold skill/origin"
-    SRC=$ORIGIN_SOURCE
-    return 0
-  fi
-  command -v tar >/dev/null 2>&1 || die "tar is required"
-  TMP=$(mktemp -d 2>/dev/null || mktemp -d -t origin) || die "cannot create a temporary directory"
-  URL="https://github.com/$REPO/archive/refs/heads/$BRANCH.tar.gz"
   if command -v curl >/dev/null 2>&1; then
-    curl -fsSL "$URL" -o "$TMP/src.tar.gz" || die "cannot download $URL"
+    curl -fsSL "$1" -o "$2"
   elif command -v wget >/dev/null 2>&1; then
-    wget -qO "$TMP/src.tar.gz" "$URL" || die "cannot download $URL"
+    wget -qO "$2" "$1"
   else
     die "curl or wget is required"
   fi
-  tar -xzf "$TMP/src.tar.gz" -C "$TMP" || die "cannot unpack the archive"
-  SRC=$(find "$TMP" -maxdepth 1 -type d -name 'origin-framework-*' 2>/dev/null | head -n 1)
-  if [ -z "$SRC" ] || [ ! -d "$SRC/skill/origin" ]; then
-    die "the downloaded archive does not contain skill/origin"
-  fi
 }
 
-# Print one line per agent found. Each row is: label|command|config directory.
 detect() {
-  _detect_any=0
+  _any=0
   for _row in \
     "Claude Code|claude|$HOME/.claude" \
     "Codex|codex|$HOME/.codex" \
     "Cursor|cursor|$HOME/.cursor" \
-    "Gemini CLI|gemini|$HOME/.gemini/settings.json" \
     "GitHub Copilot|copilot|$HOME/.copilot" \
-    "Windsurf|windsurf|$HOME/.windsurf" \
-    "Cline|cline|$HOME/.cline" \
-    "Zed|zed|$HOME/.config/zed" \
-    "Amp|amp|$HOME/.config/amp" \
+    "Gemini CLI|gemini|$HOME/.gemini" \
+    "DeepSeek Harness|dsh|$HOME/.dsh" \
     "opencode|opencode|$HOME/.config/opencode" \
-    "goose|goose|$HOME/.config/goose" \
-    "Antigravity|agy|$HOME/.gemini/antigravity-cli"
+    "Cline|cline|$HOME/.cline" \
+    "Windsurf|windsurf|$HOME/.windsurf" \
+    "Devin Desktop|devin|$HOME/.config/devin" \
+    "Kiro|kiro|$HOME/.kiro" \
+    "Roo Code|roo|$HOME/.roo" \
+    "Zed|zed|$HOME/.config/zed" \
+    "Qwen Code|qwen|$HOME/.qwen" \
+    "Kilo Code|kilo|$HOME/.kilo" \
+    "Amp|amp|$HOME/.config/amp"
   do
     _label=${_row%%|*}
     _rest=${_row#*|}
     _cmd=${_rest%%|*}
     _dir=${_rest#*|}
-    _hit=0
-    if [ -n "$_dir" ] && [ -e "$_dir" ]; then
-      _hit=1
-    elif command -v "$_cmd" >/dev/null 2>&1; then
-      _hit=1
-    fi
-    if [ "$_hit" = 1 ]; then
-      say "  found  $_label"
-      _detect_any=1
+    if [ -e "$_dir" ] || command -v "$_cmd" >/dev/null 2>&1; then
+      say "found  $_label"
+      _any=1
     fi
   done
-  if [ "$_detect_any" = 0 ]; then
-    say "  none of the known agents were found on this machine."
-    say "  The skill and the instruction files are installed anyway, so the"
-    say "  next agent you install can read them."
+  if [ "$_any" = 0 ]; then
+    say "found  none, the standard directories are written anyway"
   fi
 }
 
-install_skill() {
+verify() {
   _root=$1
-  mkdir -p "$_root" || die "cannot create $_root"
-  rm -rf "$_root/origin"
-  cp -R "$SRC/skill/origin" "$_root/origin" || die "cannot copy the skill to $_root"
-  ok "$_root/origin"
+  _manifest=$2
+  [ -f "$_manifest" ] || die "the manifest is missing"
+  [ "$(sha256 "$_manifest")" = "$MANIFEST_SHA256" ] || die "the manifest does not match this installer"
+  _count=0
+  while read -r _hash _path; do
+    [ -n "${_hash:-}" ] || continue
+    _file="$_root/$_path"
+    [ -f "$_file" ] || die "$_path is missing from the download"
+    [ "$(sha256 "$_file")" = "$_hash" ] || die "$_path does not match the manifest"
+    _count=$((_count + 1))
+  done <"$_manifest"
+  [ "$_count" -gt 0 ] || die "the manifest lists no files"
 }
 
-install_file() {
-  _from=$1
-  _to=$2
-  if [ -e "$_to" ]; then
-    skip "$_to already exists, left unchanged"
-    return 0
+place() {
+  _parent=$1
+  _src=$2
+  _tmp="$_parent/.origin.new.$$"
+  _old="$_parent/.origin.old.$$"
+  mkdir -p "$_parent" || die "cannot create $_parent"
+  rm -rf "$_tmp"
+  cp -R "$_src" "$_tmp" || die "cannot copy the skill into $_parent"
+  if [ -e "$_parent/origin" ]; then
+    mv "$_parent/origin" "$_old" || { rm -rf "$_tmp"; die "cannot move the existing install aside"; }
   fi
-  cp "$_from" "$_to" || die "cannot write $_to"
-  ok "$_to"
-}
-
-version() {
-  if [ -f "$SRC/VERSION" ]; then
-    tr -d '\r\n' <"$SRC/VERSION"
-  else
-    printf '%s' "$VERSION_FALLBACK"
+  if ! mv "$_tmp" "$_parent/origin"; then
+    if [ -e "$_old" ]; then
+      mv "$_old" "$_parent/origin"
+    fi
+    die "cannot replace $_parent/origin"
   fi
+  rm -rf "$_old"
+  say "wrote  $_parent/origin"
 }
 
-say ""
-say "${BOLD}ORIGIN Framework${RESET}  ${DIM}six stages for AI agents${RESET}"
-say ""
+TMP=""
+cleanup() {
+  [ -z "$TMP" ] || rm -rf "$TMP"
+}
+trap cleanup EXIT HUP INT TERM
 
-step "Looking for agents"
-detect
-say ""
+if [ -n "${ORIGIN_SOURCE:-}" ]; then
+  SRC=$ORIGIN_SOURCE
+  [ -d "$SRC/skill/origin" ] || die "$ORIGIN_SOURCE does not hold skill/origin"
+  MANIFEST=$SRC/MANIFEST.sha256
+else
+  command -v tar >/dev/null 2>&1 || die "tar is required"
+  TMP=$(mktemp -d 2>/dev/null || mktemp -d -t origin) || die "cannot create a temporary directory"
+  fetch "https://github.com/$REPO/archive/refs/tags/$TAG.tar.gz" "$TMP/src.tar.gz" || die "cannot download the $TAG archive"
+  tar -xzf "$TMP/src.tar.gz" -C "$TMP" || die "cannot unpack the archive"
+  SRC=$(find "$TMP" -maxdepth 1 -type d -name "origin-framework-*" | head -n 1)
+  [ -n "$SRC" ] && [ -d "$SRC/skill/origin" ] || die "the archive does not contain skill/origin"
+  MANIFEST=$SRC/MANIFEST.sha256
+fi
+
+verify "$SRC/skill/origin" "$MANIFEST"
+
+say "ORIGIN $VERSION"
 
 if [ -z "$MODE" ]; then
   if [ "$ASSUME_YES" = 1 ]; then
     MODE="all"
   else
-    say "Install for:"
-    say "  [a] every agent, in your home directory"
-    say "  [p] one project"
-    _scope=$(ask "Answer a or p [a]:" "a")
+    detect
+    say ""
+    say "1  every agent, in the home directory"
+    say "2  one project"
+    _scope=$(ask "1 or 2 [1]:" "1")
     case "$_scope" in
-      a|A|all|All|ALL) MODE="all" ;;
-      p|P|project|Project) MODE="project" ;;
-      *) die "expected a or p" ;;
+      1|a|A|all) MODE="all" ;;
+      2|p|P|project) MODE="project" ;;
+      *) die "expected 1 or 2" ;;
     esac
   fi
 fi
 
-if [ "$MODE" = "project" ] && [ -z "$PROJECT" ]; then
-  say ""
-  say "Which project? Give the path to the directory that holds it."
-  PROJECT=$(ask "Project path [$HOME]:" "$HOME")
-fi
-
-fetch
-say ""
-step "Installing version $(version)"
-
 if [ "$MODE" = "all" ]; then
-  install_skill "$HOME/.agents/skills"
-  install_skill "$HOME/.claude/skills"
+  place "$HOME/.agents/skills" "$SRC/skill/origin"
+  place "$HOME/.claude/skills" "$SRC/skill/origin"
 else
+  if [ -z "$PROJECT" ]; then
+    PROJECT=$(ask "Project path [$HOME]:" "$HOME")
+  fi
   case "$PROJECT" in
     "~") PROJECT=$HOME ;;
     "~/"*) PROJECT=$HOME/${PROJECT#\~/} ;;
   esac
   [ -d "$PROJECT" ] || die "$PROJECT is not a directory"
   PROJECT=$(cd "$PROJECT" && pwd)
-  install_skill "$PROJECT/.agents/skills"
-  install_skill "$PROJECT/.claude/skills"
-  install_file "$SRC/AGENTS.md" "$PROJECT/AGENTS.md"
-  install_file "$SRC/CLAUDE.md" "$PROJECT/CLAUDE.md"
-  install_file "$SRC/GEMINI.md" "$PROJECT/GEMINI.md"
+  place "$PROJECT/.agents/skills" "$SRC/skill/origin"
+  place "$PROJECT/.claude/skills" "$SRC/skill/origin"
 fi
 
-say ""
-step "Done"
-if [ "$MODE" = "all" ]; then
-  say "  The skill is installed for every agent that reads a skills directory:"
-  say "  Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, opencode, goose and"
-  say "  Amp read ~/.agents/skills, and Claude Code reads ~/.claude/skills."
-else
-  say "  The skill and the instruction files are installed in $PROJECT."
-  say "  Commit AGENTS.md, CLAUDE.md and GEMINI.md so everyone on the project"
-  say "  gets the same instructions."
-fi
-say ""
-say "  Start: open your agent and type /origin, or ask it to use the origin skill."
-say ""
+say "done"

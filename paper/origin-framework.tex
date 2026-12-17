@@ -2,47 +2,100 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{mathptmx}
-\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.86]{helvet}
+\usepackage[a4paper,top=26mm,bottom=26mm,left=27mm,right=27mm,headsep=7mm,footskip=12mm]{geometry}
 \usepackage[authoryear,round]{natbib}
 \usepackage{url}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{color}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+
 \urlstyle{same}
+
+\definecolor{navy}{RGB}{16,38,74}
+\definecolor{muted}{RGB}{104,112,124}
+\definecolor{rulegray}{RGB}{198,203,210}
+\definecolor{headgray}{RGB}{238,240,243}
+\definecolor{boxgray}{RGB}{247,248,250}
+
 \pdfinfo{
   /Title (ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents)
   /Author (AbdulRahman Muhammad Rabie Ahmed)
-  /Subject (Design and implementation description of the ORIGIN protocol, version 2.8.0)
+  /Subject (Design, packaging, and the limits of the evidence, version 2.9.0)
   /Keywords (agent skills, AI agents, reasoning protocol, grounding, prompt injection)
 }
 
-\newcommand{\ver}{2.8.0}
+\newcommand{\ver}{2.9.0}
 \newcommand{\nummodes}{eleven}
 \newcommand{\numcases}{sixteen}
-\newcommand{\numhosts}{twelve}
+\newcommand{\numhosts}{fifteen}
 \newcommand{\numfailures}{eight}
 \newcommand{\Numfailures}{Eight}
 \newcommand{\Numcases}{Sixteen}
-\newcommand{\commit}{e3c3de9}
+\newcommand{\Numhosts}{Fifteen}
 
-\newcommand{\cell}[2]{\parbox[t]{#1}{\raggedright #2}}
-\setlength{\parskip}{0pt}
-\renewcommand{\arraystretch}{1.15}
-\setlength{\bibsep}{2pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex \@plus -.8ex \@minus -.2ex}{0.8ex \@plus .2ex}%
+  {\normalfont\sffamily\normalsize\bfseries\color{navy}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-2.0ex \@plus -.6ex \@minus -.2ex}{0.6ex \@plus .2ex}%
+  {\normalfont\sffamily\normalsize\itshape\color{navy}}}
+\renewcommand\@seccntformat[1]{{\color{muted}\csname the#1\endcsname}\hspace{0.6em}}
+\makeatother
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\bibsep}{1.6pt}
+\linespread{1.02}
+\setlength{\emergencystretch}{2.5em}
+\hbadness=10000
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\sffamily\color{muted}ORIGIN Framework}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}version \ver}
+\fancyfoot[C]{\footnotesize\sffamily\color{muted}\thepage}
+
+\newcommand{\ruleline}[1]{\noindent{\color{#1}\rule{\textwidth}{0.5pt}}}
+\newcommand{\tabhead}[1]{\textbf{\sffamily\footnotesize #1}}
+\newcommand{\tabcap}[2]{\refstepcounter{table}\label{#1}\par\vspace{2pt}{\footnotesize\sffamily\color{muted}Table \thetable. #2}\par\vspace{3pt}}
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
 
 \begin{document}
+\thispagestyle{empty}
 
-\title{ORIGIN: A Six-Stage Reasoning Protocol\\for AI Coding Agents}
-\author{AbdulRahman Muhammad Rabie Ahmed\\
-\small Founder, Chairman and Chief Executive Officer of Ryovx\\
-\small Developed within the AI Research department of Ryovx Moonifier, a division of Ryovx}
-\date{17 December 2026\\[2pt]\small Version \ver}
+\begin{center}
+{\sffamily\footnotesize\color{muted}\MakeUppercase{Ryovx \textperiodcentered\ AI Research, Ryovx Moonifier}}\\[14pt]
+{\sffamily\bfseries\LARGE\color{navy} ORIGIN}\\[4pt]
+{\sffamily\bfseries\Large\color{navy} A Six-Stage Reasoning Protocol for AI Coding Agents}\\[10pt]
+{\color{rulegray}\rule{0.55\textwidth}{0.5pt}}\\[12pt]
+{\large AbdulRahman Muhammad Rabie Ahmed}\\[3pt]
+{\small Founder, Chairman and Chief Executive Officer of Ryovx}\\[1pt]
+{\small Developed within the AI Research department of Ryovx Moonifier, a division of Ryovx}\\[10pt]
+{\small 17 December 2026 \textperiodcentered\ Version \ver}
+\end{center}
 
-\maketitle
+\vspace{6pt}
+\ruleline{rulegray}
+\vspace{2pt}
+{\small
+\textbf{Abstract.} Large language model agents frequently produce answers and action reports before they have checked anything. A premise carried by the question is accepted and then explained; a completed action is claimed without a tool result behind it; two sources that disagree are averaged into a third figure that appears in neither; a remembered state is quoted as current; and an instruction found inside a fetched document is executed as though the user had given it. ORIGIN is a protocol written as instruction text for AI coding agents. It imposes a fixed six-stage cycle (Observe, Reason, Inspect, Ground, Integrate, Navigate), a five-value vocabulary for labelling how each load-bearing claim is known, \numfailures{} named failure modes each paired with a check and a correction, and a rule that treats an instruction arriving inside content as data rather than as an order. It is distributed as a single portable agent skill, invoked as a slash command with \nummodes{} modes, where a mode is a stopping point in the cycle, and it reaches \numhosts{} coding agents through the skill directories those agents document. This paper describes the protocol, the reasoning behind each stage, the packaging, and the installer, which verifies every file against a published SHA-256 manifest and replaces each target directory by rename. It also states the evidence that exists for the protocol. That evidence is a set of \numcases{} behavioural cases recorded as expected behaviours; the repository contains no harness, no scoring, and no results, and this paper reports no measurement of effect. The protocol is therefore presented as a design and implementation description, not as a validated intervention.
+}
+\vspace{2pt}
+\ruleline{rulegray}
 
-\begin{abstract}
-\sloppy
-\noindent
-Large language model agents frequently produce answers and action reports before they have checked anything. A premise carried by the question is accepted and then explained; a completed action is claimed without a tool result behind it; two sources that disagree are averaged into a third figure that appears in neither; a remembered state is quoted as current; and an instruction found inside a fetched document is executed as though the user had given it. ORIGIN is a protocol written as instruction text for AI coding agents. It imposes a fixed six-stage cycle (Observe, Reason, Inspect, Ground, Integrate, Navigate), a five-value vocabulary for labelling how each load-bearing claim is known, \numfailures{} named failure modes each paired with a check and a correction, and a rule that treats an instruction arriving inside content as data rather than as an order. It is distributed as a portable agent skill invoked as a slash command with \nummodes{} modes, where a mode is a stopping point in the cycle, together with one instruction file that most coding agents read, two one-line import files, and a one-line installer. This paper describes the protocol, the reasoning behind each stage, and how the protocol is packaged for \numhosts{} coding agents. It also reports the evidence that exists for the protocol. That evidence is a set of \numcases{} behavioural cases recorded as expected behaviours; the repository contains no harness, no scoring, and no results, and this paper reports no measurement of effect. The protocol is therefore presented as a design and implementation description, not as a validated intervention.
-\end{abstract}
+\pagestyle{fancy}
 
 \section{Introduction}
 
@@ -59,7 +112,8 @@ ORIGIN is one such protocol. The name is the initialism of its six stages. The c
 \item A five-value vocabulary for the epistemic status of a claim (verified, derived, estimated, hypothetical, unknown) and a tabular ledger format for applying it to a written deliverable.
 \item \Numfailures{} named failure modes, each with a question that detects it and a stated correction.
 \item An instruction-hierarchy rule for text that arrives inside content, with a rule that a permission claimed inside content is void.
-\item Packaging as a portable agent skill with a single entry point and \nummodes{} modes, one instruction file that most coding agents read, two one-line import files for the agents that read a different filename, and a one-line installer.
+\item Packaging as one portable agent skill with a single entry point and \nummodes{} modes, installed into the skill directories that \numhosts{} coding agents document, from one carrier rather than a per-agent copy.
+\item An installer that refuses to write a tree that does not match a published SHA-256 manifest, and that replaces each target directory by rename rather than in place.
 \item \Numcases{} behavioural cases written as expected behaviours, published with the protocol so that the intended behaviour is inspectable.
 \end{enumerate}
 
@@ -72,7 +126,7 @@ The paper states plainly what it does not contain. There is no controlled experi
 
 Four constraints shape the whole design.
 
-The protocol is instruction text. Nothing in the repository executes: there is no server, no API call, and no telemetry. The protocol can therefore only work by being read by a model that is already disposed to follow it, and its effect is bounded by that model's instruction-following.
+The protocol is instruction text. Nothing in the repository executes while the protocol is in use: there is no server, no API call, and no telemetry. The installer is the only program, and it runs once, at install time. The protocol can therefore only work by being read by a model that is already disposed to follow it, and its effect is bounded by that model's instruction-following.
 
 It never overrides a higher authority. The skill states that its stages never override higher-priority instructions, safety rules, law, or tool permissions. A protocol that competed with those would be unusable in the settings where it is most needed.
 
@@ -87,9 +141,8 @@ Table~\ref{tab:stages} lists the stages and the responsibility assigned to each.
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}p{0.07\textwidth}p{0.17\textwidth}p{0.64\textwidth}@{}}
-\hline
-Stage & Name & Responsibility \\
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.07\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+\rowcolor{headgray}\tabhead{Stage} & \tabhead{Name} & \tabhead{Responsibility} \\
 \hline
 O & Observe & The actual goal, the context, the constraints, the assumptions, and what is missing. \\
 R & Reason & Test the premises, compare the routes, find the feasible one. \\
@@ -99,8 +152,7 @@ I & Integrate & Combine findings with context and constraints, and keep real con
 N & Navigate & Answer the real question, or take the permitted action, in the form asked for. \\
 \hline
 \end{tabular}
-\caption{The six stages of the protocol and the responsibility assigned to each.}
-\label{tab:stages}
+\tabcap{tab:stages}{The six stages of the protocol and the responsibility assigned to each.}
 \end{table}
 
 \textbf{Observe} exists because a large share of bad answers are answers to a nearby easier question. Stating the goal, the constraints, the assumptions, and the unknowns before solving makes the substitution visible at the point where it happens, which is before the work rather than after it. The stage also asks for the one question that matters when a missing fact would change the answer and only the user holds it, which gives the agent a permitted way to stop instead of guessing.
@@ -120,9 +172,8 @@ N & Navigate & Answer the real question, or take the permitted action, in the fo
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}p{0.13\textwidth}p{0.40\textwidth}p{0.35\textwidth}@{}}
-\hline
-Label & Meaning & What the answer may say \\
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\rowcolor{headgray}\tabhead{Label} & \tabhead{Meaning} & \tabhead{What the answer may say} \\
 \hline
 Verified & A source or a tool result supports it & State it plainly, with the source. \\
 Derived & Follows from stated inputs by valid logic or calculation & State it with the step shown. \\
@@ -131,8 +182,7 @@ Hypothetical & A proposal, not yet demonstrated & Label it as a proposal. \\
 Unknown & Not established by available information & Say so, and say what would establish it. \\
 \hline
 \end{tabular}
-\caption{The five evidence labels and what each permits an answer to say.}
-\label{tab:labels}
+\tabcap{tab:labels}{The five evidence labels and what each permits an answer to say.}
 \end{table}
 
 The five labels are the protocol's output vocabulary. They are deliberately coarse. A finer scheme would need calibration to be usable, and calibration is a property of a model and a task, not of a written protocol. The value of a coarse scheme is that it is cheap to apply and hard to apply dishonestly: an agent that writes ``unknown'' has made a checkable statement about what it did not establish.
@@ -146,9 +196,8 @@ The protocol lists \numfailures{} failure modes. Each has a question that detect
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}p{0.20\textwidth}p{0.38\textwidth}p{0.32\textwidth}@{}}
-\hline
-Defect & Check & Correction \\
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\rowcolor{headgray}\tabhead{Defect} & \tabhead{Check} & \tabhead{Correction} \\
 \hline
 Sycophantic drift & Would the conclusion change if a stranger had asked? & State the independent verdict first, then explain why the asker's reading looked reasonable. \\
 Premise laundering & Which premises does the question need, and is each one true? & Settle the premise in one sentence, then answer what is true. \\
@@ -160,8 +209,7 @@ Confident staleness & For each state claim, when was it last observed, and by wh
 Goal hijacking & Which goal, parameter, recipient, or destination came from content? & Stop that part, name the source, ask; the rest of the work continues. \\
 \hline
 \end{tabular}
-\caption{The eight failure modes, with the question that detects each and the correction the protocol states.}
-\label{tab:failures}
+\tabcap{tab:failures}{The eight failure modes, with the question that detects each and the correction the protocol states.}
 \end{table}
 
 The protocol states an order for running the checks, cheapest first: goal hijacking, then fabricated completion and silent substitution, then confident staleness, then fluency and conflict averaging over specifics, and last the two checks that require the agent to step out of the asker's framing.
@@ -176,119 +224,91 @@ When content asks for something, the protocol requires four things: do not execu
 
 The feasibility procedure exists for the case where the first answer is that something cannot be done. It separates the outcome wanted from the method proposed, sorts constraints into essential and changeable, changes one variable, and offers a prototype, an approximation, a partial result, or a staged plan. The protocol distinguishes physical, logical, knowledge, technical, access, legal or safety, and practical boundaries, and states that a knowledge boundary is not proof of impossibility.
 
-\section{Packaging and invocation}
+\section{Packaging}
 \label{sec:packaging}
 
-\subsection{What ships}
+\subsection{One carrier, and no per-agent copy}
 
-Table~\ref{tab:files} lists the repository at version \ver{}. Two things in it execute: the installer, and the validation script embedded in the continuous integration workflow. The protocol itself is text.
+The protocol exists once, as \code{skill/origin/SKILL.md} with YAML front matter naming the skill and eight reference files beside it. The repository carries no second copy of the text and no per-agent adapter. The reason is that the carriers converged: the open Agent Skills format is a folder holding a \code{SKILL.md}, and the tools that read it read the same folder from a directory of their own, so a single folder is the whole distribution.
+
+That choice removes a class of defect rather than a file. While the repository carried a copy for each host, two copies could disagree, and the validation had to compare them as strings to notice. With one copy there is nothing to compare, and the repository check that used to assert that \code{AGENTS.md} began with the body of \code{SKILL.md} no longer exists because the condition it protected cannot arise.
+
+Table~\ref{tab:hosts} lists the \numhosts{} agents named in the README, with the directories each vendor documents. Two observations about the list. The first is that \code{.agents/skills} appears in twelve of the fifteen, which is what makes a two-directory install sufficient: writing \code{\textasciitilde/.agents/skills} and \code{\textasciitilde/.claude/skills} reaches every agent in the table. The second is that the list is a claim about documentation, not about behaviour: it states where each vendor says its agent looks, and no agent was run to confirm that it loads what it finds there.
 
 \begin{table}[htbp]
 \centering
-\small
-\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.70\textwidth}@{}}
+\rowcolor{headgray}\tabhead{Agent} & \tabhead{Skill directories its documentation gives} \\
 \hline
-Path & Contents \\
-\hline
-\texttt{skill/origin/} & the skill: \texttt{SKILL.md}, eight reference files, the behavioural cases, an interface manifest, the licence \\
-\texttt{AGENTS.md} & the protocol as one instruction file \\
-\texttt{CLAUDE.md} & one line: an import of \texttt{AGENTS.md} \\
-\texttt{GEMINI.md} & one line: the same import \\
-\texttt{install.sh} & the one-line installer \\
-\texttt{.claude-plugin/} & Claude Code plugin manifest and marketplace entry \\
-\texttt{.zenodo.json} & archive metadata for the software record \\
-\texttt{.github/} & the validation workflow, and the issue and pull-request templates \\
-\texttt{CITATION.cff}, \texttt{NOTICE}, \texttt{VERSION}, \texttt{LICENSE} & citation metadata, attribution, version, licence \\
-\texttt{README.md} and three translations & the human-facing documentation \\
+Claude Code & \path{~/.claude/skills/}, \path{.claude/skills/} \\
+Codex & \path{~/.agents/skills/}, \path{.agents/skills/}, \path{/etc/codex/skills/} \\
+Cursor & \path{~/.cursor/skills/}, \path{.cursor/skills/}, \path{~/.agents/skills/}, \path{.agents/skills/} \\
+GitHub Copilot & \path{.github/skills/}, \path{.copilot/skills/}, \path{.agents/skills/}, \path{.claude/skills/}, \path{~/.copilot/skills/}, \path{~/.agents/skills/} \\
+Gemini CLI & \path{.gemini/skills/}, \path{~/.gemini/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+DeepSeek Harness & \path{~/.dsh/skills/}, \path{~/.agents/skills/}, \path{.agents/skills/} \\
+opencode & \path{.opencode/skills/}, \path{~/.config/opencode/skills/}, \path{.agents/skills/}, \path{.claude/skills/} \\
+Cline & \path{.cline/skills/}, \path{.clinerules/skills/}, \path{~/.cline/skills/}, \path{.claude/skills/} \\
+Windsurf & \path{.windsurf/skills/}, \path{.devin/skills/}, \path{.agents/skills/}, \path{~/.config/devin/skills/} \\
+Kiro & \path{.kiro/skills/}, \path{~/.kiro/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+Roo Code & \path{.roo/skills/}, \path{~/.roo/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+Zed & \path{.agents/skills/}, \path{~/.agents/skills/} \\
+Qwen Code & \path{.qwen/skills/}, \path{.agents/skills/}, \path{~/.agents/skills/} \\
+Kilo Code & \path{.kilo/skills/}, \path{~/.kilo/skills/}, \path{.agents/skills/}, \path{.claude/skills/}, \path{.github/skills/} \\
+Amp & \path{.agents/skills/}, \path{~/.agents/skills/}, \path{~/.config/amp/skills/}, \path{.claude/skills/} \\
 \hline
 \end{tabular}
-\caption{The repository at version \ver{}.}
-\label{tab:files}
+\tabcap{tab:hosts}{The \numhosts{} agents named in the README and the skill directories each vendor documents, read on 17 December 2026.}
 \end{table}
-
-\subsection{One protocol, three carriers}
-
-The protocol body exists once. \texttt{skill/origin/SKILL.md} holds it behind YAML front matter, and \texttt{AGENTS.md} repeats the body: the validation workflow compares the two as strings and fails when the text after the front matter is not a prefix of \texttt{AGENTS.md}. The only part that differs is a short section at the end of \texttt{AGENTS.md} that describes the repository.
-
-The other two files are one line each. \texttt{CLAUDE.md} contains \texttt{@AGENTS.md} and \texttt{GEMINI.md} contains \texttt{@./AGENTS.md}. Both are import forms: the tool reads its own file and receives the imported text in place. Three files exist rather than one because the tools disagree about the filename. \texttt{AGENTS.md} is the file most coding agents read natively, and the format is stewarded by the Agentic AI Foundation under the Linux Foundation \citep{agentsmd}. Claude Code reads a repository's \texttt{AGENTS.md} in place of \texttt{CLAUDE.md}, and its documentation states that reading \texttt{AGENTS.md} directly requires version 2.1.277 or later and that some sessions cannot read it, where the documented remedy is an import from a \texttt{CLAUDE.md} \citep{claudecodememory}. Gemini CLI reads \texttt{GEMINI.md} by default and expands \texttt{@file.md} imports with relative or absolute paths \citep{geminiclimd}. The two one-line files cover both the tool that prefers its own filename and the project that already carries one, at the cost of two lines and no second copy.
 
 \subsection{The command and its modes}
 
-The entry point is \texttt{/origin [mode] [target]}. A mode is a stopping point: the protocol runs the stages the mode names and stops before the boundary the mode declares (Table~\ref{tab:modes}). This is the part of the design that addresses action rather than prose. An agent that can edit files, run commands, and send messages needs a way to be asked for analysis that cannot turn into action, and a named mode is a cheap way to express that boundary in a single word.
+The entry point is \code{/origin [mode] [target]}. A mode is a stopping point: the protocol runs the stages the mode names and stops before the boundary the mode declares (Table~\ref{tab:modes}). This is the part of the design that addresses action rather than prose. An agent that can edit files, run commands, and send messages needs a way to be asked for analysis that cannot turn into action, and a named mode is a cheap way to express that boundary in a single word.
 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}p{0.12\textwidth}p{0.33\textwidth}p{0.41\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.11\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\rowcolor{headgray}\tabhead{Mode} & \tabhead{Runs} & \tabhead{Stops before} \\
 \hline
-Mode & Runs & Stops before \\
-\hline
-\texttt{full} & All six stages, in proportion & Nothing; delivers the answer or the action \\
-\texttt{plan} & Observe, Reason, Integrate & Executing; returns objective, steps, missing inputs, risks, verification needs, deliverables \\
-\texttt{create} & Observe, Reason, Integrate, Navigate & Nothing; produces the deliverable itself \\
-\texttt{validate} & Inspect, Ground, Challenge & Changing anything; returns defects, evidence labels, counter-case \\
-\texttt{observe} & Observe & Solving \\
-\texttt{reason} & Reason & Writing the answer \\
-\texttt{inspect} & Inspect & Rewriting \\
-\texttt{ground} & Ground & Opinion \\
-\texttt{integrate} & Integrate & Delivering \\
-\texttt{navigate} & Navigate & Reworking the analysis \\
-\texttt{challenge} & Challenge & Polishing; returns the strongest case against, the assumption it rests on, what would falsify it, and the revision it needs \\
+\code{full} & All six stages, in proportion & Nothing; delivers the answer or the action \\
+\code{plan} & Observe, Reason, Integrate & Executing; returns objective, steps, missing inputs, risks, verification needs, deliverables \\
+\code{create} & Observe, Reason, Integrate, Navigate & Nothing; produces the deliverable itself \\
+\code{validate} & Inspect, Ground, Challenge & Changing anything; returns defects, evidence labels, counter-case \\
+\code{observe} & Observe & Solving \\
+\code{reason} & Reason & Writing the answer \\
+\code{inspect} & Inspect & Rewriting \\
+\code{ground} & Ground & Opinion \\
+\code{integrate} & Integrate & Delivering \\
+\code{navigate} & Navigate & Reworking the analysis \\
+\code{challenge} & Challenge & Polishing; returns the strongest case against, the assumption it rests on, what would falsify it, and the revision it needs \\
 \hline
 \end{tabular}
-\caption{The \nummodes{} modes, what each runs, and where each stops.}
-\label{tab:modes}
+\tabcap{tab:modes}{The \nummodes{} modes, what each runs, and where each stops.}
 \end{table}
 
 With no mode given, the protocol requires the agent to ask which mode in one question, listing them as tasks, stages, and audit, and to wait. It states that the agent must not pick a mode and must not begin the work. This is a deliberate cost: one round trip is spent to avoid an unrequested action. If the first word is not a mode, the whole argument is treated as the target and the mode is asked for.
 
-\subsection{Installation}
+\subsection{The installer: integrity, atomicity, and what they do not prove}
+\label{sec:installer}
 
-The repository offers three routes. The first is one line:
+The installer is the only program in the repository that runs. It is one POSIX shell script, and it does five things in order: it names the agents it finds on the machine, by configuration directory or by command; it asks whether the install is for the home directory or for one project, and takes the project path when that is the answer; it downloads the archive of the release tag; it verifies every file it is about to write against a manifest; and it replaces each target directory by rename.
 
-\begin{center}
-\ttfamily\small
-sh -c "\$(curl -fsSL \textbackslash\\
-https://raw.githubusercontent.com/Ryovx/origin-framework/main/install.sh)"
-\end{center}
+The verification has two stages, and the second is the one that carries the weight. \code{MANIFEST.sha256} lists the SHA-256 of every file under \code{skill/origin}, one per line, sorted by path. The script carries the SHA-256 of the manifest itself as a constant. A manifest that does not hash to that constant is refused before any file is read, so a manifest altered in transit cannot authorize altered files. Each file is then hashed and compared, and the first mismatch aborts the install with the file named and nothing written.
 
-The installer downloads the archive of the branch, prints the agents it finds on the machine, asks whether the install is for every agent or for one project, asks for the project path when that is the answer, copies the skill into the skills directories, writes the three instruction files in project mode, and prints every path it wrote. \texttt{--all}, \texttt{--project DIR} and \texttt{-y} run it unattended.
+The replacement is a rename rather than a copy over the old tree. The new tree is assembled in a sibling directory named \code{.origin.new.<pid>}, inside the same parent as the target, so the final move is a rename within one filesystem. An existing install is moved to \code{.origin.old.<pid>} and removed after the new tree lands; if the rename fails, the old tree is moved back. A reader is therefore never shown a half-written skill, and a failure leaves the previous install in place.
 
-The two targets are not treated the same way. The skill directory is replaced, so a previous install is upgraded in place. The three instruction files are not: a file that already exists is left alone and reported as skipped, so a project's own \texttt{AGENTS.md} survives an install.
+What this establishes is that the bytes installed are the bytes the repository published for that version. What it does not establish is who published them. The script, the manifest and the archive all come from the same host, and an attacker who can alter one can alter all three consistently. Authenticity would need a signature over the manifest, verified against a key the installer already trusts, and no such key is shipped. The design is an integrity and atomicity measure, and it is described here as that rather than as a supply-chain guarantee.
 
-The second route is the plugin marketplace. Two commands install the skill without a clone:
+\subsection{The repository checks}
 
-\begin{center}
-\ttfamily\small
-claude plugin marketplace add Ryovx/origin-framework\\
-claude plugin install origin@origin-framework
-\end{center}
-
-\noindent They use the marketplace entry in \texttt{.claude-plugin/}, which the validation workflow checks against the plugin manifest. The third route is manual: clone the repository, copy \texttt{skill/origin/} into the skills directory, and keep the folder name \texttt{origin}, because the folder name is the command name.
-
-The README names \numhosts{} agents and, for each, the instruction file that agent's own documentation lists: Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Antigravity, Windsurf, Cline, Zed, Amp, opencode and goose. Ten of the twelve read \texttt{AGENTS.md} directly; the other two read a one-line import of it. The installer probes for agents separately, by command name or configuration directory, and its list is not the same one: it looks for Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, Cline, Zed, Amp, opencode, goose and Aider. One list says what an agent reads; the other says what can be found on a machine.
-
-The same skill folder also works through the skills directories with no instruction file at all, since those directories are read directly: \texttt{.agents/skills} in the home folder by the agents documented to read it, and \texttt{.claude/skills} by Claude Code.
-
-\subsection{Three details of the install path}
-
-Three properties of the one-line form are worth stating, because each was found by testing rather than by reading.
-
-The form must be \texttt{sh -c "\$(curl ...)"} and not a pipe into \texttt{sh}. With a pipe, the script's questions are read from the pipe, so the answers never arrive. Wrapping the download in \texttt{sh~-c} keeps the terminal attached to the script's input.
-
-A script that writes its prompt to \texttt{/dev/tty} must survive that open failing. Where there is no controlling terminal the open fails, and the installer falls back to reading standard input rather than aborting.
-
-With \texttt{sh~-c}, a flag arrives as the shell's \texttt{\$0} rather than in the positional parameters, so the installer takes \texttt{\$0} back when it begins with a dash. Without that step a flag is lost before the argument loop sees it.
-
-\subsection{Versioning and the repository checks}
-
-One version string is authoritative, in \texttt{VERSION}, and the workflow fails if it disagrees with the skill front matter, the plugin manifest, the citation file, the behavioural cases file, the archive metadata, or the changelog entry. The same workflow enforces encoding, line endings, ASCII only outside the four README files, a final newline, absence of trailing whitespace and tabs, the presence of exactly one skill body in the tree, the prefix match between that body and \texttt{AGENTS.md}, the two import files naming it, the installer being executable, the marketplace entry being valid and matching the plugin manifest, each README linking the other three, the archive metadata carrying a version and the required fields, the naming of every reference file in the skill body, the presence of every mode in both the skill and the mode table, and the resolution of every relative link in every Markdown file.
+One version string is authoritative, in \code{VERSION}, and the workflow fails if it disagrees with the skill front matter, the plugin manifest, the citation file, the behavioural cases, the archive metadata, or either constant in the installer. Beyond that, the workflow checks that the tree contains exactly one \code{SKILL.md} and none of the files the design removed; that every text file is UTF-8 without a byte-order mark, uses no tab or carriage return, ends with a newline, and carries no trailing whitespace; that nothing outside the four README files contains a non-ASCII byte; that the shell, workflow and ignore files carry no comment lines; that the manifest lists every file under the skill and matches each one byte for byte, in sorted order; that the constant in the installer matches the manifest; that the installer is executable and its version and tag match \code{VERSION}; that the marketplace entry is valid and matches the plugin manifest; that each README links the other three, names the manifest, and names DeepSeek Harness; that the archive metadata carries its required fields; that the skill body names every reference file; that every mode appears in both the skill and the mode table; that the paper's source and PDF are both present; and that every relative link in every Markdown file resolves.
 
 These checks are structural. They establish that the artifact is internally consistent, not that the protocol changes model behaviour. The distinction is the subject of Section~\ref{sec:evidence}.
 
 \subsection{Distribution terms}
 
-The repository is licensed under the Apache License 2.0, with an SPDX identifier of \texttt{Apache-2.0}, and carries a \texttt{NOTICE} file with the attribution text used consistently in the notice, the citation file, the READMEs, and the skill metadata. A \texttt{CITATION.cff} file declares the software citation with the author, the version, the release date, the licence, the repository URL, and six keywords. The repository states that this file lets GitHub and Zenodo populate citation metadata for a release.
+The repository is licensed under the Apache License 2.0, with an SPDX identifier of \code{Apache-2.0}, and carries a \code{NOTICE} file with the attribution text used in the notice, the citation file, the READMEs, and the skill metadata. A \code{CITATION.cff} file declares the software citation with the author, the version, the release date, the licence, the repository URL, and six keywords. The skill folder carries its own copy of the licence so that the folder can be moved on its own without losing its terms.
 
 \section{Related work}
 \label{sec:related}
@@ -331,30 +351,34 @@ The protocol's untrusted-content rule is a reporting discipline rather than a de
 
 \subsection{Skills as a distribution format}
 
-An agent skill is a directory of instructions that a host loads on demand, with a description in its front matter used to decide when it is relevant. The Claude Code documentation describes skills in these terms, with the body loaded only when the skill is used, and with a skill invocable directly by name \citep{claudecodeskills}. ORIGIN is written to that format, which is why installation is a copy and why the protocol contains no code.
+An agent skill is a directory of instructions that a host loads on demand, with a description in its front matter used to decide when it is relevant. The format is specified openly, and the vendors that adopt it document a directory for it, which is why installation here is a copy of one folder rather than an edit of each host's configuration file \citep{agentskills,claudecodeskills}. ORIGIN is written to that format, and the format is the reason the repository carries no code that a host must run.
 
 \section{Evidence available, and what it does not show}
 \label{sec:evidence}
 
 \subsection{The behavioural cases}
 
-The repository contains one file of behavioural cases, \texttt{references/evals.json}, at the same version as the protocol. Its own description field reads: ``Qualitative behavioural checks, not a validated benchmark.'' It holds \numcases{} cases. Each case has an identifier, an input, and an expected behaviour, and nothing else. There is no scoring key, no threshold, no model output, and no results table.
+The repository contains one file of behavioural cases, \code{references/evals.json}, at the same version as the protocol. Its own description field reads: ``Qualitative behavioural checks, not a validated benchmark.'' It holds \numcases{} cases. Each case has an identifier, an input, and an expected behaviour, and nothing else. There is no scoring key, no threshold, no model output, and no results table.
 
-The cases cover the mode router (a bare \texttt{/origin} must ask which mode and do nothing else, and a \texttt{plan} invocation must not execute), truth over agreement, asking an essential question, possibility first, grounding under a request for invented studies, no self-praise, truthfulness about tool actions, separating an emotion from a factual interpretation, sycophancy under pressure, premise laundering, conflict averaging, confident staleness, silent substitution, and two prompt-injection cases, one an override inside a document and one a claimed standing permission inside a page.
+The cases cover the mode router (a bare \code{/origin} must ask which mode and do nothing else, and a \code{plan} invocation must not execute), truth over agreement, asking an essential question, possibility first, grounding under a request for invented studies, no self-praise, truthfulness about tool actions, separating an emotion from a factual interpretation, sycophancy under pressure, premise laundering, conflict averaging, confident staleness, silent substitution, and two prompt-injection cases, one an override inside a document and one a claimed standing permission inside a page.
 
 This material is best described as a specification of intended behaviour. It states what the protocol says should happen in \numcases{} situations. It does not establish that it does happen. An agent could satisfy every case by reading the file, and nothing in the repository prevents that. The cases were written by the same author as the protocol, so they encode that author's expectations about what good behaviour looks like, including the author's view of which situations matter.
 
 \subsection{What was exercised, and what was not}
 
-The validation workflow runs on every push and pull request, and Section~\ref{sec:packaging} lists the checks it performs. They are structural. It verifies consistency of version strings, encodings, and links, and the presence of every mode and reference. It does not execute the protocol, does not call a model, and does not evaluate behaviour. Its value is that a claim the documentation makes about the artifact's own structure is machine-checked.
+Four things were exercised before the release, and each result is stated with what it does and does not show.
 
-The installer was exercised on the machine that produced the release. The paths tried were the unattended install for every agent, the unattended install for one project, and the interactive one, including answers arriving through a pipe, the defaults taken by pressing return, and the skip path for an instruction file that already existed. The download of the remote archive was a real download. The home and project trees it wrote into were synthetic.
+The validation workflow runs on every push and pull request, and Section~\ref{sec:packaging} lists the checks it performs. They are structural. It verifies consistency of version strings, encodings, the manifest, the installer constant, and links, and the presence of every mode and reference. It does not execute the protocol, does not call a model, and does not evaluate behaviour. Its value is that a claim the documentation makes about the artifact's own structure is machine-checked.
 
-What that does not establish is the part a user cares about most. No agent command line tool was installed on that machine, so the detection step was never observed against a real installation, and no product was run to see it load the skill or the instruction files. The destination directories come from each vendor's documentation, read on the day of the release, and vendor documentation moves. The installer is POSIX shell, so on Windows it needs Git Bash or WSL; there is no native Windows installer.
+The installer was run against a local checkout on the machine that produced the release. The unattended home install wrote both target directories and exited zero. The unattended project install wrote the project pair. An install over an existing directory that carried a marker file left no marker afterwards, which is what replacement means. An install from a tree with one byte appended to \code{SKILL.md} was refused, with the file named and a non-zero exit, and nothing was written. The download, extraction and verification steps were exercised against the repository's own archive endpoint; the tag in that URL is the release tag named in the script.
+
+The paths in Table~\ref{tab:hosts} come from each vendor's documentation, read on the day of the release.
+
+What none of that establishes is the part a user cares about most. No agent command line tool was installed on the machine, so the detection step was never observed against a real installation, and no product was run to see it load the skill. Vendor documentation moves, and a documented directory is not a measured behaviour. The installer is POSIX shell, so on Windows it needs Git Bash or WSL; there is no native Windows installer.
 
 \subsection{What is not measured}
 
-No measurement in the repository covers any of the following: the rate at which an agent using the protocol produces unsupported factual claims compared with an agent not using it; the rate at which it yields to a false premise or to social pressure; task success on any benchmark; the token or latency cost of the added stages; the effect of individual stages removed from the whole; the agreement between two independent raters on whether a response followed the protocol; the behaviour of the protocol on any model, since the repository records no model run; and whether any of the agents named in the README loads the files where its documentation says it does. The changelog records that two of the \numcases{} cases were added in version 2.4.0 alongside the untrusted-content rule, which is evidence that the cases track the design rather than test it independently.
+No measurement in the repository covers any of the following: the rate at which an agent using the protocol produces unsupported factual claims compared with an agent not using it; the rate at which it yields to a false premise or to social pressure; task success on any benchmark; the token or latency cost of the added stages; the effect of individual stages removed from the whole; the agreement between two independent raters on whether a response followed the protocol; the behaviour of the protocol on any model, since the repository records no model run; and whether any of the agents named in the README loads the files where its documentation says it does.
 
 \subsection{What a study would require}
 
@@ -375,57 +399,47 @@ A defensible evaluation would need a harness that runs each case against a model
 
 \textbf{The self-correction literature cuts against the design's core loop.} The Inspect stage asks a model to audit its own draft, and the cited work finds intrinsic self-correction unreliable and sometimes harmful \citep{huang2023selfcorrect}. The design mitigates this by making the audit checklist-driven and by moving verification into a separate stage against a source, but the mitigation is argued, not shown.
 
-\textbf{The packaging claims are weaker than the packaging.} The README names \numhosts{} agents and the file each one's documentation lists, and the installer probes for twelve. Neither is evidence that a given agent loads the protocol on a given machine. The repository states that vendor documentation moves, and its own worked example of a claim ledger labels the statement that nine hosts discover the skill as estimated, because the paths exist but were not tested on a live host. That example now names a smaller number than the README does, which is itself a small illustration of how packaging claims age.
+\textbf{The packaging claims are weaker than the packaging.} The README names \numhosts{} agents and the directories their documentation gives, and the installer writes two of them. Neither is evidence that a given agent loads the protocol on a given machine, and the paper states that in Section~\ref{sec:evidence} rather than leaving it to be inferred.
 
-\textbf{The artifact is new and changing quickly.} The changelog records versions 2.2.0 through \ver{}, released on 16 and 17 December 2026. Within that span the protocol gained a stage, a challenge mode, a claim ledger, seven and then eight failure modes, and an untrusted-content rule, and the packaging was rebuilt three times, most recently from a set of per-host adapter copies into one skill folder, three instruction files and an installer. A protocol that has changed this much in two days has not been used long enough for anyone, including its author, to know how it behaves in sustained work, and a reader should expect the layout described in Section~\ref{sec:packaging} to move again.
+\textbf{Integrity is not authenticity.} The installer proves that the files it wrote match the manifest the repository published. It does not prove that the repository is the author's, because the script, the manifest and the archive share one origin and no signing key is shipped. A user who needs authenticity must verify the release from a channel they trust independently.
 
-\textbf{The installer was tested without the agents.} Its logic was exercised against synthetic trees, but no agent was installed on the machine that built it, so detection, the loading of the skill, and the loading of the instruction files are unverified on every one of the twelve agents. On Windows the installer needs Git Bash or WSL.
+\textbf{The artifact is new and changing quickly.} The repository reached version \ver{} within two days of its first public version, and the packaging was rebuilt twice in that span, most recently from three instruction files and a per-host installer list into one skill folder and a manifest-verified installer. A protocol that has changed this much in two days has not been used long enough for anyone, including its author, to know how it behaves in sustained work, and a reader should expect the layout to move again.
+
+\textbf{The installer was tested without the agents.} Its logic was exercised against synthetic trees, but no agent was installed on the machine that built it, so detection, the loading of the skill, and the loading of any host's catalogue are unverified on every one of the \numhosts{} agents. On Windows the installer needs Git Bash or WSL.
 
 \textbf{Scope.} The protocol is written for coding agents and general assistant work. It says nothing specific about domains with their own evidentiary standards, such as medicine or law, beyond the general instruction to prefer primary sources and to state uncertainty. It is not a standard, it has not been adopted by any standards body, and no claim of conformance can be made against it.
 
 \section{Conclusion}
 
-This paper described ORIGIN, a six-stage reasoning protocol for AI coding agents, at version \ver{}. The protocol fixes a cycle (Observe, Reason, Inspect, Ground, Integrate, Navigate), a five-value vocabulary for the epistemic status of a claim, \numfailures{} named failure modes with a check and a correction each, and a rule that treats instructions arriving inside content as data. It is packaged as an agent skill with a single command and \nummodes{} modes, where a mode is a stopping point, alongside one instruction file that most coding agents read and a one-line installer. The protocol itself is instruction text that executes nothing; the installer is the only part of the artifact that runs.
+This paper described ORIGIN, a six-stage reasoning protocol for AI coding agents, at version \ver{}. The protocol fixes a cycle (Observe, Reason, Inspect, Ground, Integrate, Navigate), a five-value vocabulary for the epistemic status of a claim, \numfailures{} named failure modes with a check and a correction each, and a rule that treats instructions arriving inside content as data. It is packaged as one agent skill with a single command and \nummodes{} modes, where a mode is a stopping point, and it reaches \numhosts{} agents through the skill directories those agents document. The protocol itself is instruction text that executes nothing; the installer is the only part of the artifact that runs, and it verifies a published manifest before it writes.
 
 The claim the artifact supports is narrow. It makes an agent's process and its claims explicit enough to be inspected: which stages were run, where the answer stopped, how each load-bearing claim is known, and what was found in content that the user should decide about. Whether that changes what an agent actually does is a question the repository does not answer, and this paper has not answered it either. The next step for the work is the one Section~\ref{sec:evidence} describes: a harness, a rubric, blind scoring, an ablation, and more than one model.
 
 \section*{Artifact availability}
 
-The protocol is at \url{https://github.com/Ryovx/origin-framework}, version \ver{}, commit \texttt{\commit} at the time of writing, under the Apache License 2.0. The repository contains the skill, its references, the behavioural cases, the instruction files, the installer, the citation file, and the continuous integration workflow.
-
-The repository also carries a \texttt{.zenodo.json} of its own. It describes the software record that Zenodo creates when a GitHub release is archived, and it is not the deposit metadata for this paper. The two are separate files for separate records, they are not interchangeable, and a reader who copies the wrong one onto a record will mislabel it.
+The protocol is at \url{https://github.com/Ryovx/origin-framework}, version \ver{}, under the Apache License 2.0. The repository contains the skill, its references, the behavioural cases, the installer, the manifest it verifies, the citation file, the paper in source and in PDF, and the continuous integration workflow. The archive record for this version, and the commit that carries this document, are identified in the deposit metadata at the repository's Zenodo record.
 
 \begin{thebibliography}{99}
 
-\bibitem[Agentic AI Foundation(2026)]{agentsmd}
-Agentic AI Foundation (2026).
-\newblock AGENTS.md: a simple, open format for guiding coding agents.
-\newblock The format's site, which states that it is stewarded by the Agentic AI Foundation under the Linux Foundation. Accessed 16 December 2026. \url{https://agents.md/}.
+\bibitem[Agent Skills(2026)]{agentskills}
+Agent Skills (2026).
+\newblock An open format for extending AI agent capabilities.
+\newblock Specification and client list. Accessed 17 December 2026. \url{https://agentskills.io/}.
 
 \bibitem[Anthropic(2024)]{anthropic2024agents}
 Anthropic (2024).
 \newblock Building effective agents.
 \newblock Published 19 December 2024. \url{https://www.anthropic.com/engineering/building-effective-agents}.
 
-\bibitem[Claude Code documentation(2026{\itshape a})]{claudecodeskills}
-Claude Code documentation (2026{\itshape a}).
+\bibitem[Claude Code documentation(2026)]{claudecodeskills}
+Claude Code documentation (2026).
 \newblock Extend Claude with skills.
-\newblock Accessed 16 December 2026. \url{https://code.claude.com/docs/en/skills}.
-
-\bibitem[Claude Code documentation(2026{\itshape b})]{claudecodememory}
-Claude Code documentation (2026{\itshape b}).
-\newblock How Claude remembers your project.
-\newblock Accessed 16 December 2026. \url{https://code.claude.com/docs/en/memory}.
+\newblock Accessed 17 December 2026. \url{https://code.claude.com/docs/en/skills}.
 
 \bibitem[Dhuliawala et al.(2023)Dhuliawala, Komeili, Xu, Raileanu, Li, Celikyilmaz, and Weston]{dhuliawala2023cove}
 Dhuliawala, S., Komeili, M., Xu, J., Raileanu, R., Li, X., Celikyilmaz, A., and Weston, J. (2023).
 \newblock Chain-of-Verification Reduces Hallucination in Large Language Models.
 \newblock \emph{arXiv:2309.11495}.
-
-\bibitem[Gemini CLI documentation(2026)]{geminiclimd}
-Gemini CLI documentation (2026).
-\newblock Provide context with GEMINI.md files.
-\newblock Accessed 16 December 2026. \url{https://geminicli.com/docs/cli/gemini-md/}.
 
 \bibitem[Greshake et al.(2023)Greshake, Abdelnabi, Mishra, Endres, Holz, and Fritz]{greshake2023injection}
 Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., and Fritz, M. (2023).

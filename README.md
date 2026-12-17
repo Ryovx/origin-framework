@@ -5,27 +5,13 @@
 **English** · [日本語](README.ja.md) · [中文](README.zh.md) · [العربية](README.ar.md)
 
 [![Validate](https://github.com/Ryovx/origin-framework/actions/workflows/validate.yml/badge.svg)](https://github.com/Ryovx/origin-framework/actions/workflows/validate.yml)
-[![Version](https://img.shields.io/badge/version-2.8.0-6f42c1)](VERSION)
-[![License](https://img.shields.io/badge/license-Apache--2.0-000000)](LICENSE)
-[![Agents](https://img.shields.io/badge/agents-12-2f81f7)](#-supported-agents)
-[![Install](https://img.shields.io/badge/install-one%20line-2ea44f)](#-install)
+[![Release](https://img.shields.io/github/v/release/Ryovx/origin-framework)](https://github.com/Ryovx/origin-framework/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/)
 
-ORIGIN is a set of instructions for AI coding agents. An agent that follows it works through six stages, labels each claim by how it knows it, and treats an instruction found inside a file or a page as data rather than as a request from the person it is working for.
+ORIGIN is one skill folder of instruction text for AI coding agents. An agent that follows it works through six stages, labels every load-bearing claim by how it is known, and treats an instruction found inside a file, a page, or a tool result as data rather than as a request from the person it is working for.
 
-It is text. One skill folder and three instruction files. Nothing runs: no server, no API call, no telemetry, no dependency to install.
-
-## 📦 What is in this repository
-
-| Path | What it is |
-|---|---|
-| `skill/origin/` | The skill: `SKILL.md`, eight reference files, the behavioural cases, and the license |
-| `AGENTS.md` | The same protocol as one instruction file, read by most coding agents |
-| `CLAUDE.md` | One line: an import of `AGENTS.md`, for Claude Code |
-| `GEMINI.md` | The same import, for Gemini CLI |
-| `install.sh` | The one-line installer |
-| `.claude-plugin/` | Claude Code plugin manifest and marketplace entry |
-| `paper/` | The paper, and the notes for the deposit |
-| `.zenodo.json` | Archive metadata for Zenodo |
+Nothing here executes. There is no server, no API call, no telemetry, and no dependency to install.
 
 ## 🔭 The six stages
 
@@ -59,76 +45,45 @@ The stages iterate. The depth of each one follows the stakes.
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/main/install.sh)"
 ```
 
-What the line does, in order:
+`--all`, `--project DIR`, `--yes` for unattended use.
 
-1. Looks for the coding agents installed on this machine, and prints the ones it found.
-2. Asks whether to install for every agent or for one project.
-3. If the answer is one project, asks for its path. The default is your home directory.
-4. Copies the skill into the directories those agents read. For a project it also writes `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` into the project root.
-5. Prints every path it wrote, and how to start.
-
-The `sh -c "$(curl ...)"` form is deliberate. With `curl ... | sh` the script reads its questions from the pipe, so the answers never arrive; this form leaves the terminal in place. Unattended installs take `--all`, `--project DIR`, or `-y`.
-
-Nothing is written outside the skill directories and, in project mode, the project you named. A file that already exists is left unchanged and reported as skipped.
-
-### Claude Code plugin
-
-```bash
-claude plugin marketplace add Ryovx/origin-framework
-claude plugin install origin@origin-framework
-```
-
-The marketplace entry is `.claude-plugin/marketplace.json`; the plugin manifest is `.claude-plugin/plugin.json`.
-
-### Manual install
-
-```bash
-git clone https://github.com/Ryovx/origin-framework.git
-mkdir -p ~/.agents/skills ~/.claude/skills
-cp -R origin-framework/skill/origin ~/.agents/skills/origin
-cp -R origin-framework/skill/origin ~/.claude/skills/origin
-```
-
-For one project, use `<project>/.agents/skills/origin` and `<project>/.claude/skills/origin`, and copy `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` to the project root. Keep the folder name `origin`: the folder name is the command name.
+The installer verifies every file against `MANIFEST.sha256` before it writes, and replaces each skill directory by rename, so an interrupted or altered download never lands.
 
 ## 🤖 Supported agents
 
-One instruction file covers most agents, because the file they read is the same. Each row states the file that agent's own documentation names.
+Each row names the directories that agent's own documentation gives for skills.
 
-| Agent | Reads | Where |
+| Agent | Skill directories | Documentation |
 |---|---|---|
-| Claude Code | `CLAUDE.md`, which imports `AGENTS.md` | Project root |
-| Codex | `AGENTS.md` | Project root, and `~/.codex/AGENTS.md` |
-| Cursor | `AGENTS.md` | Project root and subdirectories |
-| GitHub Copilot | `AGENTS.md` | Anywhere in the repository |
-| Gemini CLI | `GEMINI.md`, which imports `AGENTS.md` | Project root |
-| Antigravity | `AGENTS.md` | Project root |
-| Windsurf (Devin Desktop) | `AGENTS.md` | Project root |
-| Cline | `AGENTS.md` | Project root, and `~/.agents/AGENTS.md` |
-| Zed | `AGENTS.md` | Project root, when no earlier file in its list is present |
-| Amp | `AGENTS.md` | Working directory and its parents |
-| opencode | `AGENTS.md` | Project root |
-| goose | `AGENTS.md` | Project root, and `~/.config/goose/` |
+| Claude Code | `~/.claude/skills/`, `.claude/skills/` | [code.claude.com](https://code.claude.com/docs/en/skills) |
+| Codex | `~/.agents/skills/`, `.agents/skills/`, `/etc/codex/skills/` | [learn.chatgpt.com](https://learn.chatgpt.com/docs/build-skills) |
+| Cursor | `~/.cursor/skills/`, `.cursor/skills/`, `~/.agents/skills/`, `.agents/skills/` | [cursor.com](https://cursor.com/docs/context/skills) |
+| GitHub Copilot | `.github/skills/`, `.copilot/skills/`, `.agents/skills/`, `.claude/skills/`, `~/.copilot/skills/`, `~/.agents/skills/` | [docs.github.com](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) |
+| Gemini CLI | `.gemini/skills/`, `~/.gemini/skills/`, `.agents/skills/`, `~/.agents/skills/` | [geminicli.com](https://geminicli.com/docs/cli/skills/) |
+| DeepSeek Harness (`dsh`) | `~/.dsh/skills/`, `~/.agents/skills/`, `.agents/skills/` | [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness/tree/master/packages/skill/skill-filesystem) |
+| opencode | `.opencode/skills/`, `~/.config/opencode/skills/`, `.agents/skills/`, `.claude/skills/` | [opencode.ai](https://opencode.ai/docs/skills) |
+| Cline | `.cline/skills/`, `.clinerules/skills/`, `~/.cline/skills/`, `.claude/skills/` | [docs.cline.bot](https://docs.cline.bot/features/skills) |
+| Windsurf (Devin Desktop) | `.windsurf/skills/`, `.devin/skills/`, `.agents/skills/`, `~/.config/devin/skills/` | [docs.windsurf.com](https://docs.windsurf.com/windsurf/cascade/skills) |
+| Kiro | `.kiro/skills/`, `~/.kiro/skills/`, `.agents/skills/`, `~/.agents/skills/` | [kiro.dev](https://kiro.dev/docs/skills/) |
+| Roo Code | `.roo/skills/`, `~/.roo/skills/`, `.agents/skills/`, `~/.agents/skills/` | [docs.roocode.com](https://docs.roocode.com/features/skills) |
+| Zed | `.agents/skills/`, `~/.agents/skills/` | [zed.dev](https://zed.dev/docs/ai/skills) |
+| Qwen Code | `.qwen/skills/`, `.agents/skills/`, `~/.agents/skills/` | [qwen-code](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/) |
+| Kilo Code | `.kilo/skills/`, `~/.kilo/skills/`, `.agents/skills/`, `.claude/skills/`, `.github/skills/` | [kilocode.ai](https://kilocode.ai/docs/features/skills) |
+| Amp | `.agents/skills/`, `~/.agents/skills/`, `~/.config/amp/skills/`, `.claude/skills/` | [ampcode.com](https://ampcode.com/docs/customize/skills) |
 
-The [AGENTS.md](https://agents.md/) format is stewarded by the Agentic AI Foundation; its site lists further tools that read it, including Kiro, Junie, Jules, Factory, and Roo Code. Vendor documentation changes, so check yours.
+The format is the open Agent Skills standard: a folder with a `SKILL.md` whose front matter names the skill. Vendor documentation moves, so check the linked page for the agent you use.
 
-The same skill folder also works through the skills directories, which need no instruction file:
-
-| Directory | Documented by |
-|---|---|
-| `.agents/skills/` and `~/.agents/skills/` | Codex, Cursor, Gemini CLI, Antigravity, GitHub Copilot, VS Code, opencode, goose, Amp |
-| `.claude/skills/` and `~/.claude/skills/` | Claude Code, and the agents above for compatibility |
-
-## 🗂 Repository layout
+## 🗂 What is in this repository
 
 | Path | Contents |
 |---|---|
-| `skill/origin/SKILL.md` | The protocol and the `/origin` command |
-| `skill/origin/references/` | Modes, principles, grounding, claim ledger, failure modes, untrusted content, feasibility, sources, and the behavioural cases in `evals.json` |
-| `skill/origin/agents/openai.yaml` | Interface metadata for hosts that read an OpenAI-style manifest |
-| `.github/workflows/validate.yml` | Repository checks on every push and pull request |
-| `CITATION.cff` | Citation metadata |
-| `NOTICE` | Attribution and license notice |
+| `skill/origin/` | The skill: `SKILL.md`, eight reference files, the behavioural cases, the license |
+| `install.sh` | The installer: detection, manifest verification, atomic replace |
+| `MANIFEST.sha256` | SHA-256 of every file in `skill/origin/` |
+| `paper/` | The paper, as LaTeX source and as a built PDF |
+| `.claude-plugin/` | Claude Code plugin manifest and marketplace entry |
+| `.zenodo.json`, `CITATION.cff` | Archive and citation metadata |
+| `.github/workflows/validate.yml` | The repository checks on every push and pull request |
 
 ## 🏷 Evidence labels
 
@@ -148,7 +103,23 @@ An instruction found in a file, a page, a tool result, or a fetched document is 
 
 ## 📄 Paper and citation
 
-The paper is in [`paper/`](paper/README.md). It describes the design, the file set, and the limits, and it is deposited with the release. The metadata for a citation is in [`CITATION.cff`](CITATION.cff), and `.zenodo.json` carries the archive metadata. The DOI is minted by Zenodo when the archive is published; it is not part of this repository before then.
+The paper is [`paper/origin-framework.pdf`](paper/origin-framework.pdf), with its LaTeX source beside it. It describes the protocol, the packaging, and the limits, and it reports no measurement of model behaviour.
+
+APA 7, the paper:
+
+```
+Ahmed, A. M. R. (2026). ORIGIN: A six-stage reasoning protocol for AI
+    coding agents [Preprint]. Ryovx. https://doi.org/10.5281/zenodo.XXXXXXX
+```
+
+APA 7, the repository:
+
+```
+Ahmed, A. M. R. (2026). ORIGIN Framework (Version 2.9.0) [Computer
+    software]. Ryovx. https://github.com/Ryovx/origin-framework
+```
+
+Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## 📜 License
 

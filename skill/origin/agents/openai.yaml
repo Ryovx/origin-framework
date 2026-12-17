@@ -1,6 +1,0 @@
-interface:
-  display_name: "ORIGIN Framework"
-  short_description: "Evidence-first, independent reasoning and natural communication"
-  default_prompt: "Apply the ORIGIN protocol to this task. If no mode is named, ask which mode before starting."
-policy:
-  allow_implicit_invocation: true

@@ -12,17 +12,15 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install the YAML parser
-        run: python -m pip install --quiet pyyaml
+      - run: python -m pip install --quiet pyyaml
       - name: Check the tree
         run: |
           python - <<'PY'
+          import hashlib
           import json
           import re
           import sys
@@ -31,30 +29,23 @@ jobs:
           import yaml
 
           ROOT = Path(".")
-          SKILL = Path("skill/origin/SKILL.md")
-          REFERENCES = Path("skill/origin/references")
-          MODES = [
-              "full",
-              "plan",
-              "create",
-              "validate",
-              "observe",
-              "reason",
-              "inspect",
-              "ground",
-              "integrate",
-              "navigate",
-              "challenge",
-          ]
-          GONE = ["PROMPT.md", "COMPATIBILITY.md", "skill/scripts", ".github/prompts"]
+          SKILL = ROOT / "skill/origin/SKILL.md"
+          REFERENCES = ROOT / "skill/origin/references"
+          MANIFEST = ROOT / "MANIFEST.sha256"
           READMES = ["README.md", "README.ja.md", "README.zh.md", "README.ar.md"]
-          BINARY = {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp", ".zip", ".gz", ".ttf", ".woff", ".woff2"}
+          MODES = ["full", "plan", "create", "validate", "observe", "reason",
+                   "inspect", "ground", "integrate", "navigate", "challenge"]
+          GONE = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "CHANGELOG.md",
+                  "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md",
+                  "skill/origin/README.md", "skill/origin/agents", "paper/BUILD.md"]
+          BINARY = {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".ico", ".webp"}
           bad = []
-
 
           def fail(message):
               bad.append(message)
 
+          def sha(path):
+              return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
           files = sorted(p for p in ROOT.rglob("*") if p.is_file() and ".git" not in p.parts)
           for path in files:
@@ -80,32 +71,40 @@ jobs:
                       fail(f"{path}:{number}: tab")
                   if not translated and any(ord(char) > 126 for char in line):
                       fail(f"{path}:{number}: non-ASCII")
+                  if path.suffix in (".sh", ".yml", ".yaml") or path.name == ".gitignore":
+                      if line.startswith("#") and not (path.name == "install.sh" and number == 1):
+                          fail(f"{path}:{number}: comment")
 
-          version = Path("VERSION").read_text(encoding="utf-8").strip()
-          skill_text = SKILL.read_text(encoding="utf-8")
-
-          if not skill_text.startswith("---\n"):
-              fail("SKILL.md: no front matter")
+          if not SKILL.is_file():
+              fail("skill/origin/SKILL.md: missing")
+              skill_text = ""
               meta = {}
           else:
-              meta = yaml.safe_load(skill_text.split("---\n", 2)[1]) or {}
+              skill_text = SKILL.read_text(encoding="utf-8")
+              if not skill_text.startswith("---\n"):
+                  fail("SKILL.md: no front matter")
+                  meta = {}
+              else:
+                  meta = yaml.safe_load(skill_text.split("---\n", 2)[1]) or {}
           if meta.get("name") != SKILL.parent.name:
               fail(f"SKILL.md: name does not match the folder {SKILL.parent.name}")
+          if not str(meta.get("description") or "").strip():
+              fail("SKILL.md: no description")
+
+          version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
           if str((meta.get("metadata") or {}).get("version")) != version:
               fail("SKILL.md: version differs from VERSION")
 
-          plugin = json.loads(Path(".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+          plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
           if str(plugin.get("version")) != version:
               fail("plugin.json: version differs from VERSION")
           for entry in plugin.get("skills", []):
-              if not Path(entry).is_dir():
+              if not (ROOT / entry).is_dir():
                   fail(f"plugin.json: skills path {entry} does not exist")
 
-          marketplace = json.loads(Path(".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+          marketplace = json.loads((ROOT / ".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
           if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", str(marketplace.get("name", ""))):
-              fail("marketplace.json: name is not a valid marketplace identifier")
-          if ".." in str(marketplace.get("name", "")):
-              fail("marketplace.json: name contains ..")
+              fail("marketplace.json: name is not a valid identifier")
           if not isinstance(marketplace.get("owner"), dict) or not marketplace["owner"].get("name"):
               fail("marketplace.json: owner.name is missing")
           plugins = marketplace.get("plugins")
@@ -114,9 +113,6 @@ jobs:
           else:
               names = []
               for entry in plugins:
-                  if not isinstance(entry, dict):
-                      fail("marketplace.json: a plugin entry is not an object")
-                      continue
                   name = entry.get("name")
                   names.append(name)
                   if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", str(name)):
@@ -128,39 +124,63 @@ jobs:
                       target = ROOT if source == "." else ROOT / source[2:]
                       if not target.is_dir():
                           fail(f"marketplace.json: source {source!r} is not a directory")
-                  elif isinstance(source, dict):
-                      if source.get("source") not in ("github", "url", "git-subdir", "npm", "archive", "command"):
-                          fail("marketplace.json: plugin source object has no known source type")
                   else:
                       fail("marketplace.json: a plugin entry has no source")
                   if "version" in entry:
-                      fail("marketplace.json: entry sets version, which plugin.json already sets")
+                      fail("marketplace.json: entry sets version, which plugin.json sets")
               if plugin.get("name") not in names:
                   fail("marketplace.json: no entry matches the plugin.json name")
 
-          agents = Path("AGENTS.md")
-          if not agents.is_file():
-              fail("AGENTS.md: missing")
-          else:
-              body = skill_text.split("---\n", 2)[2].lstrip("\n")
-              if not agents.read_text(encoding="utf-8").startswith(body):
-                  fail("AGENTS.md: the protocol block differs from skill/origin/SKILL.md")
-
-          for name in ("CLAUDE.md", "GEMINI.md"):
-              path = Path(name)
-              if not path.is_file():
-                  fail(f"{name}: missing")
-              elif not any(token in path.read_text(encoding="utf-8") for token in ("@AGENTS.md", "@./AGENTS.md")):
-                  fail(f"{name}: does not import AGENTS.md")
-
-          installer = Path("install.sh")
+          installer = ROOT / "install.sh"
           if not installer.is_file():
               fail("install.sh: missing")
-          elif not installer.stat().st_mode & 0o111:
-              fail("install.sh: not executable")
+          else:
+              text = installer.read_text(encoding="utf-8")
+              if not installer.stat().st_mode & 0o111:
+                  fail("install.sh: not executable")
+              if f'VERSION="{version}"' not in text:
+                  fail("install.sh: VERSION differs from VERSION")
+              if f'TAG="v{version}"' not in text:
+                  fail("install.sh: TAG differs from VERSION")
+              match = re.search(r'MANIFEST_SHA256="([0-9a-f]{64})"', text)
+              if not match:
+                  fail("install.sh: no MANIFEST_SHA256")
+              elif MANIFEST.is_file() and match.group(1) != sha(MANIFEST):
+                  fail("install.sh: MANIFEST_SHA256 does not match MANIFEST.sha256")
+
+          if not MANIFEST.is_file():
+              fail("MANIFEST.sha256: missing")
+          else:
+              listed = {}
+              for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+                  if not line.strip():
+                      continue
+                  parts = line.split()
+                  if len(parts) != 2:
+                      fail(f"MANIFEST.sha256: malformed line {line!r}")
+                      continue
+                  listed[parts[1]] = parts[0]
+              present = {}
+              for path in sorted((ROOT / "skill/origin").rglob("*")):
+                  if path.is_file():
+                      present[str(path.relative_to(ROOT / "skill/origin"))] = sha(path)
+              for name, digest in present.items():
+                  if name not in listed:
+                      fail(f"MANIFEST.sha256: {name} is not listed")
+                  elif listed[name] != digest:
+                      fail(f"MANIFEST.sha256: {name} does not match")
+              for name in listed:
+                  if name not in present:
+                      fail(f"MANIFEST.sha256: {name} is listed but missing")
+              if list(listed) != sorted(listed):
+                  fail("MANIFEST.sha256: not sorted")
+
+          for name in GONE:
+              if (ROOT / name).exists():
+                  fail(f"{name} should not exist")
 
           for name in READMES:
-              path = Path(name)
+              path = ROOT / name
               if not path.is_file():
                   fail(f"{name}: missing")
                   continue
@@ -168,36 +188,32 @@ jobs:
               for other in READMES:
                   if other != name and f"]({other})" not in text:
                       fail(f"{name}: no link to {other}")
+              if "MANIFEST.sha256" not in text:
+                  fail(f"{name}: does not name MANIFEST.sha256")
+              for agent in ("DeepSeek Harness",):
+                  if agent not in text:
+                      fail(f"{name}: does not name {agent}")
 
-          zenodo = json.loads(Path(".zenodo.json").read_text(encoding="utf-8"))
+          zenodo = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
           if str(zenodo.get("version")) != version:
               fail(".zenodo.json: version differs from VERSION")
-          for key in ("title", "upload_type", "license", "creators", "description"):
+          for key in ("title", "upload_type", "license", "creators", "description",
+                      "publication_date", "keywords"):
               if not zenodo.get(key):
                   fail(f".zenodo.json: missing {key}")
 
-          if not Path("paper/README.md").is_file():
-              fail("paper/README.md: missing")
-          if Path("paper/origin-framework.pdf").is_file() and not Path("paper/origin-framework.tex").is_file():
-              fail("paper: a PDF is present without its LaTeX source")
-
-          evals = json.loads((REFERENCES / "evals.json").read_text(encoding="utf-8"))
-          if str(evals.get("version")) != version:
-              fail("evals.json: version differs from VERSION")
-
-          citation = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8")) or {}
+          citation = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8")) or {}
           if str(citation.get("version")) != version:
               fail("CITATION.cff: version differs from VERSION")
           for key in ("cff-version", "message", "title", "authors", "type", "license"):
               if key not in citation:
                   fail(f"CITATION.cff: missing {key}")
 
-          if f"## {version} " not in Path("CHANGELOG.md").read_text(encoding="utf-8"):
-              fail("CHANGELOG.md: no entry for the current version")
-
-          skills = list(ROOT.rglob("SKILL.md"))
-          if len(skills) != 1:
-              fail(f"the tree holds {len(skills)} SKILL.md files, expected one")
+          evals = json.loads((REFERENCES / "evals.json").read_text(encoding="utf-8"))
+          if str(evals.get("version")) != version:
+              fail("evals.json: version differs from VERSION")
+          if not evals.get("cases"):
+              fail("evals.json: no cases")
 
           for path in sorted(REFERENCES.iterdir()):
               if path.name not in skill_text:
@@ -210,20 +226,17 @@ jobs:
               if f"`{mode}`" not in skill_text:
                   fail(f"SKILL.md: mode {mode} is missing")
 
-          for name in GONE:
-              if Path(name).exists():
-                  fail(f"{name} should not exist")
-          pointers = [path for path in files if str(path).startswith("skill/") or path.name in READMES or path.name == "AGENTS.md"]
-          for path in pointers:
-              text = path.read_text(encoding="utf-8")
-              for name in GONE:
-                  if name in text:
-                      fail(f"{path}: points at {name}, which is gone")
+          if not (ROOT / "paper/origin-framework.tex").is_file():
+              fail("paper: the LaTeX source is missing")
+          if not (ROOT / "paper/origin-framework.pdf").is_file():
+              fail("paper: the PDF is missing")
 
           for path in files:
               if path.suffix != ".md":
                   continue
               text = path.read_text(encoding="utf-8")
+              if "XXXX" in text or "TODO" in text:
+                  fail(f"{path}: placeholder text")
               for target in re.findall(r"\]\(([^)]+)\)", text):
                   if target.startswith(("http://", "https://", "#", "mailto:")):
                       continue
