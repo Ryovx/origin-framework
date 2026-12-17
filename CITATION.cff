@@ -1,18 +1,17 @@
 cff-version: 1.2.0
 message: "If you use the ORIGIN Framework, cite it using these metadata."
 title: "ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents"
-abstract: "A six-stage reasoning protocol for AI agents: Observe, Reason, Inspect, Ground, Integrate, Navigate. Distributed as one portable agent skill with a mode router, five evidence labels, eight failure-mode checks, and an untrusted-content rule. Authored and supervised by AbdulRahman Muhammad Rabie Ahmed Hussain Muhammad, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx."
+abstract: "A six-stage reasoning protocol for AI agents: Observe, Reason, Inspect, Ground, Integrate, Navigate. Distributed as one portable agent skill with a mode router, five evidence labels, eight failure-mode checks, and an untrusted-content rule. Authored and supervised by AbdulRahman Muhammad Muhammad, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx."
 type: software
 authors:
   - family-names: Muhammad
     given-names: "AbdulRahman Muhammad"
-    affiliation: "Ryovx"
     orcid: "https://orcid.org/0009-0000-5099-4072"
 version: "2.9.0"
 date-released: "2026-12-17"
 license: Apache-2.0
 repository-code: "https://github.com/Ryovx/origin-framework"
-doi: 10.5281/zenodo.25326181
+doi: 10.5281/zenodo.25326180
 url: "https://github.com/Ryovx/origin-framework"
 keywords:
   - "agent skills"
@@ -21,17 +20,3 @@ keywords:
   - grounding
   - "prompt injection"
   - Ryovx
-preferred-citation:
-  type: article
-  status: preprint
-  title: "ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents"
-  authors:
-    - family-names: Muhammad
-      given-names: "AbdulRahman Muhammad"
-      affiliation: "Ryovx"
-      orcid: "https://orcid.org/0009-0000-5099-4072"
-  year: 2026
-  version: "2.9.0"
-  publisher:
-    name: Zenodo
-  doi: 10.5281/zenodo.25322746
