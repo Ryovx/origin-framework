@@ -231,55 +231,65 @@ jobs:
           if not (ROOT / "paper/origin-framework.pdf").is_file():
               fail("paper: the PDF is missing")
 
+          PAPER_DOI = "10.5281/zenodo.25322745"
+          VERSION_DOIS = ("10.5281/zenodo.25322746", "10.5281/zenodo.25326181")
+
           cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
 
           def cff_field(name):
               m = re.search(rf"(?m)^\s*{re.escape(name)}:\s*\"?([^\"\n]+?)\"?\s*$", cff)
               return m.group(1).strip() if m else None
 
+          def bibtex_entries(text):
+              blocks = re.findall(r"(?ms)^```[^\n]*\n(.*?)^```", text)
+              return [block for block in blocks if block.lstrip().startswith("@")]
+
+          # The citation file describes the software alone, so the software entry is
+          # checked against its top-level doi. The paper is a separate record and the
+          # citation file no longer names it, so its DOI is a constant here. A README
+          # that has lost either entry fails; nothing falls through to a silent pass.
+          software_doi = cff_field("doi")
           cff_title = cff_field("title")
           cff_version = cff_field("version")
-          # The READMEs cite the paper, so the DOI they are checked against is the
-          # preferred-citation doi, not the top-level doi, which names the archive
-          # this software is deposited in. Two different claims, two different lines.
-          paper_block = re.search(r"(?m)^preferred-citation:[ \t]*\n((?:[ \t]+\S.*\n?)+)", cff)
-          if not paper_block:
-              fail("CITATION.cff: no preferred-citation block, so the README citation cannot be checked")
-              cff_doi = None
-          else:
-              paper_doi = re.search(r"(?m)^[ \t]+doi:[ \t]*\"?([^\"\n]+?)\"?[ \t]*$", paper_block.group(1))
-              cff_doi = paper_doi.group(1).strip() if paper_doi else None
-              if not cff_doi:
-                  fail("CITATION.cff: preferred-citation has no doi, so the README citation cannot be checked")
           cff_year = (cff_field("date-released") or "")[:4]
           cff_orcid = (cff_field("orcid") or "").rstrip("/").rsplit("/", 1)[-1] or None
           family_match = re.search(r"(?m)^\s+- family-names:\s*\"?([^\"\n]+?)\"?\s*$", cff)
           given_match = re.search(r"(?m)^\s+given-names:\s*\"?([^\"\n]+?)\"?\s*$", cff)
-          if not all((cff_title, cff_version, cff_doi, cff_year, cff_orcid, family_match, given_match)):
+          if "preferred-citation" in cff:
+              fail("CITATION.cff: describes the software only, so it must carry no preferred-citation")
+          if not all((cff_title, cff_version, software_doi, cff_year, cff_orcid, family_match, given_match)):
               fail("CITATION.cff: a field the README citation is checked against is missing")
           else:
               family = family_match.group(1).strip()
               given = given_match.group(1).strip()
-              initials = " ".join(part[0].upper() + "." for part in given.split())
-              expected_bib = [
+              shared = [
                   f"author = {{{family}, {given}}}",
                   f"title = {{{cff_title}}}",
                   f"version = {{{cff_version}}}",
                   f"year = {{{cff_year}}}",
-                  f"doi = {{{cff_doi}}}",
+                  "publisher = {Zenodo}",
                   f"orcid = {{{cff_orcid}}}",
               ]
-              expected_apa = (
-                  f"{family}, {initials} ({cff_year}). {cff_title} "
-                  f"(Version {cff_version}). Zenodo. https://doi.org/{cff_doi}"
-              )
+              dois = {"paper": PAPER_DOI, "software": software_doi}
               for name in ("README.md", "README.ja.md", "README.zh.md", "README.ar.md"):
                   text = (ROOT / name).read_text(encoding="utf-8")
-                  if expected_apa not in text:
-                      fail(f"{name}: the APA citation does not match CITATION.cff")
-                  for expected in expected_bib:
-                      if expected not in text:
-                          fail(f"{name}: BibTeX does not match CITATION.cff: {expected}")
+                  entries = bibtex_entries(text)
+                  for label, doi in dois.items():
+                      claimed = [block for block in entries if f"doi = {{{doi}}}" in block]
+                      if not claimed:
+                          fail(f"{name}: no BibTeX entry carries the {label} DOI {doi}")
+                          continue
+                      if len(claimed) > 1:
+                          fail(f"{name}: {len(claimed)} BibTeX entries carry the {label} DOI {doi}")
+                          continue
+                      for line in shared + [f"doi = {{{doi}}}"]:
+                          if line not in claimed[0]:
+                              fail(f"{name}: the {label} BibTeX entry does not match: {line}")
+                  for stale in VERSION_DOIS:
+                      if stale in text:
+                          fail(f"{name}: carries the version DOI {stale}, not the concept DOI")
+                  if "APA 7" in text:
+                      fail(f"{name}: carries an APA 7 block")
 
           for path in files:
               if path.suffix != ".md":
