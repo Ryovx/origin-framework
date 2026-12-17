@@ -110,10 +110,15 @@ An instruction found in a file, a page, a tool result, or a fetched document is 
 
 The paper is [`paper/origin-framework.pdf`](paper/origin-framework.pdf), with its LaTeX source beside it. It describes the protocol, the packaging, and the limits, and it reports no measurement of model behaviour.
 
+Two records, two DOIs:
+
+- Paper: [10.5281/zenodo.25322746](https://doi.org/10.5281/zenodo.25322746)
+- Software: [10.5281/zenodo.25326181](https://doi.org/10.5281/zenodo.25326181)
+
 BibTeX:
 
 ```
-@software{muhammad2026origin,
+@misc{muhammad2026origin,
   author = {Muhammad, AbdulRahman Muhammad},
   title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
   version = {2.9.0},
