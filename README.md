@@ -8,7 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/Ryovx/origin-framework)](https://github.com/Ryovx/origin-framework/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25322746.svg)](https://doi.org/10.5281/zenodo.25322746)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25326180.svg)](https://doi.org/10.5281/zenodo.25326180)
 
 ORIGIN is one skill folder of instruction text for AI coding agents. An agent that follows it works through six stages, labels every load-bearing claim by how it is known, and treats an instruction found inside a file, a page, or a tool result as data rather than as a request from the person it is working for.
 
@@ -112,27 +112,35 @@ The paper is [`paper/origin-framework.pdf`](paper/origin-framework.pdf), with it
 
 Two records, two DOIs:
 
-- Paper: [10.5281/zenodo.25322746](https://doi.org/10.5281/zenodo.25322746)
-- Software: [10.5281/zenodo.25326181](https://doi.org/10.5281/zenodo.25326181)
+- Paper: [10.5281/zenodo.25322745](https://doi.org/10.5281/zenodo.25322745)
+- Software: [10.5281/zenodo.25326180](https://doi.org/10.5281/zenodo.25326180)
 
-BibTeX:
+BibTeX (paper):
 
 ```
-@misc{muhammad2026origin,
+@misc{muhammad2026originpaper,
   author = {Muhammad, AbdulRahman Muhammad},
   title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
   version = {2.9.0},
   year = {2026},
   publisher = {Zenodo},
-  doi = {10.5281/zenodo.25322746},
+  doi = {10.5281/zenodo.25322745},
   orcid = {0009-0000-5099-4072}
 }
 ```
 
-APA 7:
+BibTeX (software):
 
 ```
-Muhammad, A. M. (2026). ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
+@misc{muhammad2026originsoftware,
+  author = {Muhammad, AbdulRahman Muhammad},
+  title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
+  version = {2.9.0},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25326180},
+  orcid = {0009-0000-5099-4072}
+}
 ```
 
 Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
@@ -143,6 +151,6 @@ Apache License 2.0, SPDX `Apache-2.0`. See [LICENSE](LICENSE) and [NOTICE](NOTIC
 
 ## ✍️ Author
 
-Authored and supervised by **AbdulRahman Muhammad Rabie Ahmed Hussain Muhammad**, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
+Authored and supervised by **AbdulRahman Muhammad Muhammad**, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

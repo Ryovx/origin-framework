@@ -8,7 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/Ryovx/origin-framework)](https://github.com/Ryovx/origin-framework/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25322746.svg)](https://doi.org/10.5281/zenodo.25322746)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25326180.svg)](https://doi.org/10.5281/zenodo.25326180)
 
 ORIGIN は、AI コーディングエージェントのための指示テキストを一つにまとめたスキルフォルダです。これに従うエージェントは六つの段階を踏み、判断を左右する主張には「どう知ったか」のラベルを付け、ファイルやページやツール出力の内部に見つかった指示を、依頼者からの指示ではなくデータとして扱います。
 
@@ -110,24 +110,32 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/mai
 
 論文は [`paper/origin-framework.pdf`](paper/origin-framework.pdf) で、LaTeX ソースが隣にあります。内容はプロトコル、パッケージング、限界であり、モデルの挙動の測定は報告していません。
 
-BibTeX:
+BibTeX (paper):
 
 ```
-@software{muhammad2026origin,
+@misc{muhammad2026originpaper,
   author = {Muhammad, AbdulRahman Muhammad},
   title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
   version = {2.9.0},
   year = {2026},
   publisher = {Zenodo},
-  doi = {10.5281/zenodo.25322746},
+  doi = {10.5281/zenodo.25322745},
   orcid = {0009-0000-5099-4072}
 }
 ```
 
-APA 7:
+BibTeX (software):
 
 ```
-Muhammad, A. M. (2026). ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
+@misc{muhammad2026originsoftware,
+  author = {Muhammad, AbdulRahman Muhammad},
+  title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
+  version = {2.9.0},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25326180},
+  orcid = {0009-0000-5099-4072}
+}
 ```
 
 機械可読なメタデータは [`CITATION.cff`](CITATION.cff) にあります。
@@ -138,6 +146,6 @@ Apache License 2.0、SPDX は `Apache-2.0`。[LICENSE](LICENSE) と [NOTICE](NOT
 
 ## ✍️ 著者
 
-執筆および統括: **AbdulRahman Muhammad Rabie Ahmed Hussain Muhammad**（Ryovx 創業者・会長兼最高経営責任者）。Ryovx の部門である Ryovx Moonifier の AI Research 部門で開発。
+執筆および統括: **AbdulRahman Muhammad Muhammad**（Ryovx 創業者・会長兼最高経営責任者）。Ryovx の部門である Ryovx Moonifier の AI Research 部門で開発。
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

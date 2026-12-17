@@ -8,7 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/Ryovx/origin-framework)](https://github.com/Ryovx/origin-framework/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25322746.svg)](https://doi.org/10.5281/zenodo.25322746)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25326180.svg)](https://doi.org/10.5281/zenodo.25326180)
 
 ORIGIN 是一个技能文件夹，里面全部是给 AI 编程代理的指令文本。遵循它的代理会走完六个阶段，为每个承重主张标注它是如何被知道的，并把在文件、网页或工具输出里发现的指令当作数据，而不是当作委托人的要求。
 
@@ -110,24 +110,32 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/mai
 
 论文在 [`paper/origin-framework.pdf`](paper/origin-framework.pdf)，LaTeX 源码就在旁边。论文描述协议、打包方式和局限，不报告任何对模型行为的测量。
 
-BibTeX:
+BibTeX (paper):
 
 ```
-@software{muhammad2026origin,
+@misc{muhammad2026originpaper,
   author = {Muhammad, AbdulRahman Muhammad},
   title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
   version = {2.9.0},
   year = {2026},
   publisher = {Zenodo},
-  doi = {10.5281/zenodo.25322746},
+  doi = {10.5281/zenodo.25322745},
   orcid = {0009-0000-5099-4072}
 }
 ```
 
-APA 7:
+BibTeX (software):
 
 ```
-Muhammad, A. M. (2026). ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
+@misc{muhammad2026originsoftware,
+  author = {Muhammad, AbdulRahman Muhammad},
+  title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
+  version = {2.9.0},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25326180},
+  orcid = {0009-0000-5099-4072}
+}
 ```
 
 机器可读的元数据在 [`CITATION.cff`](CITATION.cff)。
@@ -138,6 +146,6 @@ Apache License 2.0，SPDX 标识为 `Apache-2.0`。见 [LICENSE](LICENSE) 与 [N
 
 ## ✍️ 作者
 
-撰写与指导：**AbdulRahman Muhammad Rabie Ahmed Hussain Muhammad**，Ryovx 创始人、董事长兼首席执行官；在 Ryovx 旗下 Ryovx Moonifier 的 AI Research 部门开发。
+撰写与指导：**AbdulRahman Muhammad Muhammad**，Ryovx 创始人、董事长兼首席执行官；在 Ryovx 旗下 Ryovx Moonifier 的 AI Research 部门开发。
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)

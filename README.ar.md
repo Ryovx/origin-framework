@@ -8,7 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/Ryovx/origin-framework)](https://github.com/Ryovx/origin-framework/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6f42c1)](https://agentskills.io/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25322746.svg)](https://doi.org/10.5281/zenodo.25322746)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25326180.svg)](https://doi.org/10.5281/zenodo.25326180)
 
 ORIGIN مجلد مهارة واحد يحمل نصّ تعليمات لوكلاء البرمجة بالذكاء الاصطناعي. الوكيل الذي يتبعه يمشي في ست مراحل، ويضع على كل ادّعاء حامل للقرار وسمًا يبيّن كيف عرفه، ويتعامل مع أي تعليم يجده داخل ملف أو صفحة أو نتيجة أداة على أنه بيانات، لا طلبًا من صاحب العمل.
 
@@ -110,24 +110,32 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/Ryovx/origin-framework/mai
 
 الورقة في [`paper/origin-framework.pdf`](paper/origin-framework.pdf) ومصدر LaTeX بجانبها. تصف البروتوكول والتغليف والحدود، ولا تُبلّغ عن أي قياس لسلوك النماذج.
 
-BibTeX:
+BibTeX (paper):
 
 ```
-@software{muhammad2026origin,
+@misc{muhammad2026originpaper,
   author = {Muhammad, AbdulRahman Muhammad},
   title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
   version = {2.9.0},
   year = {2026},
   publisher = {Zenodo},
-  doi = {10.5281/zenodo.25322746},
+  doi = {10.5281/zenodo.25322745},
   orcid = {0009-0000-5099-4072}
 }
 ```
 
-APA 7:
+BibTeX (software):
 
 ```
-Muhammad, A. M. (2026). ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents (Version 2.9.0). Zenodo. https://doi.org/10.5281/zenodo.25322746
+@misc{muhammad2026originsoftware,
+  author = {Muhammad, AbdulRahman Muhammad},
+  title = {ORIGIN Framework: A Six-Stage Reasoning Protocol for AI Coding Agents},
+  version = {2.9.0},
+  year = {2026},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.25326180},
+  orcid = {0009-0000-5099-4072}
+}
 ```
 
 البيانات المقروءة آليًا في [`CITATION.cff`](CITATION.cff).
@@ -138,6 +146,6 @@ Apache License 2.0، وبصمة SPDX هي `Apache-2.0`. انظر [LICENSE](LICEN
 
 ## ✍️ المؤلف
 
-تأليف وإشراف **AbdulRahman Muhammad Rabie Ahmed Hussain Muhammad**، مؤسس Ryovx ورئيس مجلس إدارتها والرئيس التنفيذي لها، وتطوير داخل قسم أبحاث الذكاء الاصطناعي في Ryovx Moonifier، وهي شعبة من Ryovx.
+تأليف وإشراف **AbdulRahman Muhammad Muhammad**، مؤسس Ryovx ورئيس مجلس إدارتها والرئيس التنفيذي لها، وتطوير داخل قسم أبحاث الذكاء الاصطناعي في Ryovx Moonifier، وهي شعبة من Ryovx.
 
 Ryovx: [github.com/Ryovx](https://github.com/Ryovx)
