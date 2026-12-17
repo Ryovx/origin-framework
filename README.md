@@ -149,8 +149,6 @@ Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
 
 Apache License 2.0, SPDX `Apache-2.0`. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-Ryovx is an Open Invention Network licensee.
-
 ## ✍️ Author
 
 Authored and supervised by **AbdulRahman Muhammad Muhammad**, Founder, Chairman and Chief Executive Officer of Ryovx, and developed within the AI Research department of Ryovx Moonifier, a division of Ryovx.
