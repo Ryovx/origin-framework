@@ -21,3 +21,16 @@ keywords:
   - grounding
   - "prompt injection"
   - Ryovx
+preferred-citation:
+  type: preprint
+  title: "ORIGIN: A Six-Stage Reasoning Protocol for AI Coding Agents"
+  authors:
+    - family-names: Muhammad
+      given-names: "AbdulRahman Muhammad"
+      affiliation: "Ryovx"
+      orcid: "https://orcid.org/0009-0000-5099-4072"
+  year: 2026
+  version: "2.9.0"
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.25322746

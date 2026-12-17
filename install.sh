@@ -4,7 +4,7 @@ set -eu
 REPO="Ryovx/origin-framework"
 VERSION="2.9.0"
 TAG="v2.9.0"
-MANIFEST_SHA256="5c014213d0384b849276f58b0d760c54088e6383e9c7abc2972d5c716162cde2"
+MANIFEST_SHA256="a68acd83296b20df1ffadb0fc39a6e62cf2ec7d747340e8cb8a549cee98a648c"
 
 MODE=""
 PROJECT=""
@@ -149,6 +149,7 @@ verify() {
   _count=0
   while read -r _hash _path; do
     [ -n "${_hash:-}" ] || continue
+    case "$_hash" in \#*) continue ;; esac
     _file="$_root/$_path"
     [ -f "$_file" ] || die "$_path is missing from the download"
     [ "$(sha256 "$_file")" = "$_hash" ] || die "$_path does not match the manifest"

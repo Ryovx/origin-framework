@@ -153,7 +153,7 @@ jobs:
           else:
               listed = {}
               for line in MANIFEST.read_text(encoding="utf-8").splitlines():
-                  if not line.strip():
+                  if not line.strip() or line.startswith("#"):
                       continue
                   parts = line.split()
                   if len(parts) != 2:
